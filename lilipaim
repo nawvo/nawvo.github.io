@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lilipa Interior and Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#14254a;--soft:#4c656b;--brand:#14254a;--tape:#d4a73c}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1226;--card:#16213f;--ink:#eef4f3;--soft:#a9c0c4;--brand:#0e1a36}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:760px;margin:auto;padding:0 20px}
+header{background:var(--brand);color:#fff;padding:48px 0 40px}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.15}
+header p{margin:14px 0 24px;font-size:1.15rem}
+.btn{display:inline-block;background:var(--tape);color:#14254a;font-weight:700;padding:12px 22px;border-radius:4px;text-decoration:none}
+.tape{height:22px;background:repeating-linear-gradient(90deg,#14254a 0 2px,transparent 2px 10px) top/100% 10px no-repeat,var(--tape)}
+section{padding:36px 0 0}
+h2{font-size:1.6rem;margin-bottom:12px}
+dl div{border-bottom:1px solid var(--soft);padding:14px 0}
+dt{font-weight:700;font-size:1.15rem}
+dd,ol{color:var(--soft)}
+ol{padding-left:22px}
+.box{background:var(--card);padding:22px;border-radius:4px}
+.box .btn{margin:12px 8px 0 0}
+footer{text-align:center;padding:32px 20px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lilipa Interior and Maintenance</h1>
+  <p lang="en">Let’s decorate, let’s take care</p>
+  <p>বাসা ও অফিসের ইন্টেরিয়র সাজানো এবং মেরামতের কাজ। আমাদের টিমে আছেন BUET ইঞ্জিনিয়ার।</p>
+  <a class="btn" href="#contact">যোগাযোগ করুন</a>
+</div></header>
+<div class="tape"></div>
+
+<main class="wrap">
+<section>
+  <h2>আমাদের সেবা</h2>
+  <dl>
+    <div><dt>ইন্টেরিয়র ডিজাইন</dt><dd>ড্রয়িং রুম, বেডরুম ও অফিসের নকশা এবং বাস্তবায়ন।</dd></div>
+    <div><dt>কিচেন ও আলমারি</dt><dd>জায়গা অনুযায়ী কিচেন ক্যাবিনেট ও ওয়ারড্রোব।</dd></div>
+    <div><dt>রং ও সিলিং</dt><dd>দেয়াল রং, ফলস সিলিং ও লাইটিং।</dd></div>
+    <div><dt>মেইনটেন্যান্স</dt><dd>ইলেকট্রিক, প্লাম্বিং ও ছোটখাটো মেরামত।</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>যেভাবে কাজ করি</h2>
+  <ol>
+    <li>আপনার সাথে কথা বলে প্রয়োজন বুঝি।</li>
+    <li>জায়গা দেখে মাপ নিই।</li>
+    <li>নকশা ও খরচের হিসাব দিই।</li>
+    <li>আপনার অনুমোদনের পর কাজ শুরু করি।</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <div class="box">
+    <h2>যোগাযোগ</h2>
+    <p>ঠিকানা: ঢাকা, বাংলাদেশ</p>
+    <p>ফোন: 01XXXXXXXXX</p>
+    <a class="btn" href="tel:+8801XXXXXXXXX">কল করুন</a>
+    <a class="btn" href="https://wa.me/8801XXXXXXXXX">WhatsApp</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 Lilipa Interior and Maintenance</footer>
+</body>
+</html>
