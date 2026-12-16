@@ -448,6 +448,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       opacity: 0;
       transform: scale(0.97);
       animation: heroPhotoFourSec 16s infinite;
@@ -1126,6 +1127,68 @@
       object-fit: contain;
     }
 
+    /* Anti-Copy, Anti-Download & Screenshot Deterrent Styles */
+    .portfolio-wrapper,
+    .portfolio-wrapper * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-drag: none;
+    }
+
+    .screenshot-shield-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(24px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .screenshot-shield-overlay.active {
+      display: flex;
+    }
+
+    .screenshot-shield-box {
+      max-width: 460px;
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .screenshot-shield-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #00E5FF;
+      margin-bottom: 10px;
+    }
+
+    .screenshot-shield-text {
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
     /* Responsive Design */
     @media (max-width: 768px) {
       .hero-section {
@@ -1357,6 +1420,14 @@
   <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
  </head>
  <body>
+  <!-- Screenshot / Focus Deterrent Overlay -->
+  <div class="screenshot-shield-overlay" id="screenshotShield" aria-hidden="true">
+   <div class="screenshot-shield-box">
+    <div class="screenshot-shield-title">Content Protected</div>
+    <p class="screenshot-shield-text">Downloading images, copying content, or capturing screenshots from this portfolio is restricted.</p>
+   </div>
+  </div>
+
   <!-- Welcome Page Overlay -->
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-particles" id="welcomeParticles"></div>
@@ -1580,6 +1651,98 @@
     </p>
    </footer>
   </div>
+
+  <!-- Anti-Download, Anti-Copy & Screenshot Deterrent Script -->
+  <script>
+    (function() {
+      const shield = document.getElementById('screenshotShield');
+      let shieldTimer = null;
+
+      function triggerShield(duration = 1600) {
+        if (!shield) return;
+        shield.classList.add('active');
+        clearTimeout(shieldTimer);
+        shieldTimer = setTimeout(() => {
+          shield.classList.remove('active');
+        }, duration);
+      }
+
+      // Block right-click menu
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+      });
+
+      // Block dragging images or elements
+      document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+      });
+
+      // Block text selection
+      document.addEventListener('selectstart', function(e) {
+        e.preventDefault();
+      });
+
+      // Block copy/cut
+      document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        if (e.clipboardData) {
+          e.clipboardData.setData('text/plain', '');
+        }
+      });
+
+      document.addEventListener('cut', function(e) {
+        e.preventDefault();
+      });
+
+      // Block common save/view-source/inspect/screenshot shortcuts
+      document.addEventListener('keydown', function(e) {
+        const key = (e.key || '').toLowerCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (key === 'printscreen') {
+          e.preventDefault();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(() => {});
+          }
+          triggerShield(2000);
+          return false;
+        }
+
+        if (
+          key === 'f12' ||
+          (ctrlOrMeta && ['c', 'x', 'u', 's', 'p', 'a'].includes(key)) ||
+          (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 's'].includes(key))
+        ) {
+          e.preventDefault();
+          if (ctrlOrMeta && e.shiftKey && key === 's') {
+            triggerShield(2000);
+          }
+          return false;
+        }
+      });
+
+      // Show shield briefly when tab loses visibility or window loses focus
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden && shield) {
+          shield.classList.add('active');
+        } else if (shield) {
+          setTimeout(() => shield.classList.remove('active'), 350);
+        }
+      });
+
+      window.addEventListener('blur', function() {
+        if (shield) {
+          shield.classList.add('active');
+        }
+      });
+
+      window.addEventListener('focus', function() {
+        if (shield) {
+          setTimeout(() => shield.classList.remove('active'), 350);
+        }
+      });
+    })();
+  </script>
 
   <!-- Welcome Page Script -->
   <script>
