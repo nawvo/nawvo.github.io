@@ -1145,11 +1145,44 @@
       user-drag: none;
     }
 
+    .deterrent-watermark {
+      position: fixed;
+      inset: -25%;
+      width: 150%;
+      height: 150%;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.045;
+      transform: rotate(-22deg);
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 110px,
+        rgba(0, 229, 255, 0.12) 111px,
+        transparent 112px
+      );
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      justify-content: space-around;
+      gap: 48px;
+      padding: 40px;
+      user-select: none;
+    }
+
+    .deterrent-watermark span {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #00E5FF;
+      white-space: nowrap;
+    }
+
     .screenshot-shield-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 22, 40, 0.96);
-      backdrop-filter: blur(24px);
+      background: rgba(7, 15, 28, 0.98);
+      backdrop-filter: blur(28px);
       z-index: 10000;
       display: none;
       align-items: center;
@@ -1163,12 +1196,12 @@
     }
 
     .screenshot-shield-box {
-      max-width: 460px;
-      background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%);
-      border: 1px solid rgba(0, 229, 255, 0.45);
+      max-width: 480px;
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.96) 0%, rgba(30, 58, 95, 0.92) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.5);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
     }
 
     .screenshot-shield-title {
@@ -1420,6 +1453,9 @@
   <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
  </head>
  <body>
+  <!-- Subtle Watermark Layer -->
+  <div class="deterrent-watermark" id="deterrentWatermark" aria-hidden="true"></div>
+
   <!-- Screenshot / Focus Deterrent Overlay -->
   <div class="screenshot-shield-overlay" id="screenshotShield" aria-hidden="true">
    <div class="screenshot-shield-box">
@@ -1656,9 +1692,28 @@
   <script>
     (function() {
       const shield = document.getElementById('screenshotShield');
+      const watermark = document.getElementById('deterrentWatermark');
       let shieldTimer = null;
 
-      function triggerShield(duration = 1600) {
+      // Populate subtle watermark tiles across viewport
+      if (watermark) {
+        const count = 36;
+        for (let i = 0; i < count; i++) {
+          const item = document.createElement('span');
+          item.textContent = 'MD LITON SHIKDER • PROTECTED';
+          watermark.appendChild(item);
+        }
+      }
+
+      function clearClipboardSafe() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(() => {});
+          }
+        } catch (err) {}
+      }
+
+      function triggerShield(duration = 2200) {
         if (!shield) return;
         shield.classList.add('active');
         clearTimeout(shieldTimer);
@@ -1670,6 +1725,7 @@
       // Block right-click menu
       document.addEventListener('contextmenu', function(e) {
         e.preventDefault();
+        triggerShield(1200);
       });
 
       // Block dragging images or elements
@@ -1688,23 +1744,24 @@
         if (e.clipboardData) {
           e.clipboardData.setData('text/plain', '');
         }
+        clearClipboardSafe();
       });
 
       document.addEventListener('cut', function(e) {
         e.preventDefault();
+        clearClipboardSafe();
       });
 
-      // Block common save/view-source/inspect/screenshot shortcuts
-      document.addEventListener('keydown', function(e) {
+      // Block common save/view-source/inspect/screenshot shortcuts on keydown & keyup
+      function handleProtectedKeys(e) {
         const key = (e.key || '').toLowerCase();
+        const code = (e.code || '').toLowerCase();
         const ctrlOrMeta = e.ctrlKey || e.metaKey;
 
-        if (key === 'printscreen') {
+        if (key === 'printscreen' || code === 'printscreen') {
           e.preventDefault();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('').catch(() => {});
-          }
-          triggerShield(2000);
+          clearClipboardSafe();
+          triggerShield(2500);
           return false;
         }
 
@@ -1715,18 +1772,22 @@
         ) {
           e.preventDefault();
           if (ctrlOrMeta && e.shiftKey && key === 's') {
-            triggerShield(2000);
+            clearClipboardSafe();
+            triggerShield(2500);
           }
           return false;
         }
-      });
+      }
+
+      document.addEventListener('keydown', handleProtectedKeys);
+      document.addEventListener('keyup', handleProtectedKeys);
 
       // Show shield briefly when tab loses visibility or window loses focus
       document.addEventListener('visibilitychange', function() {
         if (document.hidden && shield) {
           shield.classList.add('active');
         } else if (shield) {
-          setTimeout(() => shield.classList.remove('active'), 350);
+          setTimeout(() => shield.classList.remove('active'), 400);
         }
       });
 
@@ -1738,7 +1799,7 @@
 
       window.addEventListener('focus', function() {
         if (shield) {
-          setTimeout(() => shield.classList.remove('active'), 350);
+          setTimeout(() => shield.classList.remove('active'), 400);
         }
       });
     })();
