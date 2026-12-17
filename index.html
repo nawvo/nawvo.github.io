@@ -862,11 +862,21 @@
       border-radius: 10px;
     }
 
+    /* Company Name under Logo: White Color */
     .initiative-name {
       font-size: 24px;
       font-weight: 700;
-      margin-bottom: 15px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    /* Designation right below Company Name */
+    .initiative-role {
+      font-size: 15px;
+      font-weight: 600;
       color: #00d4ff;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
     }
 
     .initiative-desc {
@@ -1635,24 +1645,28 @@
      <div class="initiative-card reveal-on-scroll reveal-delay-1">
       <img src="https://nawvo.github.io/dtti.png?v=2" alt="DTTI Logo" class="initiative-logo">
       <h3 class="initiative-name">Dhaka Tex Trade International (DTTI)</h3>
+      <p class="initiative-role">Proprietor</p>
       <p class="initiative-desc">Garments trims &amp; accessories company aiming to bring positive change with honesty, quality, standards, timely service, and trust.</p>
       <a href="https://dhakatexti.github.io" target="_blank" rel="noopener noreferrer" class="initiative-link">Visit Website <i class="fa-solid fa-angle-right"></i></a>
      </div>
      <div class="initiative-card reveal-on-scroll reveal-delay-2">
       <img src="https://nawvo.github.io/ys.png?v=2" alt="Yathiq Shop Logo" class="initiative-logo">
       <h3 class="initiative-name">Yathiq Shop</h3>
+      <p class="initiative-role">Chief Executive</p>
       <p class="initiative-desc">An e-commerce website to purchase clothing, perfumes, food, gadgets, electronics, and more. Currently focused on clothing; future plans include all products. Our aim is to transform e-commerce in Bangladesh with honesty, quality, budget-friendly rates, and trust.</p>
       <a href="https://yathiqshop.com" target="_blank" rel="noopener noreferrer" class="initiative-link">Visit Website <i class="fa-solid fa-angle-right"></i></a>
      </div>
      <div class="initiative-card reveal-on-scroll reveal-delay-3">
       <img src="https://nawvo.github.io/lilipa.png?v=2" alt="LILIPA Logo" class="initiative-logo">
       <h3 class="initiative-name">LILIPA Interior &amp; Maintenance</h3>
+      <p class="initiative-role">Chief Executive</p>
       <p class="initiative-desc">Let’s decorate, let’s take care. Interior and maintenance services delivered with honesty, quality and timely service.</p>
       <a href="https://lilipainterior.github.io/" target="_blank" rel="noopener noreferrer" class="initiative-link">Visit Website <i class="fa-solid fa-angle-right"></i></a>
      </div>
      <div class="initiative-card reveal-on-scroll reveal-delay-4">
       <img src="https://nawvo.github.io/mhp.png?v=2" alt="Manush Hou Prothome Logo" class="initiative-logo">
-      <h3 class="initiative-name"><span lang="bn">মানুষ হও প্রথমে</span> (Manush Hou Prothome)</h3>
+      <h3 class="initiative-name"><span lang="bn">মানুষ হও প্রথমে</span></h3>
+      <p class="initiative-role">Founder &amp; Inspirational Speaker</p>
       <p class="initiative-desc">Child-oriented programme teaching morals, manners, and values to children under 14–15 in schools, madrasas, and community centers.</p>
       <a href="https://manushhoup.github.io" target="_blank" rel="noopener noreferrer" class="initiative-link">Visit Website <i class="fa-solid fa-angle-right"></i></a>
      </div>
@@ -1757,7 +1771,6 @@
     (function() {
       'use strict';
 
-      // Prevent framing / clickjacking if embedded externally
       try {
         if (window.top !== window.self) {
           window.top.location = window.self.location;
@@ -2117,7 +2130,7 @@
       
       document.querySelector('.portfolio-wrapper').style.background = bgColor;
       
-      document.querySelectorAll('.cta-card-title, .education-label, .certification-label, .countries-label, .contact-label, .experience-title').forEach(el => {
+      document.querySelectorAll('.cta-card-title, .education-label, .certification-label, .countries-label, .initiative-role, .contact-label, .experience-title').forEach(el => {
         el.style.color = accentColor;
       });
       
