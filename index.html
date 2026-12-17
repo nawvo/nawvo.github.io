@@ -3,6 +3,10 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:; style-src 'self' https: 'unsafe-inline'; script-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self';">
   <title>Md Liton Shikder</title>
   <meta name="description" content="QMS Auditor | Entrepreneur | Inspirational Speaker">
   
@@ -41,7 +45,7 @@
   <!-- Noto Sans Bengali for Bengali text -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome for social media icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   
   <!-- Welcome Page Styles -->
   <style>
@@ -493,25 +497,25 @@
       font-size: clamp(42px, 8.5vw, 65px);
       font-weight: 900;
       margin-bottom: 5px;
-      color: #ffffff; /* Pure White */
-      -webkit-text-stroke: 0.3px rgba(0, 31, 63, 0.3); /* Very thin Navy Blue outline */
+      color: #ffffff;
+      -webkit-text-stroke: 0.3px rgba(0, 31, 63, 0.3);
       letter-spacing: -0.5px;
       line-height: 1;
       text-align: center;
       padding: 0 10px;
       text-shadow: 
         0 0 15px rgba(255, 255, 255, 0.4), 
-        0 0 5px rgba(255, 255, 255, 0.2); /* Soft sophisticated white glow */
+        0 0 5px rgba(255, 255, 255, 0.2);
     }
 
     /* Designation Section - Electric Cyan/Diamond Blue Theme (4s cycle synced with photos) */
     #heroDesignation {
       font-size: clamp(24px, 6vw, 40px);
       font-weight: 800;
-      color: #00E5FF; /* Electric Cyan/Diamond Blue */
+      color: #00E5FF;
       letter-spacing: 2px;
       text-transform: uppercase;
-      text-shadow: 0 0 12px rgba(0, 229, 255, 0.6); /* Vibrant glow */
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
       margin-top: 8px;
       margin-bottom: 30px;
       text-align: center;
@@ -542,8 +546,8 @@
                  holdDisplay 2.7s 0.8s forwards,
                  hideText 0.5s 3.5s forwards;
       opacity: 0;
-      color: #00E5FF; /* Electric Cyan/Diamond Blue */
-      text-shadow: 0 0 12px rgba(0, 229, 255, 0.6); /* Vibrant glow */
+      color: #00E5FF;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
     }
 
     @keyframes rightToLeftReveal {
@@ -597,7 +601,7 @@
     .scroll-indicator::before {
       content: '↓';
       font-size: 30px;
-      color: #00E5FF; /* Electric Cyan/Diamond Blue */
+      color: #00E5FF;
     }
 
     /* Content Sections */
@@ -618,7 +622,6 @@
       padding-bottom: 15px;
     }
 
-    /* Section title underline with Electric Cyan/Diamond Blue theme */
     .section-title::after {
       content: '';
       position: absolute;
@@ -627,9 +630,9 @@
       transform: translateX(-50%);
       width: 80px;
       height: 4px;
-      background: #00E5FF; /* Electric Cyan/Diamond Blue */
+      background: #00E5FF;
       border-radius: 2px;
-      box-shadow: 0 0 8px rgba(0, 229, 255, 0.6); /* Subtle glow to match text style */
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
     }
 
     /* About Card */
@@ -651,23 +654,21 @@
       border-color: rgba(74, 158, 255, 0.4);
     }
 
-    /* CRITICAL FIX: Clean, Professional About Text Typography */
     .about-text {
       font-family: 'Inter', sans-serif;
       font-size: 19px;
       line-height: 1.6;
       word-spacing: normal;
       letter-spacing: normal;
-      color: #ffffff; /* PURE WHITE for maximum contrast - FIXED */
+      color: #ffffff;
       font-weight: 400;
       text-align: left;
       margin-bottom: 20px;
     }
 
-    /* Updated: Keywords with Extra-Bold weight (800 instead of 600) */
     .highlight-keyword {
-      color: #ffffff; /* Pure white to match rest of text */
-      font-weight: 800; /* Inter Extra-Bold weight - UPDATED FROM 600 TO 800 */
+      color: #ffffff;
+      font-weight: 800;
     }
 
     .info-grid {
@@ -679,13 +680,13 @@
 
     .info-item {
       background: rgba(74, 158, 255, 0.08);
-      padding: 20px; /* Reduced from 30px 25px for compact layout */
+      padding: 20px;
       border-radius: 12px;
       border: 1px solid rgba(74, 158, 255, 0.2);
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
-      height: auto; /* Ensure no fixed height */
+      height: auto;
     }
 
     .info-item:hover {
@@ -694,11 +695,10 @@
       transform: translateY(-3px);
     }
 
-    /* UPDATED: Education and Certification Label Styling - Fixed 22px */
-    .education-label, .certification-label {
-      font-size: 22px; /* Fixed 22px as requested */
+    .education-label, .certification-label, .countries-label {
+      font-size: 22px;
       font-weight: 700;
-      margin-bottom: 12px; /* Slightly reduced for compact layout */
+      margin-bottom: 12px;
       text-transform: none;
       text-align: left;
       font-family: 'Poppins', sans-serif;
@@ -706,53 +706,98 @@
       display: inline-block;
     }
 
-    /* UPDATED: Line 1 Styling - Degree/Certification Title (17px) */
     .degree-title, .certification-title {
       font-family: 'Inter', sans-serif;
-      font-size: 17px; /* 17px as requested */
-      font-weight: 700; /* Bold (700) as requested */
-      color: #ffffff; /* Pure White as requested */
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
       line-height: 1.3;
-      margin-bottom: 2px; /* Reduced gap */
+      margin-bottom: 2px;
       text-align: left;
     }
 
-    /* UPDATED: ISO Certification Line Styling (15px, Medium weight, Almost white) */
     .certification-iso {
       font-family: 'Inter', sans-serif;
-      font-size: 15px; /* 15px as requested - slightly smaller than line 1 but larger than institution */
-      font-weight: 500; /* Medium (500) as requested */
-      color: rgba(255, 255, 255, 0.95); /* Almost white - brighter than institution name */
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
       line-height: 1.4;
-      margin-bottom: 2px; /* Reduced gap */
+      margin-bottom: 2px;
       text-align: left;
     }
 
-    /* UPDATED: Line 3 Styling - Institution/Company (14px) */
     .degree-institution, .certification-company {
       font-family: 'Inter', sans-serif;
-      font-size: 14px; /* 14px as requested */
-      font-weight: 400; /* Regular (400) as requested */
-      color: rgba(255, 255, 255, 0.7); /* Muted white as requested */
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.7);
       line-height: 1.4;
-      margin-top: 2px; /* Small gap after previous line */
+      margin-top: 2px;
       text-align: left;
     }
 
-    /* Remove old education-text and certification-text styles */
     .education-text, .certification-text {
       font-family: 'Inter', sans-serif;
       text-align: left;
     }
 
-    /* UPDATED: Experience Section - Changed to match Initiatives section */
+    /* Countries Visited Badges */
+    .countries-box {
+      margin-top: 25px;
+      background: rgba(74, 158, 255, 0.08);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 158, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .countries-box:hover {
+      background: rgba(74, 158, 255, 0.15);
+      border-color: rgba(74, 158, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .countries-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(10, 22, 40, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .country-badge:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.7);
+      box-shadow: 0 6px 16px rgba(0, 229, 255, 0.2);
+    }
+
+    .country-flag {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Experience Section */
     .experience-grid {
       display: grid;
       gap: 20px;
     }
 
     .experience-item {
-      /* EXACT SAME STYLES AS INITIATIVE-CARD */
       background: linear-gradient(135deg, rgba(10, 22, 40, 0.9) 0%, rgba(30, 58, 95, 0.8) 100%);
       backdrop-filter: blur(20px);
       border: 1px solid rgba(74, 158, 255, 0.25);
@@ -772,13 +817,13 @@
     .experience-title {
       font-size: 18px;
       font-weight: 600;
-      color: #00d4ff; /* Changed from #4a9eff to #00d4ff */
+      color: #00d4ff;
       margin-bottom: 8px;
     }
 
     .experience-desc {
       font-size: 16px;
-      color: #ffffff; /* Changed from rgba(255, 255, 255, 0.8) to #ffffff (pure white) */
+      color: #ffffff;
     }
 
     /* Initiatives Section */
@@ -817,12 +862,11 @@
       border-radius: 10px;
     }
 
-    /* UPDATED: Initiative name color changed to #00d4ff */
     .initiative-name {
       font-size: 24px;
       font-weight: 700;
       margin-bottom: 15px;
-      color: #00d4ff; /* CHANGED FROM #4a9eff to #00d4ff */
+      color: #00d4ff;
     }
 
     .initiative-desc {
@@ -833,7 +877,6 @@
       flex-grow: 1;
     }
 
-    /* UPDATED FIX: Use Font Awesome angle-right icon */
     .initiative-link {
       font-size: 14px;
       font-weight: 600;
@@ -841,7 +884,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px; /* Adjusted gap for perfect alignment */
+      gap: 6px;
       transition: all 0.3s ease;
       cursor: pointer;
       line-height: 1;
@@ -849,7 +892,7 @@
 
     .initiative-link i {
       transition: transform 0.3s ease;
-      font-size: 14px; /* Match the font size of the text */
+      font-size: 14px;
       line-height: 1;
       vertical-align: middle;
     }
@@ -862,11 +905,11 @@
       transform: translateX(5px);
     }
 
-    /* UPDATED: Contact Section - Compact clickable cards with Font Awesome icons */
+    /* Contact Section */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px; /* Reduced gap */
+      gap: 20px;
       margin-bottom: 40px;
     }
 
@@ -875,15 +918,15 @@
       backdrop-filter: blur(15px);
       border: 1px solid rgba(74, 158, 255, 0.25);
       border-radius: 15px;
-      padding: 20px; /* Reduced padding */
+      padding: 20px;
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: center;
       gap: 15px;
-      text-decoration: none; /* Remove underline from links */
-      color: inherit; /* Inherit text color */
+      text-decoration: none;
+      color: inherit;
     }
 
     .contact-item:hover {
@@ -893,29 +936,28 @@
     }
 
     .contact-icon {
-      color: #00d4ff; /* Icon color */
-      font-size: 20px; /* Icon size */
-      width: 40px; /* Fixed width for alignment */
+      color: #00d4ff;
+      font-size: 20px;
+      width: 40px;
       height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0; /* Prevent icon from shrinking */
+      flex-shrink: 0;
     }
 
-    /* UPDATED: Contact label color changed to #00d4ff */
     .contact-label {
       font-size: 12px;
       font-weight: 600;
-      color: #00d4ff; /* CHANGED FROM #4a9eff to #00d4ff */
+      color: #00d4ff;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 3px; /* Reduced margin */
+      margin-bottom: 3px;
       text-align: left;
     }
 
     .contact-value {
-      font-size: 15px; /* Slightly reduced */
+      font-size: 15px;
       color: rgba(255, 255, 255, 0.9);
       word-break: break-word;
       text-align: left;
@@ -923,8 +965,8 @@
     }
 
     .contact-details {
-      flex-grow: 1; /* Allow details to take remaining space */
-      min-width: 0; /* Prevent overflow */
+      flex-grow: 1;
+      min-width: 0;
     }
 
     .social-media {
@@ -938,7 +980,7 @@
       display: inline-block;
       transition: transform 0.3s ease;
       font-size: 50px;
-      color: #ffffff; /* PURE WHITE as requested */
+      color: #ffffff;
       width: 50px;
       height: 50px;
       display: flex;
@@ -948,7 +990,7 @@
 
     .social-icon:hover {
       transform: scale(1.2) rotate(5deg);
-      color: #ffffff; /* Keep white on hover too */
+      color: #ffffff;
       opacity: 0.9;
     }
 
@@ -956,10 +998,10 @@
       width: 50px;
       height: 50px;
       object-fit: contain;
-      filter: brightness(0) invert(1); /* Make Hikmah icon white */
+      filter: brightness(0) invert(1);
     }
 
-    /* UPDATED: Modern Glassmorphism CTA Cards Section - Single Row Layout */
+    /* CTA Cards Section */
     .cta-section {
       position: relative;
       max-width: 1200px;
@@ -1002,16 +1044,16 @@
       backdrop-filter: blur(20px);
       border: 1px solid rgba(0, 229, 255, 0.2);
       border-radius: 20px;
-      padding: 20px 25px; /* Adjusted padding for single row */
+      padding: 20px 25px;
       display: flex;
       align-items: center;
-      justify-content: space-between; /* Spread items across the row */
+      justify-content: space-between;
       text-decoration: none;
       color: inherit;
       transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       position: relative;
       overflow: hidden;
-      min-height: auto; /* Let height adjust naturally */
+      min-height: auto;
     }
 
     .cta-card::before {
@@ -1040,35 +1082,32 @@
       outline-offset: 2px;
     }
 
-    /* Updated: Logo with thin golden gradient border and minimal styling */
     .cta-logo {
-      width: 50px; /* Slightly smaller for single row */
+      width: 50px;
       height: 50px;
       object-fit: contain;
       border-radius: 10px;
       flex-shrink: 0;
-      padding: 3px; /* Minimal padding */
+      padding: 3px;
       border: 1.5px solid transparent;
       background: 
         linear-gradient(rgba(10, 22, 40, 0.9), rgba(10, 22, 40, 0.9)) padding-box,
-        linear-gradient(45deg, #FFD700, #FFA500, #FFD700) border-box; /* Golden gradient border */
+        linear-gradient(45deg, #FFD700, #FFA500, #FFD700) border-box;
     }
 
-    /* Updated: Title moved to center/next to logo */
     .cta-card-title {
       font-size: 18px;
       font-weight: 700;
       color: #00E5FF;
       line-height: 1.3;
-      margin: 0 15px; /* Space between logo and title, title and arrow */
-      flex-grow: 1; /* Take available space */
+      margin: 0 15px;
+      flex-grow: 1;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Remove description class */
     .cta-card-desc {
       display: none;
     }
@@ -1256,26 +1295,30 @@
         color: #ffffff;
       }
 
-      /* Updated responsive styles for new classes */
-      .education-label, .certification-label {
+      .education-label, .certification-label, .countries-label {
         font-size: 20px;
         margin-bottom: 10px;
       }
 
       .degree-title, .certification-title {
-        font-size: 16px; /* Adjusted for mobile */
+        font-size: 16px;
       }
 
       .certification-iso {
-        font-size: 14px; /* Adjusted for mobile */
+        font-size: 14px;
       }
 
       .degree-institution, .certification-company {
-        font-size: 13px; /* Adjusted for mobile */
+        font-size: 13px;
       }
 
-      .info-item {
-        padding: 18px 20px; /* Slightly reduced for mobile */
+      .info-item, .countries-box {
+        padding: 18px 20px;
+      }
+
+      .country-badge {
+        font-size: 14px;
+        padding: 7px 14px;
       }
 
       .info-grid {
@@ -1288,14 +1331,13 @@
 
       .contact-grid {
         grid-template-columns: 1fr;
-        gap: 15px; /* Reduced gap for mobile */
+        gap: 15px;
       }
 
       .contact-item {
-        padding: 18px; /* Reduced padding for mobile */
+        padding: 18px;
       }
 
-      /* Updated CTA responsive styles for single row */
       .cta-section {
         padding: 60px 15px;
       }
@@ -1317,7 +1359,7 @@
       .cta-card-title {
         font-size: 16px;
         margin: 0 12px;
-        white-space: normal; /* Allow wrapping on mobile */
+        white-space: normal;
       }
 
       .cta-arrow {
@@ -1367,8 +1409,7 @@
         color: #ffffff;
       }
 
-      /* Updated responsive styles for new classes */
-      .education-label, .certification-label {
+      .education-label, .certification-label, .countries-label {
         font-size: 18px;
         margin-bottom: 8px;
       }
@@ -1385,13 +1426,23 @@
         font-size: 12px;
       }
 
-      .info-item {
-        padding: 16px 18px; /* Further reduced for small mobile */
+      .info-item, .countries-box {
+        padding: 16px 18px;
+      }
+
+      .country-badge {
+        font-size: 13px;
+        padding: 6px 12px;
+        gap: 7px;
+      }
+
+      .country-flag {
+        font-size: 18px;
       }
 
       .contact-item {
-        padding: 16px; /* Further reduced for small mobile */
-        gap: 12px; /* Reduced gap for small mobile */
+        padding: 16px;
+        gap: 12px;
       }
 
       .contact-icon {
@@ -1401,10 +1452,9 @@
       }
 
       .contact-value {
-        font-size: 14px; /* Adjusted for mobile */
+        font-size: 14px;
       }
 
-      /* Updated CTA responsive styles for small mobile - single row */
       .cta-section {
         padding: 50px 10px;
       }
@@ -1427,7 +1477,7 @@
       .cta-arrow {
         width: 40px;
         height: 40px;
-        min-width: 40px; /* Prevent shrinking */
+        min-width: 40px;
       }
 
       .cta-arrow i {
@@ -1498,7 +1548,7 @@
      <p id="heroDesignation" class="designation-container"><span class="reveal-text"></span></p>
     </div>
     <div class="scroll-indicator"></div>
-   </section><!-- About Section - FIXED: All content reveals together and appears with minimal scroll -->
+   </section><!-- About Section -->
    <section class="content-section">
     <div class="reveal-on-scroll about-section-wrapper">
      <h2 class="section-title" id="aboutHeading">About Me</h2>
@@ -1523,6 +1573,20 @@
          <div class="certification-iso">ISO 9001:2015</div>
          <div class="certification-company">Bureau Veritas – Bahrain</div>
         </div>
+       </div>
+      </div>
+
+      <!-- Countries Visited -->
+      <div class="countries-box">
+       <div class="countries-label">
+        Countries Visited
+       </div>
+       <div class="countries-list" aria-label="Countries Visited">
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Bahrain Flag">🇧🇭</span><span>Bahrain</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Oman Flag">🇴🇲</span><span>Oman</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="UAE Flag">🇦🇪</span><span>UAE</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Saudi Arabia Flag">🇸🇦</span><span>Saudi Arabia</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="India Flag">🇮🇳</span><span>India</span></span>
        </div>
       </div>
      </div>
@@ -1654,7 +1718,7 @@
        <img src="https://nawvo.github.io/hikmah_logo.png" alt="Hikmah" class="social-icon-img">
      </a>
     </div>
-   </section><!-- UPDATED: Modern Glassmorphism CTA Cards Section - Single Row Layout -->
+   </section><!-- CTA Cards Section -->
    <section class="cta-section">
     <h2 class="cta-title reveal-on-scroll" id="ctaButtonText">Visit My Initiatives</h2>
     <div class="cta-grid">
@@ -1688,14 +1752,22 @@
    </footer>
   </div>
 
-  <!-- Anti-Download, Anti-Copy & Screenshot Deterrent Script -->
+  <!-- Anti-Download, Anti-Copy, Anti-Tamper & Screenshot Deterrent Script -->
   <script>
     (function() {
+      'use strict';
+
+      // Prevent framing / clickjacking if embedded externally
+      try {
+        if (window.top !== window.self) {
+          window.top.location = window.self.location;
+        }
+      } catch (e) {}
+
       const shield = document.getElementById('screenshotShield');
       const watermark = document.getElementById('deterrentWatermark');
       let shieldTimer = null;
 
-      // Populate subtle watermark tiles across viewport
       if (watermark) {
         const count = 36;
         for (let i = 0; i < count; i++) {
@@ -1722,23 +1794,19 @@
         }, duration);
       }
 
-      // Block right-click menu
       document.addEventListener('contextmenu', function(e) {
         e.preventDefault();
         triggerShield(1200);
       });
 
-      // Block dragging images or elements
       document.addEventListener('dragstart', function(e) {
         e.preventDefault();
       });
 
-      // Block text selection
       document.addEventListener('selectstart', function(e) {
         e.preventDefault();
       });
 
-      // Block copy/cut
       document.addEventListener('copy', function(e) {
         e.preventDefault();
         if (e.clipboardData) {
@@ -1752,7 +1820,6 @@
         clearClipboardSafe();
       });
 
-      // Block common save/view-source/inspect/screenshot shortcuts on keydown & keyup
       function handleProtectedKeys(e) {
         const key = (e.key || '').toLowerCase();
         const code = (e.code || '').toLowerCase();
@@ -1782,7 +1849,6 @@
       document.addEventListener('keydown', handleProtectedKeys);
       document.addEventListener('keyup', handleProtectedKeys);
 
-      // Show shield briefly when tab loses visibility or window loses focus
       document.addEventListener('visibilitychange', function() {
         if (document.hidden && shield) {
           shield.classList.add('active');
@@ -1807,50 +1873,42 @@
 
   <!-- Welcome Page Script -->
   <script>
-    // Welcome Page Configuration
-    const WELCOME_CONFIG = {
+    const WELCOME_CONFIG = Object.freeze({
       line1Text: "Hello!",
       line2Text: "Glad you're here.",
-      totalDuration: 3000, // ms
-      helloDuration: 1500, // ms
-      revealDuration: 1500, // ms
+      totalDuration: 3000,
+      helloDuration: 1500,
+      revealDuration: 1500,
       particleCount: 45,
       particleColor: 'rgba(74, 158, 255, 0.45)'
-    };
+    });
 
-    // Initialize Welcome Page
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       
-      // Set text content
       document.getElementById('welcomeLine1').textContent = WELCOME_CONFIG.line1Text;
       document.getElementById('welcomeLine2').textContent = WELCOME_CONFIG.line2Text;
       
-      // Create welcome particles
       createWelcomeParticles();
       
-      // Handle animation sequence
       if (prefersReducedMotion) {
         handleReducedMotionWelcome();
       } else {
         startWelcomeAnimationSequence();
       }
       
-      // Always fade out after 3 seconds total
       setTimeout(() => {
         document.getElementById('welcomeOverlay').classList.add('fade-out');
         
-        // Remove from DOM after fade out completes
         setTimeout(() => {
           const welcomeOverlay = document.getElementById('welcomeOverlay');
           if (welcomeOverlay && welcomeOverlay.parentNode) {
             welcomeOverlay.parentNode.removeChild(welcomeOverlay);
           }
-        }, 800); // Match transition duration
+        }, 800);
       }, WELCOME_CONFIG.totalDuration);
     });
 
-    // Welcome Particle System
     function createWelcomeParticles() {
       const container = document.getElementById('welcomeParticles');
       const particleCount = WELCOME_CONFIG.particleCount;
@@ -1876,33 +1934,25 @@
       }
     }
 
-    // Welcome Animation Sequence
     function startWelcomeAnimationSequence() {
       const line1 = document.getElementById('welcomeLine1');
       const line2 = document.getElementById('welcomeLine2');
       const revealMask = document.getElementById('welcomeRevealMask');
       
-      // Start first line animation immediately
       line1.classList.add('welcome-line-1');
       
-      // After first line completes (1500ms), start second line
       setTimeout(() => {
-        // Start second line reveal
         line2.classList.add('welcome-line-2');
         revealMask.classList.add('welcome-reveal-mask');
       }, WELCOME_CONFIG.helloDuration);
     }
 
-    // Reduced Motion Handling for Welcome Page
     function handleReducedMotionWelcome() {
       const line1 = document.getElementById('welcomeLine1');
       const line2 = document.getElementById('welcomeLine2');
       const revealMask = document.getElementById('welcomeRevealMask');
       
-      // Hide first line immediately
       line1.style.display = 'none';
-      
-      // Show second line immediately
       line2.style.opacity = '1';
       line2.style.transform = 'translateY(0)';
       line2.style.clipPath = 'inset(0 0 0 0)';
@@ -1912,8 +1962,7 @@
 
   <!-- Original Portfolio Script -->
   <script>
-    // Configuration
-    const defaultConfig = {
+    const defaultConfig = Object.freeze({
       hero_name: "Md. Liton Shikder",
       hero_designation: "QMS Auditor | Entrepreneur | Inspirational Speaker",
       about_heading: "About Me",
@@ -1932,13 +1981,12 @@
       accent_color: "#4a9eff",
       font_family: "Poppins",
       font_size: 16
-    };
+    });
 
-    // Synced 4s cycle with the 4 photos (Entrepreneur, Inspirational Speaker, Singer, QMS Auditor)
     const heroDesignation = document.getElementById('heroDesignation');
     const revealText = heroDesignation.querySelector('.reveal-text');
     
-    const designations = ['ENTREPRENEUR', 'INSPIRATIONAL SPEAKER', 'SINGER', 'QMS AUDITOR'];
+    const designations = Object.freeze(['ENTREPRENEUR', 'INSPIRATIONAL SPEAKER', 'SINGER', 'QMS AUDITOR']);
     let currentIndex = 0;
     
     function animateDesignation() {
@@ -1956,7 +2004,6 @@
       setTimeout(animateDesignation, 4000);
     }
     
-    // Generate animated particles
     function createParticles() {
       const particlesContainer = document.getElementById('particles');
       const particleCount = 50;
@@ -1972,7 +2019,6 @@
       }
     }
 
-    // Smooth scroll for scroll indicator
     document.querySelector('.scroll-indicator').addEventListener('click', () => {
       window.scrollTo({
         top: window.innerHeight,
@@ -1980,7 +2026,6 @@
       });
     });
 
-    // Micro-interaction for CTA cards on keyboard focus
     document.querySelectorAll('.cta-card').forEach(card => {
       card.addEventListener('focus', function() {
         this.style.transform = 'translateY(-5px)';
@@ -1993,12 +2038,10 @@
       });
     });
 
-    // Scroll Reveal Animation with special handling for About section
     function initScrollReveal() {
       const revealElements = document.querySelectorAll('.reveal-on-scroll:not(.about-section-wrapper)');
       const aboutSection = document.querySelector('.about-section-wrapper');
       
-      // Special observer for About section - triggers with minimal scroll
       if (aboutSection) {
         const aboutObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
@@ -2009,14 +2052,13 @@
           });
         }, {
           root: null,
-          rootMargin: '200px 0px 0px 0px', // Triggers 200px before entering viewport
+          rootMargin: '200px 0px 0px 0px',
           threshold: 0
         });
         
         aboutObserver.observe(aboutSection);
       }
       
-      // Regular observer for other sections
       if (!revealElements.length) return;
       
       const observerOptions = {
@@ -2039,7 +2081,6 @@
       });
     }
 
-    // Element SDK implementation
     async function onConfigChange(config) {
       const heroName = document.getElementById('heroName');
       const aboutHeading = document.getElementById('aboutHeading');
@@ -2055,12 +2096,10 @@
       const customFont = config.font_family || defaultConfig.font_family;
       const baseFontStack = 'sans-serif';
       
-      // Update text content
       if (heroName) heroName.textContent = config.hero_name || defaultConfig.hero_name;
       if (aboutHeading) aboutHeading.textContent = config.about_heading || defaultConfig.about_heading;
       if (aboutText) {
         aboutText.textContent = config.about_text || defaultConfig.about_text;
-        // Ensure Inter font is always applied to about text
         aboutText.style.fontFamily = "'Inter', sans-serif";
       }
       if (educationText) educationText.textContent = config.education_text || defaultConfig.education_text;
@@ -2071,21 +2110,17 @@
       if (contactHeading) contactHeading.textContent = config.contact_heading || defaultConfig.contact_heading;
       if (ctaButtonText) ctaButtonText.textContent = config.cta_button_text || defaultConfig.cta_button_text;
 
-      // Apply font family to body
       document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
       
-      // Apply colors
       const bgColor = config.background_color || defaultConfig.background_color;
       const accentColor = config.accent_color || defaultConfig.accent_color;
       
       document.querySelector('.portfolio-wrapper').style.background = bgColor;
       
-      // Update accent colors in new CTA section
-      document.querySelectorAll('.cta-card-title, .education-label, .certification-label, .contact-label, .experience-title').forEach(el => {
+      document.querySelectorAll('.cta-card-title, .education-label, .certification-label, .countries-label, .contact-label, .experience-title').forEach(el => {
         el.style.color = accentColor;
       });
       
-      // Update CTA card borders and arrows
       document.querySelectorAll('.cta-card').forEach(card => {
         card.style.borderColor = `rgba(${hexToRgb(accentColor)}, 0.2)`;
       });
@@ -2100,12 +2135,11 @@
       });
     }
 
-    // Helper function to convert hex to rgb
     function hexToRgb(hex) {
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
       return result ? 
         `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` 
-        : '0, 229, 255'; // Default cyan
+        : '0, 229, 255';
     }
 
     function mapToCapabilities(config) {
@@ -2188,17 +2222,14 @@
       ]);
     }
 
-    // Initialize
     document.addEventListener('DOMContentLoaded', () => {
-      // Start portfolio animations after welcome page is done
       setTimeout(() => {
         animateDesignation();
         createParticles();
         initScrollReveal();
-      }, 3000); // Wait for welcome page to finish
+      }, 3000);
     });
     
-    // Listen for window resize to adjust font sizes
     window.addEventListener('resize', function() {
       if (window.elementSdk && window.elementSdk.getConfig) {
         onConfigChange(window.elementSdk.getConfig());
