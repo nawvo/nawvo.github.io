@@ -760,35 +760,62 @@
     .countries-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 16px;
+      margin-top: 8px;
     }
 
     .country-badge {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(10, 22, 40, 0.85);
-      border: 1px solid rgba(0, 229, 255, 0.32);
+      justify-content: flex-start;
+      gap: 18px;
+      box-sizing: border-box;
+      width: 9cm;
+      height: 3cm;
+      max-width: 100%;
+      padding: 0 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.95), rgba(20, 45, 80, 0.9));
+      border: 1px solid rgba(0, 229, 255, 0.35);
       color: #ffffff;
       font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
     }
 
     .country-badge:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 229, 255, 0.7);
-      box-shadow: 0 6px 16px rgba(0, 229, 255, 0.2);
+      transform: translateY(-3px);
+      border-color: rgba(0, 229, 255, 0.8);
+      box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
     }
 
     .country-flag {
-      font-size: 20px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
       line-height: 1;
+    }
+
+    .country-flag img {
+      display: block;
+      width: 84px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .country-name {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.2;
     }
 
     /* Experience Section */
@@ -1327,8 +1354,7 @@
       }
 
       .country-badge {
-        font-size: 14px;
-        padding: 7px 14px;
+        font-size: 22px;
       }
 
       .info-grid {
@@ -1441,13 +1467,14 @@
       }
 
       .country-badge {
-        font-size: 13px;
-        padding: 6px 12px;
-        gap: 7px;
+        font-size: 20px;
+        padding: 0 16px;
+        gap: 14px;
       }
 
-      .country-flag {
-        font-size: 18px;
+      .country-flag img {
+        width: 70px;
+        height: 47px;
       }
 
       .contact-item {
@@ -1592,11 +1619,11 @@
         Countries Visited
        </div>
        <div class="countries-list" aria-label="Countries Visited">
-        <span class="country-badge"><span class="country-flag" role="img" aria-label="Bahrain Flag">🇧🇭</span><span>Bahrain</span></span>
-        <span class="country-badge"><span class="country-flag" role="img" aria-label="Oman Flag">🇴🇲</span><span>Oman</span></span>
-        <span class="country-badge"><span class="country-flag" role="img" aria-label="UAE Flag">🇦🇪</span><span>UAE</span></span>
-        <span class="country-badge"><span class="country-flag" role="img" aria-label="Saudi Arabia Flag">🇸🇦</span><span>Saudi Arabia</span></span>
-        <span class="country-badge"><span class="country-flag" role="img" aria-label="India Flag">🇮🇳</span><span>India</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Bahrain Flag"><img src="https://flagcdn.com/w160/bh.png" srcset="https://flagcdn.com/w320/bh.png 2x" alt="Bahrain flag" loading="lazy" onerror="this.parentNode.textContent='🇧🇭'"></span><span class="country-name">Bahrain</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Oman Flag"><img src="https://flagcdn.com/w160/om.png" srcset="https://flagcdn.com/w320/om.png 2x" alt="Oman flag" loading="lazy" onerror="this.parentNode.textContent='🇴🇲'"></span><span class="country-name">Oman</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="UAE Flag"><img src="https://flagcdn.com/w160/ae.png" srcset="https://flagcdn.com/w320/ae.png 2x" alt="UAE flag" loading="lazy" onerror="this.parentNode.textContent='🇦🇪'"></span><span class="country-name">UAE</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="Saudi Arabia Flag"><img src="https://flagcdn.com/w160/sa.png" srcset="https://flagcdn.com/w320/sa.png 2x" alt="Saudi Arabia flag" loading="lazy" onerror="this.parentNode.textContent='🇸🇦'"></span><span class="country-name">Saudi Arabia</span></span>
+        <span class="country-badge"><span class="country-flag" role="img" aria-label="India Flag"><img src="https://flagcdn.com/w160/in.png" srcset="https://flagcdn.com/w320/in.png 2x" alt="India flag" loading="lazy" onerror="this.parentNode.textContent='🇮🇳'"></span><span class="country-name">India</span></span>
        </div>
       </div>
      </div>
