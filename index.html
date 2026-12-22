@@ -192,12 +192,18 @@
         <a href="#contact" class="transition-colors hover:text-sky-300">Contact</a>
       </nav>
 
+      <div class="flex shrink-0 items-center gap-2">
+      <details id="navSocial" class="relative">
+        <summary class="cursor-pointer list-none rounded-xl border border-sky-400/50 bg-slate-900 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-slate-800 sm:text-sm">Social<span class="hidden sm:inline"> Channels</span> ▾</summary>
+        <div id="navSocialBar" class="absolute right-0 top-full z-50 mt-3 grid w-52 grid-cols-4 gap-2 rounded-2xl border border-slate-700 bg-[#0f172a] p-3 shadow-2xl shadow-black/60" aria-label="Social channels"></div>
+      </details>
       <a
         href="#contact"
-        class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300 active:scale-[0.99] sm:text-sm"
+        class="shrink-0 rounded-xl bg-sky-400 px-3 sm:px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300 active:scale-[0.99] sm:text-sm"
       >
         Business Inquiry
       </a>
+      </div>
     </div>
   </header>
 
@@ -906,6 +912,11 @@
     renderSocialBar('heroSocialBar');
     renderSocialBar('deskSocialBar');
     renderSocialBar('aboutSocialBar');
+    renderSocialBar('navSocialBar');
+    const navSocialEl = document.getElementById('navSocial');
+    document.addEventListener('click', (e) => {
+      if (!navSocialEl.contains(e.target) || e.target.closest('a')) navSocialEl.open = false;
+    });
 
     // Role rotator logic
     let activeRoleIndex = 0;
