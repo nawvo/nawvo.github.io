@@ -85,6 +85,14 @@
     }
     .glass-card:hover .logo-3d { transform: perspective(600px) rotateX(0) rotateY(0) translateY(-3px); }
 
+    /* Social buttons: nijer brand color */
+    .social-btn, .social-btn:hover { background: var(--brand-color); border-color: var(--brand-color); color: #fff; }
+    .social-btn:hover { filter: brightness(1.15); }
+    .social-btn[aria-label="X"] { background: #000; border-color: #64748b; }
+    .social-btn[aria-label="Instagram"] { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: transparent; }
+    .social-btn[aria-label="Hikmah"] { background: #fff; color: #0f172a; }
+    .social-btn[aria-label="Hikmah"] img { width: 1.6rem; height: 1.6rem; }
+
     /* Copy / save guard (screenshot bondho kora web-e somvob noy) */
     body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     input, textarea, select { -webkit-user-select: text; user-select: text; }
