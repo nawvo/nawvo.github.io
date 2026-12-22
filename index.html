@@ -206,31 +206,40 @@
           <span class="hidden h-full w-full items-center justify-center">LS</span>
         </span>
         <div>
-          <span class="block text-sm font-bold tracking-tight text-white transition-colors group-hover:text-sky-300">
+          <span data-i18n="brandName" class="block text-sm font-bold tracking-tight text-white transition-colors group-hover:text-sky-300">
             Md. Liton Shikder (Nawvo)
           </span>
         </div>
       </a>
 
       <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex" aria-label="Primary">
-        <a href="#roles" class="transition-colors hover:text-sky-300">Roles</a>
-        <a href="#about" class="transition-colors hover:text-sky-300">About</a>
-        <a href="#countries" class="transition-colors hover:text-sky-300">Global Reach</a>
-        <a href="#ventures" class="transition-colors hover:text-sky-300">Ventures</a>
-        <a href="#contact" class="transition-colors hover:text-sky-300">Contact</a>
+        <a href="#roles" data-i18n="navRoles" class="transition-colors hover:text-sky-300">Roles</a>
+        <a href="#about" data-i18n="navAbout" class="transition-colors hover:text-sky-300">About</a>
+        <a href="#countries" data-i18n="navCountries" class="transition-colors hover:text-sky-300">Global Reach</a>
+        <a href="#ventures" data-i18n="navVentures" class="transition-colors hover:text-sky-300">Ventures</a>
+        <a href="#contact" data-i18n="navContact" class="transition-colors hover:text-sky-300">Contact</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
-      <details id="navSocial" class="relative">
-        <summary class="cursor-pointer list-none rounded-xl border border-sky-400/50 bg-slate-900 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-slate-800 sm:text-sm">Social<span class="hidden sm:inline"> Channels</span> ▾</summary>
-        <div id="navSocialBar" class="absolute right-0 top-full z-50 mt-3 grid w-52 grid-cols-4 gap-2 rounded-2xl border border-slate-700 bg-[#0f172a] p-3 shadow-2xl shadow-black/60" aria-label="Social channels"></div>
-      </details>
-      <a
-        href="#contact"
-        class="shrink-0 rounded-xl bg-sky-400 px-3 sm:px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300 active:scale-[0.99] sm:text-sm"
-      >
-        Business Inquiry
-      </a>
+        <!-- EN / বাংলা Language Switch -->
+        <div class="inline-flex rounded-xl border border-slate-700 bg-slate-900 p-0.5 text-xs font-bold" role="group" aria-label="Language switch">
+          <button type="button" id="langEnBtn" class="rounded-[9px] bg-sky-400 px-2.5 py-1.5 text-slate-950 transition">EN</button>
+          <button type="button" id="langBnBtn" class="font-bn rounded-[9px] px-2.5 py-1.5 text-slate-300 transition hover:text-white">বাংলা</button>
+        </div>
+
+        <details id="navSocial" class="relative">
+          <summary class="cursor-pointer list-none rounded-xl border border-sky-400/50 bg-slate-900 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-slate-800 sm:text-sm">
+            <span data-i18n="socialBtn">Social</span><span data-i18n="socialBtnSuffix" class="hidden sm:inline"> Channels</span> ▾
+          </summary>
+          <div id="navSocialBar" class="absolute right-0 top-full z-50 mt-3 grid w-52 grid-cols-4 gap-2 rounded-2xl border border-slate-700 bg-[#0f172a] p-3 shadow-2xl shadow-black/60" aria-label="Social channels"></div>
+        </details>
+        <a
+          href="#contact"
+          data-i18n="inquiryBtn"
+          class="shrink-0 rounded-xl bg-sky-400 px-3 sm:px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300 active:scale-[0.99] sm:text-sm"
+        >
+          Business Inquiry
+        </a>
       </div>
     </div>
   </header>
@@ -242,11 +251,11 @@
       <div class="space-y-6 lg:col-span-7">
         <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
           <span class="h-2 w-2 animate-pulse rounded-full bg-sky-400"></span>
-          Multi-Venture Executive • Dhaka, Bangladesh
+          <span data-i18n="heroBadge">Multi-Venture Executive • Dhaka, Bangladesh</span>
         </div>
 
         <div class="space-y-3">
-          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+          <h1 data-i18n="heroName" class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
             Md. Liton Shikder (Nawvo)
           </h1>
 
@@ -261,7 +270,7 @@
           </div>
         </div>
 
-        <p class="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p data-i18n="heroDesc" class="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
           Bridging commercial leadership, quality management auditing, stage storytelling, and community initiatives across South Asia and the GCC.
         </p>
 
@@ -277,12 +286,14 @@
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
             href="#contact"
+            data-i18n="ctaInquiry"
             class="rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
           >
             Send Business Inquiry
           </a>
           <a
             href="#ventures"
+            data-i18n="ctaVentures"
             class="rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/50 hover:bg-slate-800/80"
           >
             Explore 4 Ventures →
@@ -291,7 +302,7 @@
 
         <!-- Quick 7-Icon Social Media Bar -->
         <div class="pt-2">
-          <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+          <p data-i18n="verifiedSocial" class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
             Verified Social Channels
           </p>
           <div id="heroSocialBar" class="flex flex-wrap items-center gap-2.5" aria-label="Social media quick links"></div>
@@ -319,7 +330,7 @@
                 LS
               </div>
               <p id="roleFallbackTitle" class="mt-4 text-lg font-bold text-white">Entrepreneur</p>
-              <p class="mt-1 text-xs text-slate-400">Photo coming soon</p>
+              <p data-i18n="photoSoon" class="mt-1 text-xs text-slate-400">Photo coming soon</p>
             </div>
 
             <!-- Subtle Gradient & Watermark -->
@@ -365,35 +376,35 @@
 
     <section id="about" class="mt-16 space-y-8">
       <div class="text-center">
-        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About Me</h2>
+        <h2 data-i18n="aboutTitle" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About Me</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7 md:col-span-2" style="--accent: #38bdf8;">
-          <h3 class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Who I Am</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior &amp; Maintenance.</p>
+          <h3 data-i18n="aboutWhoTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Who I Am</h3>
+          <p data-i18n="aboutWhoText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior &amp; Maintenance.</p>
         </article>
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7" style="--accent: #fbbf24;">
-          <h3 class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Community</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am the founder, as well as an inspirational speaker, of Manus Hou Prothome (<span class="font-bn">মানুষ হও প্রথমে</span>).</p>
+          <h3 data-i18n="aboutCommTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Community</h3>
+          <p data-i18n="aboutCommText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am the founder, as well as an inspirational speaker, of Manus Hou Prothome (<span class="font-bn">মানুষ হও প্রথমে</span>).</p>
         </article>
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7" style="--accent: #34d399;">
-          <h3 class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">My Goal</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.</p>
+          <h3 data-i18n="aboutGoalTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">My Goal</h3>
+          <p data-i18n="aboutGoalText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.</p>
         </article>
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7" style="--accent: #22d3ee;">
-          <h3 class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Commitment &amp; Leadership</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am committed to my responsibilities and strongly believe in working with commitment as a team member. Organizational leadership is more preferable to me compared to traditional leadership positions, and I strongly believe that true accomplishments can easily be achieved when people learn by experience, put consistent efforts, and tap their potential accordingly.</p>
+          <h3 data-i18n="aboutLeadTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Commitment &amp; Leadership</h3>
+          <p data-i18n="aboutLeadText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am committed to my responsibilities and strongly believe in working with commitment as a team member. Organizational leadership is more preferable to me compared to traditional leadership positions, and I strongly believe that true accomplishments can easily be achieved when people learn by experience, put consistent efforts, and tap their potential accordingly.</p>
         </article>
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7" style="--accent: #f472b6;">
-          <h3 class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">My Principle</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I personally think the "correct use of tongue and ideas can change the world". And I always prefer to verify before believing.</p>
+          <h3 data-i18n="aboutPrinTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">My Principle</h3>
+          <p data-i18n="aboutPrinText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I personally think the "correct use of tongue and ideas can change the world". And I always prefer to verify before believing.</p>
         </article>
       </div>
 
       <div class="flex flex-col items-center gap-3">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Verified Social Channels</p>
+        <p data-i18n="verifiedSocial" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Verified Social Channels</p>
         <div id="aboutSocialBar" class="flex flex-wrap items-center justify-center gap-2.5" aria-label="About social links"></div>
       </div>
     </section>
@@ -401,42 +412,42 @@
     <!-- 2. Visited Countries Trust Strip -->
     <section id="countries" class="mt-16 space-y-8">
       <div class="text-center">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Global Presence</p>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Visited Countries &amp; Regional Exposure</h2>
+        <p data-i18n="countriesEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Global Presence</p>
+        <h2 data-i18n="countriesTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Visited Countries &amp; Regional Exposure</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
-        <p class="mt-4 text-sm text-slate-400">Trade • Auditing • Community Engagement</p>
+        <p data-i18n="countriesSub" class="mt-4 text-sm text-slate-400">Trade • Auditing • Community Engagement</p>
       </div>
 
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <article class="glass-card pro-card flex flex-col items-center rounded-2xl p-5 text-center" style="--accent: #38bdf8;">
           <span class="self-end text-lg font-extrabold text-slate-700" aria-hidden="true">01</span>
           <div class="logo-3d flex h-16 w-16 items-center justify-center border border-slate-600 bg-white text-3xl" aria-hidden="true">🇧🇭</div>
-          <h3 class="mt-5 text-base font-bold text-white">Bahrain</h3>
+          <h3 data-i18n="cBahrain" class="mt-5 text-base font-bold text-white">Bahrain</h3>
           <p class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">GCC</p>
         </article>
         <article class="glass-card pro-card flex flex-col items-center rounded-2xl p-5 text-center" style="--accent: #22d3ee;">
           <span class="self-end text-lg font-extrabold text-slate-700" aria-hidden="true">02</span>
           <div class="logo-3d flex h-16 w-16 items-center justify-center border border-slate-600 bg-white text-3xl" aria-hidden="true">🇴🇲</div>
-          <h3 class="mt-5 text-base font-bold text-white">Oman</h3>
+          <h3 data-i18n="cOman" class="mt-5 text-base font-bold text-white">Oman</h3>
           <p class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">GCC</p>
         </article>
         <article class="glass-card pro-card flex flex-col items-center rounded-2xl p-5 text-center" style="--accent: #34d399;">
           <span class="self-end text-lg font-extrabold text-slate-700" aria-hidden="true">03</span>
           <div class="logo-3d flex h-16 w-16 items-center justify-center border border-slate-600 bg-white text-3xl" aria-hidden="true">🇦🇪</div>
-          <h3 class="mt-5 text-base font-bold text-white">UAE</h3>
+          <h3 data-i18n="cUae" class="mt-5 text-base font-bold text-white">UAE</h3>
           <p class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">GCC</p>
         </article>
         <article class="glass-card pro-card flex flex-col items-center rounded-2xl p-5 text-center" style="--accent: #fbbf24;">
           <span class="self-end text-lg font-extrabold text-slate-700" aria-hidden="true">04</span>
           <div class="logo-3d flex h-16 w-16 items-center justify-center border border-slate-600 bg-white text-3xl" aria-hidden="true">🇸🇦</div>
-          <h3 class="mt-5 text-base font-bold text-white">Saudi Arabia</h3>
+          <h3 data-i18n="cSaudi" class="mt-5 text-base font-bold text-white">Saudi Arabia</h3>
           <p class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">GCC</p>
         </article>
         <article class="glass-card pro-card flex flex-col items-center rounded-2xl p-5 text-center col-span-2 sm:col-span-1" style="--accent: #f472b6;">
           <span class="self-end text-lg font-extrabold text-slate-700" aria-hidden="true">05</span>
           <div class="logo-3d flex h-16 w-16 items-center justify-center border border-slate-600 bg-white text-3xl" aria-hidden="true">🇮🇳</div>
-          <h3 class="mt-5 text-base font-bold text-white">India</h3>
-          <p class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">South Asia</p>
+          <h3 data-i18n="cIndia" class="mt-5 text-base font-bold text-white">India</h3>
+          <p data-i18n="cSouthAsia" class="mt-1 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">South Asia</p>
         </article>
       </div>
     </section>
@@ -444,10 +455,10 @@
     <!-- 3. Ventures Bento Grid -->
     <section id="ventures" class="mt-16 space-y-8">
       <div class="text-center">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Ventures &amp; Initiatives</p>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Four Pillars of Work</h2>
+        <p data-i18n="venturesEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Ventures &amp; Initiatives</p>
+        <h2 data-i18n="venturesTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Four Pillars of Work</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
-        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Manufacturing, retail, interior services and community work, led with commitment.</p>
+        <p data-i18n="venturesSub" class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Manufacturing, retail, interior services and community work, led with commitment.</p>
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -459,18 +470,22 @@
             </div>
             <span class="text-3xl font-extrabold text-slate-700" aria-hidden="true">01</span>
           </div>
-          <p class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Trade</p>
-          <h3 class="mt-1 font-bn text-xl font-bold text-white">Dhaka Tex Trade International</h3>
-          <p class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
-          <p class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Garments accessories supplier and manufacturer.</p>
-          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Accessories Supply</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Manufacturing</li></ul>
+          <p data-i18n="v1Tag" class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Trade</p>
+          <h3 data-i18n="v1Title" class="mt-1 font-bn text-xl font-bold text-white">Dhaka Tex Trade International</h3>
+          <p data-i18n="v1Role" class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
+          <p data-i18n="v1Desc" class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Garments accessories supplier and manufacturer.</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li data-i18n="v1B1" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Accessories Supply</li>
+            <li data-i18n="v1B2" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Manufacturing</li>
+          </ul>
           <div class="mt-auto pt-6">
             <div class="grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <a href="https://dhakatexti.github.io/" target="_blank" rel="noopener noreferrer" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
-              <button type="button" data-topic="Dhaka Tex Trade International" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Inquire →</button>
+              <a href="https://dhakatexti.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
+              <button type="button" data-topic="Dhaka Tex Trade International" data-i18n="inquireBtn" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Inquire →</button>
             </div>
           </div>
         </article>
+
         <article class="glass-card pro-card flex flex-col rounded-2xl p-6 sm:p-7" style="--accent: #22d3ee;">
           <div class="flex items-start justify-between gap-4">
             <div class="logo-3d relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-slate-600 bg-white text-xl font-extrabold text-slate-900 sm:h-24 sm:w-24">
@@ -479,18 +494,23 @@
             </div>
             <span class="text-3xl font-extrabold text-slate-700" aria-hidden="true">02</span>
           </div>
-          <p class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Retail</p>
-          <h3 class="mt-1 font-bn text-xl font-bold text-white">Yathiq Shop</h3>
-          <p class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
-          <p class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Curated everyday essentials and lifestyle merchandise built around transparent pricing and repeat customer trust.</p>
-          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Everyday Essentials</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Lifestyle</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">E-commerce</li></ul>
+          <p data-i18n="v2Tag" class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Retail</p>
+          <h3 data-i18n="v2Title" class="mt-1 font-bn text-xl font-bold text-white">Yathiq Shop</h3>
+          <p data-i18n="v2Role" class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
+          <p data-i18n="v2Desc" class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Curated everyday essentials and lifestyle merchandise built around transparent pricing and repeat customer trust.</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li data-i18n="v2B1" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Everyday Essentials</li>
+            <li data-i18n="v2B2" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Lifestyle</li>
+            <li data-i18n="v2B3" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">E-commerce</li>
+          </ul>
           <div class="mt-auto pt-6">
             <div class="grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <a href="https://yathiq-shop.github.io/" target="_blank" rel="noopener noreferrer" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
-              <button type="button" data-topic="Yathiq Shop" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Inquire →</button>
+              <a href="https://yathiq-shop.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
+              <button type="button" data-topic="Yathiq Shop" data-i18n="inquireBtn" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Inquire →</button>
             </div>
           </div>
         </article>
+
         <article class="glass-card pro-card flex flex-col rounded-2xl p-6 sm:p-7" style="--accent: #34d399;">
           <div class="flex items-start justify-between gap-4">
             <div class="logo-3d relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-slate-600 bg-white text-xl font-extrabold text-slate-900 sm:h-24 sm:w-24">
@@ -499,18 +519,23 @@
             </div>
             <span class="text-3xl font-extrabold text-slate-700" aria-hidden="true">03</span>
           </div>
-          <p class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Services</p>
-          <h3 class="mt-1 font-bn text-xl font-bold text-white">LILIPA Interior &amp; Maintenance</h3>
-          <p class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
-          <p class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Fit-out planning, commercial and residential interiors, and preventive facility maintenance with clear milestones.</p>
-          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Fit-out Planning</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Interiors</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Maintenance</li></ul>
+          <p data-i18n="v3Tag" class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Services</p>
+          <h3 data-i18n="v3Title" class="mt-1 font-bn text-xl font-bold text-white">LILIPA Interior &amp; Maintenance</h3>
+          <p data-i18n="v3Role" class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Proprietor</p>
+          <p data-i18n="v3Desc" class="mt-4 font-bn text-sm leading-relaxed text-slate-300">Fit-out planning, commercial and residential interiors, and preventive facility maintenance with clear milestones.</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li data-i18n="v3B1" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Fit-out Planning</li>
+            <li data-i18n="v3B2" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Interiors</li>
+            <li data-i18n="v3B3" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Maintenance</li>
+          </ul>
           <div class="mt-auto pt-6">
             <div class="grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <a href="https://lilipainterior.github.io/" target="_blank" rel="noopener noreferrer" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
-              <button type="button" data-topic="LILIPA Interior &amp; Maintenance" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Request Estimate →</button>
+              <a href="https://lilipainterior.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
+              <button type="button" data-topic="LILIPA Interior & Maintenance" data-i18n="estimateBtn" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Request Estimate →</button>
             </div>
           </div>
         </article>
+
         <article class="glass-card pro-card flex flex-col rounded-2xl p-6 sm:p-7" style="--accent: #fbbf24;">
           <div class="flex items-start justify-between gap-4">
             <div class="logo-3d relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-slate-600 bg-white text-xl font-extrabold text-slate-900 sm:h-24 sm:w-24">
@@ -519,15 +544,19 @@
             </div>
             <span class="text-3xl font-extrabold text-slate-700" aria-hidden="true">04</span>
           </div>
-          <p class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Community</p>
-          <h3 class="mt-1 font-bn text-xl font-bold text-white">মানুষ হও প্রথমে</h3>
-          <p class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Inspirational Speaker</p>
-          <p class="mt-4 font-bn text-sm leading-relaxed text-slate-300">নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।</p>
-          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Keynotes</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Workshops</li><li class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Outreach</li></ul>
+          <p data-i18n="v4Tag" class="mt-6 text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Community</p>
+          <h3 data-i18n="v4Title" class="mt-1 font-bn text-xl font-bold text-white">মানুষ হও প্রথমে</h3>
+          <p data-i18n="v4Role" class="mt-1 text-xs font-semibold text-slate-400">Founder &amp; Inspirational Speaker</p>
+          <p data-i18n="v4Desc" class="mt-4 font-bn text-sm leading-relaxed text-slate-300">নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li data-i18n="v4B1" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Keynotes</li>
+            <li data-i18n="v4B2" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Workshops</li>
+            <li data-i18n="v4B3" class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300">Outreach</li>
+          </ul>
           <div class="mt-auto pt-6">
             <div class="grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <a href="https://manushhoup.github.io/" target="_blank" rel="noopener noreferrer" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
-              <button type="button" data-topic="মানুষ হও প্রথমে" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Invite Speaker →</button>
+              <a href="https://manushhoup.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite" class="rounded-xl px-4 py-2.5 text-center text-sm font-bold text-slate-950 transition hover:brightness-110" style="background: var(--accent);">Visit Website ↗</a>
+              <button type="button" data-topic="মানুষ হও প্রথমে" data-i18n="inviteBtn" class="select-venture-btn rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:bg-slate-800">Invite Speaker →</button>
             </div>
           </div>
         </article>
@@ -537,10 +566,10 @@
     <!-- 4. Featured Safe Contact & Inquiry Section -->
     <section id="contact" class="mt-16 space-y-8">
       <div class="text-center">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Safe Contact Hub</p>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Get in Touch</h2>
+        <p data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Safe Contact Hub</p>
+        <h2 data-i18n="contactTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Get in Touch</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
-        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Send a business inquiry or reach the official business desk.</p>
+        <p data-i18n="contactSub" class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Send a business inquiry or reach the official business desk.</p>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -548,8 +577,8 @@
         <div class="glass-card pro-card rounded-2xl p-6 sm:p-7 lg:col-span-7" style="--accent: #38bdf8;">
           <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-bold text-white">Send a Business Inquiry</h3>
-              <p class="text-xs text-slate-400">
+              <h3 data-i18n="formHeading" class="text-lg font-bold text-white">Send a Business Inquiry</h3>
+              <p data-i18n="formSub" class="text-xs text-slate-400">
                 Choose a venture and tell us how we can help.
               </p>
             </div>
@@ -559,7 +588,7 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="inqName" class="block text-xs font-semibold text-slate-300">
-                  Name / Organization <span class="text-sky-400">*</span>
+                  <span data-i18n="labelName">Name / Organization</span> <span class="text-sky-400">*</span>
                 </label>
                 <input
                   id="inqName"
@@ -573,7 +602,7 @@
 
               <div>
                 <label for="inqEmail" class="block text-xs font-semibold text-slate-300">
-                  Work Email <span class="text-sky-400">*</span>
+                  <span data-i18n="labelEmail">Work Email</span> <span class="text-sky-400">*</span>
                 </label>
                 <input
                   id="inqEmail"
@@ -588,7 +617,7 @@
 
             <div>
               <label for="inqTopic" class="block text-xs font-semibold text-slate-300">
-                Venture / Purpose <span class="text-sky-400">*</span>
+                <span data-i18n="labelTopic">Venture / Purpose</span> <span class="text-sky-400">*</span>
               </label>
               <select
                 id="inqTopic"
@@ -600,13 +629,13 @@
                 <option value="Yathiq Shop">Yathiq Shop</option>
                 <option value="LILIPA Interior & Maintenance">LILIPA Interior &amp; Maintenance</option>
                 <option value="মানুষ হও প্রথমে">মানুষ হও প্রথমে</option>
-                <option value="QMS Audit / Advisory">QMS Audit / Advisory</option>
+                <option value="QMS Audit / Advisory" data-i18n="optQms">QMS Audit / Advisory</option>
               </select>
             </div>
 
             <div>
               <label for="inqMessage" class="block text-xs font-semibold text-slate-300">
-                Brief Message <span class="text-sky-400">*</span>
+                <span data-i18n="labelMsg">Brief Message</span> <span class="text-sky-400">*</span>
               </label>
               <textarea
                 id="inqMessage"
@@ -634,6 +663,7 @@
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
+                data-i18n="submitBtn"
                 class="flex-1 rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300 sm:flex-none"
               >
                 Submit Business Inquiry
@@ -641,6 +671,7 @@
               <button
                 type="button"
                 id="copyBriefBtn"
+                data-i18n="copyBtn"
                 class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
               >
                 Copy Brief
@@ -648,8 +679,8 @@
             </div>
 
             <p class="pt-1 text-xs leading-relaxed text-slate-400">
-              <span class="font-semibold text-slate-300">Privacy Note:</span>
-              Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.
+              <span data-i18n="privacyLabel" class="font-semibold text-slate-300">Privacy Note:</span>
+              <span data-i18n="privacyText">Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.</span>
             </p>
           </form>
         </div>
@@ -657,7 +688,7 @@
         <!-- Right Column Card: Official Business Desk + 7 Social Icons + Security Note -->
         <aside class="glass-card pro-card flex flex-col gap-6 rounded-2xl p-6 sm:p-7 lg:col-span-5" style="--accent: #34d399;">
           <div class="space-y-5">
-            <h3 class="text-lg font-bold text-white">Official Business Desk</h3>
+            <h3 data-i18n="deskHeading" class="text-lg font-bold text-white">Official Business Desk</h3>
 
             <ul class="space-y-3 text-sm">
               <li class="flex items-start gap-4 rounded-xl border border-slate-800 bg-[#0b1120]/80 p-4">
@@ -668,8 +699,8 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Commercial Office</p>
-                  <p class="mt-0.5 font-medium text-white">10/4, Arambagh, Motijheel, Dhaka-1000</p>
+                  <p data-i18n="deskOfficeLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Commercial Office</p>
+                  <p data-i18n="deskOfficeVal" class="mt-0.5 font-medium text-white">10/4, Arambagh, Motijheel, Dhaka-1000</p>
                 </div>
               </li>
 
@@ -681,7 +712,7 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Business Email</p>
+                  <p data-i18n="deskEmailLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Business Email</p>
                   <a href="mailto:nawvo@yathiqshop.com" class="mt-0.5 block break-all font-medium text-sky-300 hover:underline">nawvo@yathiqshop.com</a>
                   <a href="mailto:dhakatexti@outlook.com" class="mt-0.5 block break-all font-medium text-sky-300 hover:underline">dhakatexti@outlook.com</a>
                 </div>
@@ -695,7 +726,7 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Speaking &amp; Events</p>
+                  <p data-i18n="deskSpeakLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Speaking &amp; Events</p>
                   <a href="mailto:manushp.2016@gmail.com" class="mt-0.5 block break-all font-medium text-sky-300 hover:underline">manushp.2016@gmail.com</a>
                 </div>
               </li>
@@ -708,14 +739,14 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Hours</p>
-                  <p class="mt-0.5 font-medium text-white">Sat–Thu, 09:00 AM – 08:00 PM (BST)</p>
+                  <p data-i18n="deskHoursLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Hours</p>
+                  <p data-i18n="deskHoursVal" class="mt-0.5 font-medium text-white">Sat–Thu, 09:00 AM – 08:00 PM (BST)</p>
                 </div>
               </li>
             </ul>
 
             <div class="border-t border-slate-800 pt-5">
-              <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p data-i18n="verifiedSocial" class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Verified Social Channels
               </p>
               <div id="deskSocialBar" class="flex flex-wrap items-center gap-2" aria-label="Business desk social links"></div>
@@ -747,39 +778,253 @@
   <!-- Footer -->
   <footer class="mt-6 border-t border-slate-800/90 bg-[#070c17]/90">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 sm:px-6 lg:px-8">
-      <p class="text-left">© Md. Liton Shikder 2026. All rights reserved</p>
+      <p data-i18n="footerCopy" class="text-left">© Md. Liton Shikder 2026. All rights reserved</p>
       <p class="text-right">
-        Designed and Developed by
-        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:underline">Md. Liton Shikder (Nawvo)</a>
+        <span data-i18n="footerCredit">Designed and Developed by</span>
+        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" data-i18n="brandName" class="font-semibold text-sky-300 hover:underline">Md. Liton Shikder (Nawvo)</a>
       </p>
     </div>
   </footer>
 
 
   <script>
+    // 0. EN / বাংলা Translations
+    const I18N = {
+      en: {
+        htmlLang: 'en',
+        brandName: 'Md. Liton Shikder (Nawvo)',
+        navRoles: 'Roles',
+        navAbout: 'About',
+        navCountries: 'Global Reach',
+        navVentures: 'Ventures',
+        navContact: 'Contact',
+        socialBtn: 'Social',
+        socialBtnSuffix: ' Channels',
+        inquiryBtn: 'Business Inquiry',
+        heroBadge: 'Multi-Venture Executive • Dhaka, Bangladesh',
+        heroName: 'Md. Liton Shikder (Nawvo)',
+        heroDesc: 'Bridging commercial leadership, quality management auditing, stage storytelling, and community initiatives across South Asia and the GCC.',
+        ctaInquiry: 'Send Business Inquiry',
+        ctaVentures: 'Explore 4 Ventures →',
+        verifiedSocial: 'Verified Social Channels',
+        photoSoon: 'Photo coming soon',
+        pauseBtn: 'Pause',
+        resumeBtn: 'Resume',
+        aboutTitle: 'About Me',
+        aboutWhoTitle: 'Who I Am',
+        aboutWhoText: 'I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior & Maintenance.',
+        aboutCommTitle: 'Community',
+        aboutCommText: 'I am the founder, as well as an inspirational speaker, of Manus Hou Prothome (মানুষ হও প্রথমে).',
+        aboutGoalTitle: 'My Goal',
+        aboutGoalText: 'My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.',
+        aboutLeadTitle: 'Commitment & Leadership',
+        aboutLeadText: 'I am committed to my responsibilities and strongly believe in working with commitment as a team member. Organizational leadership is more preferable to me compared to traditional leadership positions, and I strongly believe that true accomplishments can easily be achieved when people learn by experience, put consistent efforts, and tap their potential accordingly.',
+        aboutPrinTitle: 'My Principle',
+        aboutPrinText: 'I personally think the "correct use of tongue and ideas can change the world". And I always prefer to verify before believing.',
+        countriesEyebrow: 'Global Presence',
+        countriesTitle: 'Visited Countries & Regional Exposure',
+        countriesSub: 'Trade • Auditing • Community Engagement',
+        cBahrain: 'Bahrain',
+        cOman: 'Oman',
+        cUae: 'UAE',
+        cSaudi: 'Saudi Arabia',
+        cIndia: 'India',
+        cSouthAsia: 'South Asia',
+        venturesEyebrow: 'Ventures & Initiatives',
+        venturesTitle: 'Four Pillars of Work',
+        venturesSub: 'Manufacturing, retail, interior services and community work, led with commitment.',
+        v1Tag: 'Trade',
+        v1Title: 'Dhaka Tex Trade International',
+        v1Role: 'Founder & Proprietor',
+        v1Desc: 'Garments accessories supplier and manufacturer.',
+        v1B1: 'Accessories Supply',
+        v1B2: 'Manufacturing',
+        v2Tag: 'Retail',
+        v2Title: 'Yathiq Shop',
+        v2Role: 'Founder & Proprietor',
+        v2Desc: 'Curated everyday essentials and lifestyle merchandise built around transparent pricing and repeat customer trust.',
+        v2B1: 'Everyday Essentials',
+        v2B2: 'Lifestyle',
+        v2B3: 'E-commerce',
+        v3Tag: 'Services',
+        v3Title: 'LILIPA Interior & Maintenance',
+        v3Role: 'Founder & Proprietor',
+        v3Desc: 'Fit-out planning, commercial and residential interiors, and preventive facility maintenance with clear milestones.',
+        v3B1: 'Fit-out Planning',
+        v3B2: 'Interiors',
+        v3B3: 'Maintenance',
+        v4Tag: 'Community',
+        v4Title: 'মানুষ হও প্রথমে',
+        v4Role: 'Founder & Inspirational Speaker',
+        v4Desc: 'নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।',
+        v4B1: 'Keynotes',
+        v4B2: 'Workshops',
+        v4B3: 'Outreach',
+        visitSite: 'Visit Website ↗',
+        inquireBtn: 'Inquire →',
+        estimateBtn: 'Request Estimate →',
+        inviteBtn: 'Invite Speaker →',
+        contactEyebrow: 'Safe Contact Hub',
+        contactTitle: 'Get in Touch',
+        contactSub: 'Send a business inquiry or reach the official business desk.',
+        formHeading: 'Send a Business Inquiry',
+        formSub: 'Choose a venture and tell us how we can help.',
+        labelName: 'Name / Organization',
+        phName: 'e.g., Rahman Traders',
+        labelEmail: 'Work Email',
+        phEmail: 'you@company.com',
+        labelTopic: 'Venture / Purpose',
+        optQms: 'QMS Audit / Advisory',
+        labelMsg: 'Brief Message',
+        phMsg: 'Share project scope, event date, or audit timeline...',
+        submitBtn: 'Submit Business Inquiry',
+        copyBtn: 'Copy Brief',
+        privacyLabel: 'Privacy Note:',
+        privacyText: 'Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.',
+        deskHeading: 'Official Business Desk',
+        deskOfficeLabel: 'Commercial Office',
+        deskOfficeVal: '10/4, Arambagh, Motijheel, Dhaka-1000',
+        deskEmailLabel: 'Business Email',
+        deskSpeakLabel: 'Speaking & Events',
+        deskHoursLabel: 'Hours',
+        deskHoursVal: 'Sat–Thu, 09:00 AM – 08:00 PM (BST)',
+        footerCopy: '© Md. Liton Shikder 2026. All rights reserved',
+        footerCredit: 'Designed and Developed by',
+      },
+      bn: {
+        htmlLang: 'bn',
+        brandName: 'মো. লিটন শিকদার (নাওভো)',
+        navRoles: 'ভূমিকা',
+        navAbout: 'পরিচিতি',
+        navCountries: 'ভ্রমণ ও অভিজ্ঞতা',
+        navVentures: 'প্রতিষ্ঠানসমূহ',
+        navContact: 'যোগাযোগ',
+        socialBtn: 'সোশ্যাল',
+        socialBtnSuffix: ' চ্যানেল',
+        inquiryBtn: 'ব্যবসায়িক জিজ্ঞাসা',
+        heroBadge: 'মাল্টি-ভেঞ্চার নির্বাহী • ঢাকা, বাংলাদেশ',
+        heroName: 'মো. লিটন শিকদার (নাওভো)',
+        heroDesc: 'দক্ষিণ এশিয়া ও জিসিসি জুড়ে বাণিজ্যিক নেতৃত্ব, মান ব্যবস্থাপনা অডিট, অনুপ্রেরণামূলক বক্তব্য এবং সামাজিক উদ্যোগে যুক্ত।',
+        ctaInquiry: 'ব্যবসায়িক বার্তা পাঠান',
+        ctaVentures: '৪টি প্রতিষ্ঠান দেখুন →',
+        verifiedSocial: 'যাচাইকৃত সোশ্যাল চ্যানেল',
+        photoSoon: 'ছবি শীঘ্রই আসছে',
+        pauseBtn: 'বিরতি',
+        resumeBtn: 'চালু করুন',
+        aboutTitle: 'আমার সম্পর্কে',
+        aboutWhoTitle: 'আমি কে',
+        aboutWhoText: 'আমি মো. লিটন শিকদার (নাওভো)। দেশে ও বিদেশে সিনিয়র পদে ১৬ বছরের বেশি কাজের অভিজ্ঞতা রয়েছে। আমি ঢাকায় থাকি; যাত্রাবাড়ীর কোনাপাড়ায় আমার নিজস্ব বাড়ি আছে। আমি খুবই সাধারণ একজন মানুষ। বর্তমানে ঢাকায় DADACC-এর ফাইন্যান্স ডিরেক্টর হিসেবে দায়িত্ব পালনের পাশাপাশি ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল, ইয়াতিক শপ এবং লিলিপা ইন্টেরিয়র অ্যান্ড মেইনটেন্যান্স-এর সাথে যুক্ত আছি।',
+        aboutCommTitle: 'সামাজিক উদ্যোগ',
+        aboutCommText: 'আমি মানুষ হও প্রথমে-এর প্রতিষ্ঠাতা এবং অনুপ্রেরণামূলক বক্তা।',
+        aboutGoalTitle: 'আমার লক্ষ্য',
+        aboutGoalText: 'কর্মজীবনে অর্জিত অভিজ্ঞতা কাজে লাগিয়ে ব্যক্তি ও দেশের উন্নয়নে ভূমিকা রাখাই আমার লক্ষ্য।',
+        aboutLeadTitle: 'অঙ্গীকার ও নেতৃত্ব',
+        aboutLeadText: 'আমি দায়িত্বের প্রতি অঙ্গীকারবদ্ধ এবং একটি দলের সদস্য হিসেবে নিষ্ঠার সাথে কাজ করার পক্ষে। প্রচলিত পদের চেয়ে প্রাতিষ্ঠানিক নেতৃত্ব আমার কাছে বেশি পছন্দের; অভিজ্ঞতা, ধারাবাহিক প্রচেষ্টা ও সম্ভাবনা কাজে লাগালে প্রকৃত সাফল্য সহজেই আসে।',
+        aboutPrinTitle: 'আমার নীতি',
+        aboutPrinText: 'আমি বিশ্বাস করি "ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে"। আর বিশ্বাস করার আগে যাচাই করতেই আমি পছন্দ করি।',
+        countriesEyebrow: 'আন্তর্জাতিক অভিজ্ঞতা',
+        countriesTitle: 'ভ্রমণকৃত দেশ ও আঞ্চলিক সংযোগ',
+        countriesSub: 'বাণিজ্য • অডিট • কমিউনিটি সম্পৃক্ততা',
+        cBahrain: 'বাহরাইন',
+        cOman: 'ওমান',
+        cUae: 'সংযুক্ত আরব আমিরাত',
+        cSaudi: 'সৌদি আরব',
+        cIndia: 'ভারত',
+        cSouthAsia: 'দক্ষিণ এশিয়া',
+        venturesEyebrow: 'প্রতিষ্ঠান ও উদ্যোগ',
+        venturesTitle: 'কাজের চারটি স্তম্ভ',
+        venturesSub: 'ম্যানুফ্যাকচারিং, রিটেইল, ইন্টেরিয়র সেবা এবং সামাজিক কাজ—নিষ্ঠার সাথে পরিচালিত।',
+        v1Tag: 'বাণিজ্য',
+        v1Title: 'ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল',
+        v1Role: 'প্রতিষ্ঠাতা ও স্বত্বাধিকারী',
+        v1Desc: 'গার্মেন্টস অ্যাক্সেসরিজ সরবরাহকারী ও প্রস্তুতকারক।',
+        v1B1: 'অ্যাক্সেসরিজ সরবরাহ',
+        v1B2: 'উৎপাদন',
+        v2Tag: 'রিটেইল',
+        v2Title: 'ইয়াতিক শপ',
+        v2Role: 'প্রতিষ্ঠাতা ও স্বত্বাধিকারী',
+        v2Desc: 'স্বচ্ছ মূল্য ও গ্রাহক আস্থার ভিত্তিতে দৈনন্দিন প্রয়োজনীয় ও লাইফস্টাইল পণ্য।',
+        v2B1: 'দৈনন্দিন পণ্য',
+        v2B2: 'লাইফস্টাইল',
+        v2B3: 'ই-কমার্স',
+        v3Tag: 'সেবা',
+        v3Title: 'লিলিপা ইন্টেরিয়র অ্যান্ড মেইনটেন্যান্স',
+        v3Role: 'প্রতিষ্ঠাতা ও স্বত্বাধিকারী',
+        v3Desc: 'ফিট-আউট পরিকল্পনা, বাণিজ্যিক ও আবাসিক ইন্টেরিয়র এবং নির্ধারিত সময়ে রক্ষণাবেক্ষণ সেবা।',
+        v3B1: 'ফিট-আউট পরিকল্পনা',
+        v3B2: 'ইন্টেরিয়র',
+        v3B3: 'রক্ষণাবেক্ষণ',
+        v4Tag: 'কমিউনিটি',
+        v4Title: 'মানুষ হও প্রথমে',
+        v4Role: 'প্রতিষ্ঠাতা ও অনুপ্রেরণামূলক বক্তা',
+        v4Desc: 'নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।',
+        v4B1: 'মূল বক্তব্য',
+        v4B2: 'কর্মশালা',
+        v4B3: 'জনসংযোগ',
+        visitSite: 'ওয়েবসাইট দেখুন ↗',
+        inquireBtn: 'জিজ্ঞাসা করুন →',
+        estimateBtn: 'এস্টিমেট চান →',
+        inviteBtn: 'বক্তা হিসেবে আমন্ত্রণ →',
+        contactEyebrow: 'নিরাপদ যোগাযোগ কেন্দ্র',
+        contactTitle: 'যোগাযোগ করুন',
+        contactSub: 'ব্যবসায়িক জিজ্ঞাসা পাঠান বা অফিশিয়াল ডেস্কে যোগাযোগ করুন।',
+        formHeading: 'ব্যবসায়িক বার্তা পাঠান',
+        formSub: 'প্রতিষ্ঠান নির্বাচন করে আপনার প্রয়োজন জানান।',
+        labelName: 'নাম / প্রতিষ্ঠান',
+        phName: 'যেমন: রহমান ট্রেডার্স',
+        labelEmail: 'অফিশিয়াল ইমেইল',
+        phEmail: 'you@company.com',
+        labelTopic: 'প্রতিষ্ঠান / বিষয়',
+        optQms: 'কিউএমএস অডিট / পরামর্শ',
+        labelMsg: 'সংক্ষিপ্ত বার্তা',
+        phMsg: 'প্রকল্পের পরিধি, অনুষ্ঠানের তারিখ বা অডিটের সময়সূচি লিখুন...',
+        submitBtn: 'বার্তা পাঠান',
+        copyBtn: 'ব্রিফ কপি করুন',
+        privacyLabel: 'গোপনীয়তা নোট:',
+        privacyText: 'নিরাপত্তার স্বার্থে ব্যক্তিগত ফোন নম্বর ও পূর্ণ আবাসিক ঠিকানা এই ওয়েবসাইটে প্রকাশ করা হয়নি।',
+        deskHeading: 'অফিশিয়াল বিজনেস ডেস্ক',
+        deskOfficeLabel: 'বাণিজ্যিক কার্যালয়',
+        deskOfficeVal: '১০/৪, আরামবাগ, মতিঝিল, ঢাকা-১০০০',
+        deskEmailLabel: 'ব্যবসায়িক ইমেইল',
+        deskSpeakLabel: 'বক্তব্য ও ইভেন্ট',
+        deskHoursLabel: 'সময়সূচি',
+        deskHoursVal: 'শনি–বৃহস্পতি, সকাল ৯:০০ – রাত ৮:০০ (বিএসটি)',
+        footerCopy: '© Md. Liton Shikder 2026. All rights reserved',
+        footerCredit: 'ডিজাইন ও ডেভেলপমেন্ট:',
+      },
+    };
+
     // 1. Role rotation data (4-second cycle)
     const ROLES = [
       {
         title: 'Entrepreneur',
+        titleBn: 'উদ্যোক্তা',
         subtitle: 'Building trade, retail, and interior enterprises with disciplined execution and long-term partnerships.',
+        subtitleBn: 'শৃঙ্খলা ও দীর্ঘমেয়াদী অংশীদারিত্বে ট্রেড, রিটেইল ও ইন্টেরিয়র প্রতিষ্ঠান গড়ে তোলা।',
         img: './Entrepreneur.png',
         tagline: 'নেতৃত্ব, শৃঙ্খলা ও মানবিকতা',
       },
       {
         title: 'Inspirational Speaker',
+        titleBn: 'অনুপ্রেরণামূলক বক্তা',
         subtitle: 'Delivering grounded talks on ethics, resilience, leadership, and human-first community growth.',
+        subtitleBn: 'নৈতিকতা, সহনশীলতা, নেতৃত্ব ও মানবিক সমাজ গঠনে বক্তব্য ও কর্মশালা।',
         img: './Inspirational%20Speaker.png',
         tagline: 'মানুষ হও প্রথমে • অনুপ্রেরণার মঞ্চ',
       },
       {
         title: 'Singer',
+        titleBn: 'সংগীতশিল্পী',
         subtitle: 'Expressing emotion, heritage, and reflection through soulful vocal performances.',
+        subtitleBn: 'আবেগ, ঐতিহ্য ও চিন্তার প্রকাশে কণ্ঠশিল্পের পরিবেশনা।',
         img: './Singer.png',
         tagline: 'সুরে ও অনুভবে মানবিক বার্তা',
       },
       {
         title: 'QMS Auditor',
+        titleBn: 'কিউএমএস অডিটর',
         subtitle: 'Advancing process integrity, documentation discipline, and ISO-aligned operational standards.',
+        subtitleBn: 'প্রক্রিয়ার শুদ্ধতা, নথিপত্রের শৃঙ্খলা ও আইএসও মানদণ্ডে অডিট।',
         img: './QMS%20Auditor.png',
         tagline: 'মাননিয়ন্ত্রণ ও স্বচ্ছতা',
       },
@@ -866,6 +1111,7 @@
     let activeRoleIndex = 0;
     let isPlaying = true;
     let rotationTimer = null;
+    let currentLang = localStorage.getItem('siteLang') || 'en';
 
     const rolePillsEl = document.getElementById('rolePills');
     const roleTitleEl = document.getElementById('roleTitle');
@@ -878,6 +1124,59 @@
     const portraitTaglineEl = document.getElementById('portraitTagline');
     const roleProgressBarEl = document.getElementById('roleProgressBar');
     const toggleAutoplayBtn = document.getElementById('toggleAutoplayBtn');
+    const langEnBtn = document.getElementById('langEnBtn');
+    const langBnBtn = document.getElementById('langBnBtn');
+
+    function getRoleLabel(role) {
+      return currentLang === 'bn' ? role.titleBn : role.title;
+    }
+
+    function getRoleSubtitle(role) {
+      return currentLang === 'bn' ? role.subtitleBn : role.subtitle;
+    }
+
+    function applyLanguage(lang, syncRole = true) {
+      currentLang = lang === 'bn' ? 'bn' : 'en';
+      localStorage.setItem('siteLang', currentLang);
+      const dict = I18N[currentLang];
+      document.documentElement.lang = dict.htmlLang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      const nameInput = document.getElementById('inqName');
+      const emailInput = document.getElementById('inqEmail');
+      const msgInput = document.getElementById('inqMessage');
+      if (nameInput) nameInput.placeholder = dict.phName;
+      if (emailInput) emailInput.placeholder = dict.phEmail;
+      if (msgInput) msgInput.placeholder = dict.phMsg;
+
+      const active = currentLang === 'bn';
+      langBnBtn.className = active
+        ? 'font-bn rounded-[9px] bg-sky-400 px-2.5 py-1.5 text-slate-950 transition'
+        : 'font-bn rounded-[9px] px-2.5 py-1.5 text-slate-300 transition hover:text-white';
+      langEnBtn.className = !active
+        ? 'rounded-[9px] bg-sky-400 px-2.5 py-1.5 text-slate-950 transition'
+        : 'rounded-[9px] px-2.5 py-1.5 text-slate-300 transition hover:text-white';
+
+      if (toggleAutoplayBtn) {
+        toggleAutoplayBtn.textContent = isPlaying ? dict.pauseBtn : dict.resumeBtn;
+      }
+
+      if (syncRole) {
+        const cur = ROLES[activeRoleIndex];
+        roleTitleEl.textContent = getRoleLabel(cur);
+        roleSubtitleEl.textContent = getRoleSubtitle(cur);
+        portraitRoleLabelEl.textContent = getRoleLabel(cur);
+        roleFallbackTitleEl.textContent = getRoleLabel(cur);
+        renderRolePills();
+      }
+    }
+
+    langEnBtn.addEventListener('click', () => applyLanguage('en', true));
+    langBnBtn.addEventListener('click', () => applyLanguage('bn', true));
 
     function restartProgressBar() {
       if (!roleProgressBarEl) return;
@@ -903,7 +1202,7 @@
                 : 'border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:text-slate-200'
             }"
           >
-            ${role.title}
+            ${getRoleLabel(role)}
           </button>
         `;
       }).join('');
@@ -955,11 +1254,11 @@
       activeRoleIndex = (index + ROLES.length) % ROLES.length;
       const current = ROLES[activeRoleIndex];
 
-      roleTitleEl.textContent = current.title;
-      roleSubtitleEl.textContent = current.subtitle;
-      portraitRoleLabelEl.textContent = current.title;
+      roleTitleEl.textContent = getRoleLabel(current);
+      roleSubtitleEl.textContent = getRoleSubtitle(current);
+      portraitRoleLabelEl.textContent = getRoleLabel(current);
       portraitTaglineEl.textContent = current.tagline;
-      roleFallbackTitleEl.textContent = current.title;
+      roleFallbackTitleEl.textContent = getRoleLabel(current);
 
       // Trigger smooth enter animation
       [roleHeadlineWrapEl, rolePortraitEl].forEach((el) => {
@@ -1001,7 +1300,8 @@
 
     toggleAutoplayBtn.addEventListener('click', () => {
       isPlaying = !isPlaying;
-      toggleAutoplayBtn.textContent = isPlaying ? 'Pause' : 'Resume';
+      const dict = I18N[currentLang];
+      toggleAutoplayBtn.textContent = isPlaying ? dict.pauseBtn : dict.resumeBtn;
       if (roleProgressBarEl) {
         roleProgressBarEl.style.animationPlayState = isPlaying ? 'running' : 'paused';
       }
@@ -1058,12 +1358,12 @@
       const message = document.getElementById('inqMessage').value.trim();
 
       if (!name || !email || !email.includes('@') || !message) {
-        showFeedback('error', 'Please enter your name, a valid work email, and a brief inquiry message.');
+        showFeedback('error', currentLang === 'bn' ? 'অনুগ্রহ করে নাম, সঠিক ইমেইল এবং সংক্ষিপ্ত বার্তা লিখুন।' : 'Please enter your name, a valid work email, and a brief inquiry message.');
         return;
       }
 
       if (!FORMSPREE_ENDPOINT) {
-        showFeedback('error', 'Online submission is not active yet. Please use "Copy Brief" and send it to us through our Facebook page.');
+        showFeedback('error', currentLang === 'bn' ? 'অনলাইন সাবমিশন এখনও চালু হয়নি। অনুগ্রহ করে "ব্রিফ কপি করুন" চাপুন এবং ফেসবুক পেজে পাঠান।' : 'Online submission is not active yet. Please use "Copy Brief" and send it to us through our Facebook page.');
         return;
       }
 
@@ -1075,9 +1375,9 @@
         });
         if (!res.ok) throw new Error('send failed');
         inquiryForm.reset();
-        showFeedback('success', 'Thank you. Your inquiry has been sent.');
+        showFeedback('success', currentLang === 'bn' ? 'ধন্যবাদ। আপনার বার্তা পাঠানো হয়েছে।' : 'Thank you. Your inquiry has been sent.');
       } catch (err) {
-        showFeedback('error', 'Could not send your inquiry. Please try again or use "Copy Brief".');
+        showFeedback('error', currentLang === 'bn' ? 'বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন বা "ব্রিফ কপি করুন" ব্যবহার করুন।' : 'Could not send your inquiry. Please try again or use "Copy Brief".');
       }
     });
 
@@ -1093,9 +1393,9 @@
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        showFeedback('success', 'Inquiry brief copied to clipboard.');
+        showFeedback('success', currentLang === 'bn' ? 'ইনকোয়ারি ব্রিফ ক্লিপবোর্ডে কপি হয়েছে।' : 'Inquiry brief copied to clipboard.');
       } catch (err) {
-        showFeedback('error', 'Could not copy automatically. Please select and copy your brief manually.');
+        showFeedback('error', currentLang === 'bn' ? 'স্বয়ংক্রিয় কপি করা যায়নি। অনুগ্রহ করে নিজে কপি করুন।' : 'Could not copy automatically. Please select and copy your brief manually.');
       }
     });
 
@@ -1113,7 +1413,7 @@
     });
 
     // Initialize
-    renderRolePills();
+    applyLanguage(currentLang, true);
     startRotationTimer();
   </script>
 </body>
