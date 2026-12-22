@@ -75,6 +75,64 @@
       -webkit-touch-callout: none;
     }
 
+    /* Professional executive portrait frame & outline */
+    .portrait-frame-wrap {
+      position: relative;
+      border-radius: 1.65rem;
+      padding: 2px;
+      background: linear-gradient(
+        145deg,
+        rgba(56, 189, 248, 0.72) 0%,
+        rgba(148, 163, 184, 0.24) 45%,
+        rgba(34, 211, 238, 0.55) 100%
+      );
+      box-shadow:
+        0 24px 54px -18px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(56, 189, 248, 0.16),
+        0 0 36px -10px rgba(56, 189, 248, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .portrait-frame-wrap:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 28px 64px -16px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(56, 189, 248, 0.42),
+        0 0 46px -8px rgba(56, 189, 248, 0.36);
+    }
+
+    .portrait-frame-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0 16% auto 16%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #67e8f9, transparent);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .portrait-frame-inner {
+      position: relative;
+      border-radius: calc(1.65rem - 2px);
+      background: linear-gradient(180deg, #0f172a 0%, #090f1d 100%);
+      outline: 1px solid rgba(255, 255, 255, 0.06);
+      outline-offset: -1px;
+    }
+
+    .portrait-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(125, 211, 252, 0.85);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .portrait-corner.tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 6px; }
+    .portrait-corner.tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 6px; }
+    .portrait-corner.bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 6px; }
+    .portrait-corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 6px; }
+
     /* 3D logo box */
     .logo-3d {
       border-radius: 1.1rem;
@@ -309,63 +367,70 @@
         </div>
       </div>
 
-      <!-- Right: Responsive Square Portrait Frame with Media Protection -->
+      <!-- Right: Responsive Portrait Frame with Professional Executive Outline -->
       <div class="flex justify-center lg:col-span-5">
         <div class="w-full max-w-[380px] space-y-3">
-          <div
-            class="protected-media relative aspect-[33/50] w-full overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/60"
-            data-protect="true"
-          >
-            <img
-              id="rolePortrait"
-              src="./Entrepreneur.png"
-              alt="Md. Liton Shikder (Nawvo) — Entrepreneur"
-              class="role-animate protected-media h-full w-full object-cover object-center"
-            />
+          <div class="portrait-frame-wrap">
             <div
-              id="rolePortraitFallback"
-              class="protected-media hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#0f172a] to-sky-950/60 p-6 text-center"
+              class="portrait-frame-inner protected-media relative aspect-[33/50] w-full overflow-hidden"
+              data-protect="true"
             >
-              <div class="flex h-24 w-24 items-center justify-center rounded-3xl border border-sky-400/40 bg-sky-400/10 text-3xl font-extrabold text-sky-300">
-                LS
-              </div>
-              <p id="roleFallbackTitle" class="mt-4 text-lg font-bold text-white">Entrepreneur</p>
-              <p data-i18n="photoSoon" class="mt-1 text-xs text-slate-400">Photo coming soon</p>
-            </div>
+              <span class="portrait-corner tl" aria-hidden="true"></span>
+              <span class="portrait-corner tr" aria-hidden="true"></span>
+              <span class="portrait-corner bl" aria-hidden="true"></span>
+              <span class="portrait-corner br" aria-hidden="true"></span>
 
-            <!-- Subtle Gradient & Watermark -->
-            <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/20"></div>
-            <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-white/15 bg-slate-950/60 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-200/85 backdrop-blur-sm">
-              Md. Liton Shikder (Nawvo)
-            </div>
-
-            <!-- Bottom Portrait Caption -->
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <p id="portraitRoleLabel" class="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Entrepreneur
-                  </p>
-                  <p id="portraitTagline" class="font-bn text-xs text-slate-200">
-                    নেতৃত্ব, শৃঙ্খলা ও মানবিকতা
-                  </p>
+              <img
+                id="rolePortrait"
+                src="./Entrepreneur.png"
+                alt="Md. Liton Shikder (Nawvo) — Entrepreneur"
+                class="role-animate protected-media h-full w-full object-cover object-center"
+              />
+              <div
+                id="rolePortraitFallback"
+                class="protected-media hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#0f172a] to-sky-950/60 p-6 text-center"
+              >
+                <div class="flex h-24 w-24 items-center justify-center rounded-3xl border border-sky-400/40 bg-sky-400/10 text-3xl font-extrabold text-sky-300">
+                  LS
                 </div>
-                <div class="flex shrink-0 gap-1.5">
-                <button
-                  type="button"
-                  id="toggleSoundBtn"
-                  class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200"
-                  aria-label="Turn photo change sound on or off"
-                >🔊</button>
-                <button
-                  type="button"
-                  id="toggleAutoplayBtn"
-                  class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-sky-200"
-                  aria-label="Pause or resume role rotation"
-                >
-                  Pause
-                </button>
+                <p id="roleFallbackTitle" class="mt-4 text-lg font-bold text-white">Entrepreneur</p>
+                <p data-i18n="photoSoon" class="mt-1 text-xs text-slate-400">Photo coming soon</p>
+              </div>
+
+              <!-- Subtle Gradient & Watermark -->
+              <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-slate-950/25"></div>
+              <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-sky-300/25 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-sky-100/90 backdrop-blur-sm">
+                Md. Liton Shikder (Nawvo)
+              </div>
+
+              <!-- Bottom Portrait Caption -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/10 bg-slate-950/55 p-4 backdrop-blur-md">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p id="portraitRoleLabel" class="text-xs font-bold uppercase tracking-wider text-sky-300">
+                      Entrepreneur
+                    </p>
+                    <p id="portraitTagline" class="font-bn text-xs text-slate-200">
+                      নেতৃত্ব, শৃঙ্খলা ও মানবিকতা
+                    </p>
+                  </div>
+                  <div class="flex shrink-0 gap-1.5">
+                    <button
+                      type="button"
+                      id="toggleSoundBtn"
+                      class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-sky-400/60"
+                      aria-label="Turn photo change sound on or off"
+                    >🔊</button>
+                    <button
+                      type="button"
+                      id="toggleAutoplayBtn"
+                      class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-sky-200"
+                      aria-label="Pause or resume role rotation"
+                    >
+                      Pause
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
