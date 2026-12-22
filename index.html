@@ -3,1043 +3,409 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Liton Shikder — Portfolio Preview (nawvo.github.io)</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts: Plus Jakarta Sans + Hind Siliguri -->
+  <title>Md. Liton Shikder (Nawvo) — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap"
     rel="stylesheet"
   />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
-            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            navyDeep: '#0b1120',
-            navyCard: '#0f172a',
-            skyAccent: '#38bdf8',
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* Deep navy executive canvas with subtle ambient glow */
+    :root {
+      --navy: #0b2347;
+      --navy-dark: #071730;
+      --gold: #d4a024;
+      --gold-soft: #f5e6b8;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+    }
+
+    * { box-sizing: border-box; }
     body {
-      background-color: #0b1120;
-      color: #f8fafc;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
     }
 
-    .ambient-grid {
-      background-image:
-        radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.10), transparent 38%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(212, 160, 36, 0.3);
+      padding: 12px 24px;
     }
-
-    /* Smooth crossfade + subtle slide-up for role showcase */
-    @keyframes roleEnter {
-      0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .role-animate {
-      animation: roleEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Anti-drag and non-selectable media protection */
-    .protected-media {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-user-drag: none;
-      -webkit-touch-callout: none;
-    }
-
-    /* Glassmorphic Bento cards */
-    .glass-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(11, 17, 32, 0.95) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.48);
-      box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(56, 189, 248, 0.14);
-    }
-
-    /* Progress bar animation for 4-second cycle */
-    @keyframes cycleProgress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .cycle-bar {
-      transform-origin: left center;
-      animation: cycleProgress 4s linear forwards;
-    }
-
-    /* Social icon buttons with tooltips and brand accents */
-    .social-btn {
-      position: relative;
-      display: inline-flex;
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      width: 2.65rem;
-      height: 2.65rem;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(15, 23, 42, 0.9);
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Caveat", cursive;
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+    .brand span {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+    }
+    .nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav a {
       color: #e2e8f0;
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav a:hover { color: var(--gold); }
+    .cta-btn {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
     }
 
-    .social-btn:hover {
-      transform: translateY(-3px);
-      color: #ffffff;
-      border-color: var(--brand-color, #38bdf8);
-      background: color-mix(in srgb, var(--brand-color, #38bdf8) 18%, #0f172a);
-      box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brand-color, #38bdf8) 55%, transparent);
+    /* Hero / About Me */
+    .hero {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .portrait-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 3px solid rgba(212, 160, 36, 0.55);
+      box-shadow: 0 18px 40px rgba(11, 35, 71, 0.14);
+      aspect-ratio: 4 / 5;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .eyebrow {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      color: var(--navy-dark);
+      line-height: 1.15;
+    }
+    .roles-line {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--gold);
+      margin: 0 0 16px;
+    }
+    .hero p { color: var(--muted); margin: 0 0 12px; }
+
+    /* Cards Grid */
+    .container {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .card-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .card-body { padding: 18px; }
+    .card-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .card-body li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .venture-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .venture-row:last-child { border-bottom: none; }
+    .venture-row img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+    .role-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .mhp-box {
+      text-align: center;
+    }
+    .mhp-box img {
+      max-height: 110px;
+      object-fit: contain;
+      margin: 8px auto 0;
+      display: block;
     }
 
-    .social-btn::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      padding: 0.28rem 0.55rem;
-      border-radius: 0.5rem;
-      background: #020617;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #f8fafc;
-      font-size: 0.6875rem;
+    /* Philosophy & Beliefs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .quote-pill {
+      background: #e8f0fe;
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 12px 0;
+    }
+    .principle {
       font-weight: 600;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 30;
+      color: var(--navy-dark);
+      margin-top: 8px;
+    }
+    .impact-banner {
+      margin-top: 14px;
+      background: var(--navy-dark);
+      color: var(--gold-soft);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    .impact-banner small {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.82rem;
+      color: #e2e8f0;
     }
 
-    .social-btn:hover::after,
-    .social-btn:focus-visible::after {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* Skyline Strip & Footer */
+    .skyline-band {
+      margin-top: 44px;
+      background: linear-gradient(180deg, rgba(246, 248, 251, 0) 0%, rgba(212, 160, 36, 0.16) 100%);
+      padding: 28px 20px 10px;
+      text-align: center;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .site-footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.92rem;
+    }
+    .site-footer a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait-frame { max-width: 320px; margin: 0 auto; }
     }
   </style>
 </head>
-<body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b1120]/80 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-400/40 bg-sky-400/10 text-sm font-extrabold text-sky-300">
-          <img
-            src="./preview_logo.png"
-            alt="Md. Liton Shikder Logo"
-            class="h-full w-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <span class="hidden h-full w-full items-center justify-center">LS</span>
-        </span>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
         <div>
-          <span class="block text-sm font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors">
-            Md. Liton Shikder
-          </span>
-          <span class="block text-[11px] font-medium text-slate-400">nawvo.github.io</span>
+          Liton Shikder
+          <span>(Nawvo)</span>
         </div>
       </a>
-
-      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
-        <a href="#about" class="hover:text-sky-300 transition-colors">About</a>
-        <a href="#ventures" class="hover:text-sky-300 transition-colors">Ventures</a>
-        <a href="#countries" class="hover:text-sky-300 transition-colors">Global Reach</a>
-        <a href="#contact" class="hover:text-sky-300 transition-colors">Contact</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#contact" class="cta-btn">Let's Connect</a>
       </nav>
-
-      <a
-        href="#contact"
-        class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-300 active:scale-[0.99] transition sm:text-sm"
-      >
-        Business Inquiry
-      </a>
     </div>
   </header>
 
-  <main id="top" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <!-- 1. Hero Section -->
-    <section id="roles" class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left: Positioning, Role Switcher & 7 Social Icons -->
-      <div class="space-y-6 lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
-          <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Multi-Venture Executive • Dhaka, Bangladesh
-        </div>
-
-        <div class="space-y-3">
-          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-            Md. Liton Shikder
-          </h1>
-
-          <!-- Active Role Headline -->
-          <div id="roleHeadlineWrap" class="role-animate min-h-[3.5rem] sm:min-h-[4rem]">
-            <p id="roleTitle" class="text-xl font-bold text-sky-300 sm:text-2xl">
-              Entrepreneur
-            </p>
-            <p id="roleSubtitle" class="mt-1 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Building trade, retail, and interior enterprises with disciplined execution and long-term partnerships.
-            </p>
-          </div>
-        </div>
-
-        <p class="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Bridging commercial leadership, quality management auditing, stage storytelling, and community initiatives across South Asia and the GCC.
+  <main id="top">
+    <section id="about" class="hero">
+      <div class="portrait-frame">
+        <img
+          src="./Entrepreneur.png"
+          alt="Md. Liton Shikder (Nawvo)"
+          onerror="this.onerror=null;this.src='./preview_logo.png';"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">About Me</p>
+        <h1>Md. Liton Shikder (Nawvo)</h1>
+        <p class="roles-line">
+          Entrepreneur | Certified QMS Auditor | Organizational Leader | Inspirational Speaker | Singer
         </p>
-
-        <!-- Clickable Role Pills & 4-Second Progress Bar -->
-        <div class="space-y-3 pt-1">
-          <div class="flex flex-wrap gap-2" id="rolePills" role="tablist" aria-label="Professional Roles"></div>
-          <div class="h-1 w-full max-w-md overflow-hidden rounded-full bg-slate-800">
-            <div id="roleProgressBar" class="cycle-bar h-full w-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
-          </div>
-        </div>
-
-        <!-- Primary & Secondary CTAs -->
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href="#contact"
-            class="rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-sky-300 transition"
-          >
-            Send Business Inquiry
-          </a>
-          <a
-            href="#ventures"
-            class="rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-sky-400/50 hover:bg-slate-800/80 transition"
-          >
-            Explore 4 Ventures →
-          </a>
-        </div>
-
-        <!-- Quick 7-Icon Social Media Bar -->
-        <div class="pt-2">
-          <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-            Official Social Channels
-          </p>
-          <div id="heroSocialBar" class="flex flex-wrap items-center gap-2.5" aria-label="Social media quick links"></div>
-        </div>
-      </div>
-
-      <!-- Right: Responsive Square Portrait Frame with Media Protection -->
-      <div class="flex justify-center lg:col-span-5">
-        <div class="w-full max-w-[380px] space-y-3">
-          <div
-            class="protected-media relative aspect-square w-full overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/60"
-            data-protect="true"
-          >
-            <img
-              id="rolePortrait"
-              src="./Entrepreneur.png"
-              alt="Md. Liton Shikder — Entrepreneur"
-              class="role-animate protected-media h-full w-full object-cover object-top"
-            />
-            <div
-              id="rolePortraitFallback"
-              class="protected-media hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#0f172a] to-sky-950/60 p-6 text-center"
-            >
-              <div class="flex h-24 w-24 items-center justify-center rounded-3xl border border-sky-400/40 bg-sky-400/10 text-3xl font-extrabold text-sky-300">
-                LS
-              </div>
-              <p id="roleFallbackTitle" class="mt-4 text-lg font-bold text-white">Entrepreneur</p>
-              <p class="mt-1 text-xs text-slate-400">Preview fallback • GitHub asset loads on publish</p>
-            </div>
-
-            <!-- Subtle Gradient & Watermark -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/20"></div>
-            <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-white/15 bg-slate-950/60 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-200/85 backdrop-blur-sm">
-              © nawvo.github.io
-            </div>
-
-            <!-- Bottom Portrait Caption -->
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <p id="portraitRoleLabel" class="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Entrepreneur
-                  </p>
-                  <p id="portraitTagline" class="font-bn text-xs text-slate-200">
-                    নেতৃত্ব, শৃঙ্খলা ও মানবিকতা
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  id="toggleAutoplayBtn"
-                  class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-sky-400/60 hover:text-sky-200 transition"
-                  aria-label="Pause or resume role rotation"
-                >
-                  Pause
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="text-center text-xs text-slate-400">
-            Rotates every 4s • Safe <code class="text-slate-300">object-top</code> framing • Right-click &amp; drag guarded
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="mt-14 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-6 backdrop-blur-md sm:p-8" aria-labelledby="about-heading">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-300">About</p>
-        <h2 id="about-heading" class="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          Md. Liton Shikder
-        </h2>
-        <p class="mt-3.5 font-bn text-sm leading-relaxed text-slate-300 sm:text-base">
-          Entrepreneur, Inspirational Speaker, Singer, and QMS Auditor leading multi-sector operations across trade, retail, interior &amp; maintenance, and community initiatives. Through <strong class="text-white">Dhaka Tex Trade International</strong>, <strong class="text-white">Yathiq Shop</strong>, <strong class="text-white">LILIPA Interior &amp; Maintenance</strong>, and <strong class="font-bn text-white">মানুষ হও প্রথমে</strong>, his work focuses on quality discipline, ethical leadership, and lasting partnerships.
+        <p>
+          With over 16 years of professional experience in senior leadership roles in Bangladesh and abroad, I am an entrepreneur, organizational leader, Certified QMS Auditor, and inspirational speaker with a passion for personal development and positive social change.
+        </p>
+        <p>
+          My professional journey has allowed me to gain extensive experience in business management and leadership. I have served in senior leadership positions, including Director at DADACC, Dhaka. I am also a Certified QMS Auditor for ISO 9001:2015, with certification from Bahrain.
         </p>
       </div>
     </section>
 
-    <!-- 3. Visited Countries Trust Strip -->
-    <section id="countries" class="mt-10 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-5 backdrop-blur-md sm:p-6">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Global Presence</p>
-          <h2 class="mt-1 text-lg font-bold text-white">Visited Countries &amp; Regional Exposure</h2>
-        </div>
-        <span class="text-xs text-slate-400">Trade • Auditing • Community Engagement</span>
-      </div>
-
-      <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-        <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1120]/80 px-3.5 py-2.5">
-          <span class="text-xl" aria-hidden="true">🇧🇭</span>
-          <div>
-            <p class="text-sm font-semibold text-white">Bahrain</p>
-            <p class="text-[11px] text-slate-400">GCC</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1120]/80 px-3.5 py-2.5">
-          <span class="text-xl" aria-hidden="true">🇴🇲</span>
-          <div>
-            <p class="text-sm font-semibold text-white">Oman</p>
-            <p class="text-[11px] text-slate-400">GCC</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1120]/80 px-3.5 py-2.5">
-          <span class="text-xl" aria-hidden="true">🇦🇪</span>
-          <div>
-            <p class="text-sm font-semibold text-white">UAE</p>
-            <p class="text-[11px] text-slate-400">GCC</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1120]/80 px-3.5 py-2.5">
-          <span class="text-xl" aria-hidden="true">🇸🇦</span>
-          <div>
-            <p class="text-sm font-semibold text-white">Saudi Arabia</p>
-            <p class="text-[11px] text-slate-400">GCC</p>
-          </div>
-        </div>
-        <div class="col-span-2 flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1120]/80 px-3.5 py-2.5 sm:col-span-1">
-          <span class="text-xl" aria-hidden="true">🇮🇳</span>
-          <div>
-            <p class="text-sm font-semibold text-white">India</p>
-            <p class="text-[11px] text-slate-400">South Asia</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Ventures Bento Grid -->
-    <section id="ventures" class="mt-16 space-y-6">
-      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-sky-300">Ventures &amp; Initiatives</p>
-          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            Four Pillars of Work
-          </h2>
-        </div>
-        <p class="max-w-md text-sm text-slate-400">
-          Clicking any venture action scrolls straight to the Safe Contact form with that topic pre-selected.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <!-- Venture 1 -->
-        <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-400/35 bg-sky-400/10 text-base font-extrabold text-sky-300">
-                  <img
-                    src="./dtti.png"
-                    alt="Dhaka Tex Trade International Logo"
-                    class="h-full w-full object-contain p-1"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden h-full w-full items-center justify-center">DT</span>
-                </div>
-                <div>
-                  <h3 class="text-lg font-bold text-white">Dhaka Tex Trade International</h3>
-                  <p class="text-xs font-semibold text-sky-300">Founder &amp; Proprietor</p>
-                </div>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">
-                Trade
-              </span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-300">
-              Textile sourcing, export-import coordination, and supplier compliance focused on dependable turnaround times.
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-slate-800/90 pt-4">
-            <span class="text-xs text-slate-400">Commercial &amp; Sourcing</span>
-            <button
-              type="button"
-              data-topic="Dhaka Tex Trade International"
-              class="select-venture-btn text-sm font-semibold text-sky-300 hover:text-sky-200 transition"
-            >
-              Inquire →
-            </button>
-          </div>
-        </article>
-
-        <!-- Venture 2 -->
-        <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan-400/35 bg-cyan-400/10 text-base font-extrabold text-cyan-300">
-                  <img
-                    src="./ys.png"
-                    alt="Yathiq Shop Logo"
-                    class="h-full w-full object-contain p-1"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden h-full w-full items-center justify-center">YS</span>
-                </div>
-                <div>
-                  <h3 class="text-lg font-bold text-white">Yathiq Shop</h3>
-                  <p class="text-xs font-semibold text-sky-300">Founder &amp; Proprietor</p>
-                </div>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">
-                Retail
-              </span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-300">
-              Curated everyday essentials and lifestyle merchandise built around transparent pricing and repeat customer trust.
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-slate-800/90 pt-4">
-            <span class="text-xs text-slate-400">E-commerce &amp; Fulfillment</span>
-            <button
-              type="button"
-              data-topic="Yathiq Shop"
-              class="select-venture-btn text-sm font-semibold text-sky-300 hover:text-sky-200 transition"
-            >
-              Inquire →
-            </button>
-          </div>
-        </article>
-
-        <!-- Venture 3 -->
-        <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/35 bg-emerald-400/10 text-base font-extrabold text-emerald-300">
-                  <img
-                    src="./lilipa.png"
-                    alt="LILIPA Interior & Maintenance Logo"
-                    class="h-full w-full object-contain p-1"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden h-full w-full items-center justify-center">LI</span>
-                </div>
-                <div>
-                  <h3 class="text-lg font-bold text-white">LILIPA Interior &amp; Maintenance</h3>
-                  <p class="text-xs font-semibold text-sky-300">Founder &amp; Proprietor</p>
-                </div>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">
-                Services
-              </span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-300">
-              Fit-out planning, commercial and residential interiors, and preventive facility maintenance with clear milestones.
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-slate-800/90 pt-4">
-            <span class="text-xs text-slate-400">Design &amp; Operations</span>
-            <button
-              type="button"
-              data-topic="LILIPA Interior & Maintenance"
-              class="select-venture-btn text-sm font-semibold text-sky-300 hover:text-sky-200 transition"
-            >
-              Request Estimate →
-            </button>
-          </div>
-        </article>
-
-        <!-- Venture 4 -->
-        <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-400/35 bg-amber-400/10 font-bn text-base font-extrabold text-amber-300">
-                  <img
-                    src="./mhp.png"
-                    alt="মানুষ হও প্রথমে Logo"
-                    class="h-full w-full object-contain p-1"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden h-full w-full items-center justify-center">ম</span>
-                </div>
-                <div>
-                  <h3 class="font-bn text-lg font-bold text-white">মানুষ হও প্রথমে</h3>
-                  <p class="text-xs font-semibold text-sky-300">Founder &amp; Inspirational Speaker</p>
-                </div>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">
-                Community
-              </span>
-            </div>
-            <p class="font-bn text-sm leading-relaxed text-slate-300">
-              নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-slate-800/90 pt-4">
-            <span class="text-xs text-slate-400">Keynotes &amp; Outreach</span>
-            <button
-              type="button"
-              data-topic="মানুষ হও প্রথমে"
-              class="select-venture-btn text-sm font-semibold text-sky-300 hover:text-sky-200 transition"
-            >
-              Invite Speaker →
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. Featured Safe Contact & Inquiry Section -->
-            </span>
-          </div>
-
-          <form id="safeInquiryForm" class="space-y-4" novalidate>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label for="inqName" class="block text-xs font-semibold text-slate-300">
-                  Name / Organization <span class="text-sky-400">*</span>
-                </label>
-                <input
-                  id="inqName"
-                  name="name"
-                  type="text"
-                  required
-                  placeholder="e.g., Rahman Traders"
-                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label for="inqEmail" class="block text-xs font-semibold text-slate-300">
-                  Work Email <span class="text-sky-400">*</span>
-                </label>
-                <input
-                  id="inqEmail"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="you@company.com"
-                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="inqTopic" class="block text-xs font-semibold text-slate-300">
-                Venture / Purpose <span class="text-sky-400">*</span>
-              </label>
-              <select
-                id="inqTopic"
-                name="topic"
-                required
-                class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
-              >
-                <option value="Dhaka Tex Trade International">Dhaka Tex Trade International</option>
-                <option value="Yathiq Shop">Yathiq Shop</option>
-                <option value="LILIPA Interior & Maintenance">LILIPA Interior &amp; Maintenance</option>
-                <option value="মানুষ হও প্রথমে">মানুষ হও প্রথমে</option>
-                <option value="QMS Audit / Advisory">QMS Audit / Advisory</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="inqMessage" class="block text-xs font-semibold text-slate-300">
-                Brief Message <span class="text-sky-400">*</span>
-              </label>
-              <textarea
-                id="inqMessage"
-                name="message"
-                rows="4"
-                required
-                placeholder="Share project scope, event date, or audit timeline..."
-                class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
-              ></textarea>
-            </div>
-
-            <!-- Hidden honeypot anti-spam field -->
-            <input
-              type="text"
-              name="_gotcha"
-              id="honeypotField"
-              tabindex="-1"
-              autocomplete="off"
-              class="hidden"
-              aria-hidden="true"
-            />
-
-            <div id="formFeedback" class="hidden rounded-xl border px-4 py-3 text-xs leading-relaxed"></div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="submit"
-                class="flex-1 rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-300 transition sm:flex-none"
-              >
-                Submit Business Inquiry
-              </button>
-              <button
-                type="button"
-                id="copyBriefBtn"
-                class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:bg-slate-800 transition"
-              >
-                Copy Brief
-              </button>
-            </div>
-
-            <p class="pt-1 text-xs leading-relaxed text-slate-400">
-              <span class="font-semibold text-slate-300">Privacy Note:</span>
-              Personal phone numbers and residential addresses are intentionally omitted from this public website for security.
-            </p>
-          </form>
-        </div>
-
-        <!-- Right Column Card: Official Business Desk + 7 Social Icons + Security Note -->
-        <aside class="glass-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-7 lg:col-span-5">
-          <div class="space-y-5">
-            <h3 class="text-lg font-bold text-white">Official Business Desk</h3>
-
-            <ul class="space-y-4 text-sm">
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#0b1120] text-sky-300">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Commercial Office</p>
-                  <p class="mt-0.5 font-medium text-white">Arambagh, Motijheel, Dhaka</p>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#0b1120] text-sky-300">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="M22 6l-10 7L2 6"/>
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Business Email</p>
-                  <a href="mailto:business@yourdomain.com" class="mt-0.5 block font-medium text-sky-300 hover:text-sky-200 hover:underline">
-                    business@yourdomain.com
-                  </a>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#0b1120] text-sky-300">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/>
-                    <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/>
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Speaking &amp; Events</p>
-                  <a href="mailto:events@yourdomain.com" class="mt-0.5 block font-medium text-sky-300 hover:text-sky-200 hover:underline">
-                    events@yourdomain.com
-                  </a>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#0b1120] text-sky-300">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 2"/>
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Business Hours</p>
-                  <p class="mt-0.5 font-medium text-white">Sat–Thu, 10:00 AM – 6:00 PM (BST)</p>
-                </div>
-              </li>
+    <section id="ventures" class="container">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head">Professional Designations</div>
+          <div class="card-body">
+            <ul>
+              <li>Certified QMS Auditor – ISO 9001:2015</li>
+              <li>Entrepreneur</li>
+              <li>Organizational Leader</li>
+              <li>Inspirational Speaker</li>
+              <li>Singer</li>
             </ul>
           </div>
+        </div>
 
-          <div class="space-y-4 border-t border-slate-800 pt-5">
-            <div>
-              <p class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-300">
-                7 Official Social Channels
-              </p>
-              <div id="contactSocialBar" class="flex flex-wrap items-center gap-2.5" aria-label="Official business social links"></div>
+        <div class="card">
+          <div class="card-head">Business Ventures</div>
+          <div class="card-body">
+            <div class="role-tag">Founder &amp; Proprietor</div>
+            <div class="venture-row">
+              <img src="./dtti.png" alt="Dhaka Tex Trade International" onerror="this.style.display='none';" />
+              <span>Dhaka Tex Trade International</span>
             </div>
-
-            <div class="rounded-xl border border-amber-400/25 bg-amber-400/10 p-3.5 text-xs leading-relaxed text-amber-100/90">
-              <strong class="text-amber-300">Security &amp; Privacy Note:</strong>
-              When deploying to GitHub Pages, replace placeholder emails and connect a public static form endpoint (like Formspree). Never expose personal phone numbers, API secrets, or OTP lines in public HTML.
+            <div class="venture-row">
+              <img src="./ys.png" alt="Yathiq Shop" onerror="this.style.display='none';" />
+              <span>Yathiq Shop</span>
+            </div>
+            <div class="venture-row">
+              <img src="./lilipa.png" alt="LILIPA Interior & Maintenance" onerror="this.style.display='none';" />
+              <span>LILIPA Interior &amp; Maintenance</span>
             </div>
           </div>
-        </aside>
+        </div>
+
+        <div class="card">
+          <div class="card-head">Social Initiative</div>
+          <div class="card-body mhp-box">
+            <div class="role-tag">Founder &amp; Inspirational Speaker</div>
+            <strong>মানুষ হও প্রথমে</strong>
+            <img src="./mhp.png" alt="মানুষ হও প্রথমে" onerror="this.style.display='none';" />
+          </div>
+        </div>
+      </div>
+
+      <div id="philosophy" class="grid-2">
+        <div class="card">
+          <div class="card-body">
+            <h2 style="margin:0 0 8px;color:var(--navy-dark);">My Vision &amp; Philosophy</h2>
+            <p>
+              I believe in organizational leadership, teamwork, integrity, and lifelong learning. My goal is to contribute to the nation by sharing my knowledge, experience, and values. I strongly believe that:
+            </p>
+            <div class="quote-pill">“The correct use of words and ideas can change the world.”</div>
+            <p class="principle">My Personal Principle: “Verify Before You Believe.”</p>
+          </div>
+        </div>
+
+        <div class="card" id="contact">
+          <div class="card-body">
+            <h2 style="margin:0 0 8px;color:var(--navy-dark);">My Journey &amp; Beliefs</h2>
+            <p>
+              Throughout my journey, I have learned that true success is not just about professional milestones, but about inspiring people, creating opportunities, building meaningful relationships, and leaving a positive impact on society.
+            </p>
+            <div class="impact-banner">
+              Be Human First.
+              <small>Lead with Purpose. Create a Lasting Impact.</small>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="skyline-band">
+      Dhaka · Quality Standards · Multi-Sector Leadership
+    </div>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="mt-16 border-t border-slate-800/80 bg-[#0b1120]/90 py-8 text-xs text-slate-400">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-      <p>
-        © 2026 Md. Liton Shikder · Designed and Developed by
-        <a
-          href="https://www.facebook.com/nawvo"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-semibold text-sky-300 hover:text-sky-200 hover:underline"
-        >
-          Md Liton Shikder
-        </a>
-      </p>
-      <div class="flex items-center gap-4">
-        <a href="#about" class="hover:text-sky-300 transition">About</a>
-        <a href="#ventures" class="hover:text-sky-300 transition">Ventures</a>
-        <a href="#countries" class="hover:text-sky-300 transition">Global Reach</a>
-        <a href="#contact" class="hover:text-sky-300 transition">Contact</a>
-      </div>
-    </div>
+  <footer class="site-footer">
+    <p style="margin:0;">
+      Designed and Developed by
+      <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer">
+        Md Liton Shikder
+      </a>
+    </p>
   </footer>
-
-  <script>
-    (function () {
-      // 7 Social media links with tooltips, brand accent colors, and crisp SVG icons (Hikmah uses ./hikmah_logo.png with SVG fallback)
-      const SOCIAL_LINKS = [
-        {
-          name: 'Facebook',
-          href: 'https://www.facebook.com/nawvo',
-          color: '#1877F2',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13v-1.5c0-.28.22-.5.5-.5z"/></svg>',
-        },
-        {
-          name: 'X',
-          href: 'https://x.com/',
-          color: '#E2E8F0',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M18.2 3h2.8l-6.1 7 7.2 11h-5.6l-4.4-6.1L6.7 21H3.9l6.5-7.5L3.5 3h5.8l4 5.5L18.2 3zm-1 16.3h1.6L8.4 4.6H6.7l10.5 14.7z"/></svg>',
-        },
-        {
-          name: 'LinkedIn',
-          href: 'https://www.linkedin.com/',
-          color: '#0A66C2',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M6.9 8.5H4V19h2.9V8.5zM5.4 4a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM20 12.9c0-2.8-1.5-4.4-4-4.4-1.8 0-2.6 1-3 1.7V8.5H10V19h3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.9 1.7 1.9 3V19h3v-6.1z"/></svg>',
-        },
-        {
-          name: 'Hikmah',
-          href: '#hikmah',
-          color: '#38BDF8',
-          imgSrc: './hikmah_logo.png',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.8l7.2 4.1v5.3c0 4.9-3.1 8.4-7.2 9.4-4.1-1-7.2-4.5-7.2-9.4V6.9L12 2.8z"/><path d="M12 7.5v9M8.5 12h7"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
-        },
-        {
-          name: 'Instagram',
-          href: 'https://www.instagram.com/',
-          color: '#E1306C',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>',
-        },
-        {
-          name: 'YouTube',
-          href: 'https://www.youtube.com/',
-          color: '#FF0033',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9A28.4 28.4 0 002 12a28.4 28.4 0 00.4 4.8 2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9A28.4 28.4 0 0022 12a28.4 28.4 0 00-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>',
-        },
-        {
-          name: 'WhatsApp Business',
-          href: 'https://wa.me/8801XXXXXXXXX',
-          color: '#25D366',
-          svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0012 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.8 9.8 0 012.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9s2.9 4.4 2.9 7c0 5.4-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4 0-.1-.3-.2-.6-.3z"/></svg>',
-        },
-      ];
-
-      function renderSocialBar(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        container.innerHTML = '';
-        SOCIAL_LINKS.forEach((item) => {
-          const link = document.createElement('a');
-          link.href = item.href;
-          link.target = item.href.startsWith('#') ? '_self' : '_blank';
-          if (!item.href.startsWith('#')) {
-            link.rel = 'noopener noreferrer';
-          }
-          link.className = 'social-btn overflow-hidden';
-          link.setAttribute('data-tooltip', item.name);
-          link.setAttribute('aria-label', item.name);
-          link.style.setProperty('--brand-color', item.color);
-          if (item.imgSrc) {
-            link.innerHTML = `<img src="${item.imgSrc}" alt="${item.name}" class="h-full w-full object-contain p-1.5" onerror="this.remove(); this.parentElement.innerHTML='${item.svg.replace(/'/g, "\\'")}';" />`;
-          } else {
-            link.innerHTML = item.svg;
-          }
-          container.appendChild(link);
-        });
-      }
-
-      // 4-second auto-rotating roles wired to exact GitHub root filenames
-      const ROLES = [
-        {
-          label: 'Entrepreneur',
-          subtitle: 'Building trade, retail, and interior enterprises with disciplined execution and long-term partnerships.',
-          tagline: 'নেতৃত্ব, শৃঙ্খলা ও মানবিকতা',
-          image: './Entrepreneur.png',
-        },
-        {
-          label: 'Inspirational Speaker',
-          subtitle: 'Delivering grounded talks on ethics, resilience, and human values through মানুষ হও প্রথমে.',
-          tagline: 'মানুষ হও প্রথমে • অনুপ্রেরণা',
-          image: './Inspirational%20Speaker.png',
-        },
-        {
-          label: 'Singer',
-          subtitle: 'Expressing emotion, heritage, and melody beyond the boardroom with soulful stage presence.',
-          tagline: 'সুরে ও কথায় হৃদয়ের ছোঁয়া',
-          image: './Singer.png',
-        },
-        {
-          label: 'QMS Auditor',
-          subtitle: 'Evaluating quality management systems, operational controls, and continuous improvement standards.',
-          tagline: 'মান, নিরীক্ষা ও আস্থা',
-          image: './QMS%20Auditor.png',
-        },
-      ];
-
-      const ROTATION_MS = 4000;
-      let activeIndex = 0;
-      let isPaused = false;
-      let timerId = null;
-
-      const rolePillsEl = document.getElementById('rolePills');
-      const roleTitleEl = document.getElementById('roleTitle');
-      const roleSubtitleEl = document.getElementById('roleSubtitle');
-      const roleHeadlineWrapEl = document.getElementById('roleHeadlineWrap');
-      const rolePortraitEl = document.getElementById('rolePortrait');
-      const rolePortraitFallbackEl = document.getElementById('rolePortraitFallback');
-      const roleFallbackTitleEl = document.getElementById('roleFallbackTitle');
-      const portraitRoleLabelEl = document.getElementById('portraitRoleLabel');
-      const portraitTaglineEl = document.getElementById('portraitTagline');
-      const roleProgressBarEl = document.getElementById('roleProgressBar');
-      const toggleAutoplayBtn = document.getElementById('toggleAutoplayBtn');
-
-      function showPortraitImage(role) {
-        roleFallbackTitleEl.textContent = role.label;
-        rolePortraitFallbackEl.classList.add('hidden');
-        rolePortraitFallbackEl.classList.remove('flex');
-        rolePortraitEl.classList.remove('hidden');
-        rolePortraitEl.onload = () => {
-          rolePortraitFallbackEl.classList.add('hidden');
-          rolePortraitFallbackEl.classList.remove('flex');
-          rolePortraitEl.classList.remove('hidden');
-        };
-        rolePortraitEl.onerror = () => {
-          rolePortraitEl.classList.add('hidden');
-          rolePortraitFallbackEl.classList.remove('hidden');
-          rolePortraitFallbackEl.classList.add('flex');
-        };
-        rolePortraitEl.src = role.image;
-        rolePortraitEl.alt = `Md. Liton Shikder — ${role.label}`;
-      }
-
-      function renderRolePills() {
-        rolePillsEl.innerHTML = '';
-        ROLES.forEach((role, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.role = 'tab';
-          btn.ariaSelected = String(idx === activeIndex);
-          btn.textContent = role.label;
-          btn.className =
-            idx === activeIndex
-              ? 'rounded-full border border-sky-400 bg-sky-400/15 px-3.5 py-1.5 text-xs font-bold text-sky-200 transition'
-              : 'rounded-full border border-slate-700 bg-slate-900/80 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white transition';
-          btn.addEventListener('click', () => setActiveRole(idx, true));
-          rolePillsEl.appendChild(btn);
-        });
-      }
-
-      function retriggerAnimation(el) {
-        if (!el) return;
-        el.classList.remove('role-animate');
-        void el.offsetWidth;
-        el.classList.add('role-animate');
-      }
-
-      function restartProgressBar() {
-        roleProgressBarEl.style.animation = 'none';
-        void roleProgressBarEl.offsetWidth;
-        if (!isPaused) {
-          roleProgressBarEl.style.animation = `cycleProgress ${ROTATION_MS}ms linear forwards`;
-        }
-      }
-
-      function setActiveRole(index, resetTimer) {
-        activeIndex = (index + ROLES.length) % ROLES.length;
-        const role = ROLES[activeIndex];
-        roleTitleEl.textContent = role.label;
-        roleSubtitleEl.textContent = role.subtitle;
-        portraitRoleLabelEl.textContent = role.label;
-        portraitTaglineEl.textContent = role.tagline;
-        showPortraitImage(role);
-        retriggerAnimation(roleHeadlineWrapEl);
-        retriggerAnimation(rolePortraitEl);
-        renderRolePills();
-        if (resetTimer) startRotation();
-      }
-
-      function startRotation() {
-        clearInterval(timerId);
-        restartProgressBar();
-        if (isPaused) return;
-        timerId = setInterval(() => {
-          setActiveRole(activeIndex + 1, false);
-          restartProgressBar();
-        }, ROTATION_MS);
-      }
-
-      toggleAutoplayBtn.addEventListener('click', () => {
-        isPaused = !isPaused;
-        toggleAutoplayBtn.textContent = isPaused ? 'Resume' : 'Pause';
-        startRotation();
-      });
-
-      // Basic client-side media protection on guarded portrait
-      document.querySelectorAll('[data-protect="true"], .protected-media').forEach((el) => {
-        el.addEventListener('contextmenu', (e) => e.preventDefault());
-        el.addEventListener('dragstart', (e) => e.preventDefault());
-      });
-
-      // Pre-select venture topic when clicking a venture card action
-      const inqTopic = document.getElementById('inqTopic');
-      document.querySelectorAll('.select-venture-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const topic = btn.getAttribute('data-topic');
-          if (topic && inqTopic) {
-            inqTopic.value = topic;
-          }
-          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-          setTimeout(() => document.getElementById('inqName').focus(), 450);
-        });
-      });
-
-      // Safe Inquiry Form handling (demo preview confirmation + honeypot check)
-      const safeInquiryForm = document.getElementById('safeInquiryForm');
-      const formFeedback = document.getElementById('formFeedback');
-      const copyBriefBtn = document.getElementById('copyBriefBtn');
-
-      function showFeedback(message, type) {
-        formFeedback.textContent = message;
-        formFeedback.className =
-          type === 'error'
-            ? 'rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs leading-relaxed text-rose-200'
-            : 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-200';
-      }
-
-      safeInquiryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        // Honeypot anti-spam check
-        const gotcha = document.getElementById('honeypotField').value.trim();
-        if (gotcha) {
-          showFeedback('Submission blocked by spam filter.', 'error');
-          return;
-        }
-
-        const name = document.getElementById('inqName').value.trim();
-        const email = document.getElementById('inqEmail').value.trim();
-        const topic = inqTopic.value;
-        const message = document.getElementById('inqMessage').value.trim();
-
-        if (!name || !email || !message) {
-          showFeedback('Please complete your name, work email, and brief message.', 'error');
-          return;
-        }
-
-        showFeedback(
-          `Demo confirmation: Thank you, ${name}. Your inquiry regarding "${topic}" has been validated locally (no external data sent in preview).`,
-          'success'
-        );
-        safeInquiryForm.reset();
-      });
-
-      copyBriefBtn.addEventListener('click', () => {
-        const name = document.getElementById('inqName').value.trim() || 'Visitor';
-        const email = document.getElementById('inqEmail').value.trim() || 'Not provided';
-        const topic = inqTopic.value;
-        const message = document.getElementById('inqMessage').value.trim() || 'General business inquiry';
-        const summary = `To: Md. Liton Shikder (nawvo.github.io)\nVenture/Topic: ${topic}\nFrom: ${name} (${email})\nMessage: ${message}`;
-
-        const helper = document.createElement('textarea');
-        helper.value = summary;
-        document.body.appendChild(helper);
-        helper.select();
-        try {
-          document.execCommand('copy');
-          showFeedback('Inquiry brief copied to clipboard.', 'success');
-        } catch (err) {
-          showFeedback('Could not copy automatically in this browser.', 'error');
-        }
-        document.body.removeChild(helper);
-      });
-
-      // Initialize
-      renderSocialBar('heroSocialBar');
-      renderSocialBar('contactSocialBar');
-      renderRolePills();
-      showPortraitImage(ROLES[0]);
-      startRotation();
-    })();
-  </script>
 </body>
 </html>
