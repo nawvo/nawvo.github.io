@@ -305,6 +305,13 @@
                     নেতৃত্ব, শৃঙ্খলা ও মানবিকতা
                   </p>
                 </div>
+                <div class="flex shrink-0 gap-1.5">
+                <button
+                  type="button"
+                  id="toggleSoundBtn"
+                  class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200"
+                  aria-label="Turn photo change sound on or off"
+                >🔊</button>
                 <button
                   type="button"
                   id="toggleAutoplayBtn"
@@ -313,6 +320,7 @@
                 >
                   Pause
                 </button>
+                </div>
               </div>
             </div>
           </div>
@@ -953,6 +961,41 @@
       });
     }
 
+    // Photo change sound (browser-er niyom: visitor ekbar tap/click korar por baje)
+    let soundOn = true;
+    let audioCtx = null;
+    function unlockAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    ['pointerdown', 'touchend', 'keydown'].forEach((evt) => document.addEventListener(evt, unlockAudio));
+
+    function playChime() {
+      if (!soundOn || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
+      const start = audioCtx.currentTime;
+      [880, 1320].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t = start + i * 0.09;
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      });
+    }
+
+    document.getElementById('toggleSoundBtn').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+      unlockAudio();
+    });
+
     function setRole(index, resetTimer = false) {
       activeRoleIndex = (index + ROLES.length) % ROLES.length;
       const current = ROLES[activeRoleIndex];
@@ -977,6 +1020,7 @@
       rolePortraitEl.classList.remove('hidden');
       rolePortraitEl.alt = `Md. Liton Shikder (Nawvo) — ${current.title}`;
       rolePortraitEl.src = current.img;
+      playChime();
 
       renderRolePills();
       restartProgressBar();
