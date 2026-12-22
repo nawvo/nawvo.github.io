@@ -85,6 +85,18 @@
     }
     .glass-card:hover .logo-3d { transform: perspective(600px) rotateX(0) rotateY(0) translateY(-3px); }
 
+    /* Copy / save guard (screenshot bondho kora web-e somvob noy) */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
+    img { -webkit-user-drag: none; pointer-events: none; }
+    @media print { body { display: none !important; } }
+    .wm {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; transform: rotate(-30deg); white-space: nowrap;
+      font-size: clamp(14px, 4vw, 26px); font-weight: 800; color: rgba(255,255,255,0.28);
+      text-shadow: 0 0 3px rgba(0,0,0,0.35);
+    }
+
     /* Glassmorphic Bento cards */
     .glass-card {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(11, 17, 32, 0.95) 100%);
@@ -295,6 +307,7 @@
             </div>
 
             <!-- Subtle Gradient & Watermark -->
+            <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/20"></div>
             <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-white/15 bg-slate-950/60 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-200/85 backdrop-blur-sm">
               Md. Liton Shikder (Nawvo)
@@ -784,7 +797,8 @@
     </section>
 
     <!-- Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
-    <section aria-label="Banner" class="mt-16 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
+    <section aria-label="Banner" class="relative mt-16 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
+      <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
       <img
         src="./Banner%20photo.jpg"
         width="1280" height="482"
@@ -1159,6 +1173,13 @@
     document.querySelectorAll('[data-protect="true"], .protected-media').forEach((el) => {
       el.addEventListener('contextmenu', (e) => e.preventDefault());
       el.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+
+    // Right-click, copy, drag guard
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!e.target.closest || !e.target.closest('input, textarea')) e.preventDefault();
+      });
     });
 
     // Initialize
