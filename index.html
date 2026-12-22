@@ -259,7 +259,7 @@
         <!-- Quick 7-Icon Social Media Bar -->
         <div class="pt-2">
           <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-            Official Social Channels
+            Verified Social Channels
           </p>
           <div id="heroSocialBar" class="flex flex-wrap items-center gap-2.5" aria-label="Social media quick links"></div>
         </div>
@@ -269,14 +269,14 @@
       <div class="flex justify-center lg:col-span-5">
         <div class="w-full max-w-[380px] space-y-3">
           <div
-            class="protected-media relative aspect-square w-full overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/60"
+            class="protected-media relative aspect-[33/50] w-full overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/60"
             data-protect="true"
           >
             <img
               id="rolePortrait"
               src="./Entrepreneur.png"
               alt="Md. Liton Shikder — Entrepreneur"
-              class="role-animate protected-media h-full w-full object-cover object-top"
+              class="role-animate protected-media h-full w-full object-cover object-center"
             />
             <div
               id="rolePortraitFallback"
@@ -292,7 +292,7 @@
             <!-- Subtle Gradient & Watermark -->
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/20"></div>
             <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-white/15 bg-slate-950/60 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-200/85 backdrop-blur-sm">
-              © nawvo.github.io
+              Md. Liton Shikder (Nawvo)
             </div>
 
             <!-- Bottom Portrait Caption -->
@@ -329,6 +329,10 @@
         <p>My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.</p>
         <p>I am committed to my responsibilities and strongly believe in working with commitment as a team member. Organizational leadership is more preferable to me compared to traditional leadership positions, and I strongly believe that true accomplishments can easily be achieved when people learn by experience, put consistent efforts, and tap their potential accordingly.</p>
         <p>I personally think the "correct use of tongue and ideas can change the world". And I always prefer to verify before believing.</p>
+      </div>
+      <div class="mt-6 border-t border-slate-800 pt-5">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Verified Social Channels</p>
+        <div id="aboutSocialBar" class="flex flex-wrap items-center gap-2.5" aria-label="About social links"></div>
       </div>
     </section>
 
@@ -789,7 +793,7 @@
       <p class="text-left">© Yathiq Shop 2026. All rights reserved</p>
       <p class="text-right">
         Designed and Developed by
-        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:underline">Md. LITON Shikder</a>
+        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:underline">MD. LITON SHIKDER</a>
       </p>
     </div>
   </footer>
@@ -894,6 +898,7 @@
 
     renderSocialBar('heroSocialBar');
     renderSocialBar('deskSocialBar');
+    renderSocialBar('aboutSocialBar');
 
     // Role rotator logic
     let activeRoleIndex = 0;
