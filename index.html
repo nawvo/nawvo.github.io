@@ -75,6 +75,16 @@
       -webkit-touch-callout: none;
     }
 
+    /* 3D logo box */
+    .logo-3d {
+      border-radius: 1.1rem;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 -3px 8px rgba(0,0,0,0.35) inset,
+        4px 4px 0 #1e3a5f, 6px 6px 0 #132742, 10px 14px 22px rgba(0,0,0,0.55);
+      transform: perspective(600px) rotateX(6deg) rotateY(-8deg);
+      transition: transform 0.3s ease;
+    }
+    .glass-card:hover .logo-3d { transform: perspective(600px) rotateX(0) rotateY(0) translateY(-3px); }
+
     /* Glassmorphic Bento cards */
     .glass-card {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(11, 17, 32, 0.95) 100%);
@@ -177,6 +187,7 @@
 
       <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex" aria-label="Primary">
         <a href="#roles" class="transition-colors hover:text-sky-300">Roles</a>
+        <a href="#about" class="transition-colors hover:text-sky-300">About</a>
         <a href="#countries" class="transition-colors hover:text-sky-300">Global Reach</a>
         <a href="#ventures" class="transition-colors hover:text-sky-300">Ventures</a>
         <a href="#contact" class="transition-colors hover:text-sky-300">Contact</a>
@@ -310,6 +321,17 @@
       </div>
     </section>
 
+    <section id="about" class="mt-14 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-5 backdrop-blur-md sm:p-8">
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">About Me</h2>
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p>I am Md. Liton Shikder (nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior &amp; Maintenance.</p>
+        <p>I am the founder, as well as an inspirational speaker, of Manus Hou Prothome (<span class="font-bn">মানুষ হও প্রথমে</span>).</p>
+        <p>My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.</p>
+        <p>I am committed to my responsibilities and strongly believe in working with commitment as a team member. Organizational leadership is more preferable to me compared to traditional leadership positions, and I strongly believe that true accomplishments can easily be achieved when people learn by experience, put consistent efforts, and tap their potential accordingly.</p>
+        <p>I personally think the "correct use of tongue and ideas can change the world". And I always prefer to verify before believing.</p>
+      </div>
+    </section>
+
     <!-- 2. Visited Countries Trust Strip -->
     <section id="countries" class="mt-14 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-5 backdrop-blur-md sm:p-6">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -377,13 +399,13 @@
         <!-- Venture 1 -->
         <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
           <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-400/35 bg-sky-400/10 text-base font-extrabold text-sky-300">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="logo-3d relative flex h-20 w-20 shrink-0 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-xl border border-sky-400/35 bg-sky-400/10 text-base font-extrabold text-sky-300">
                   <img
                     src="./dtti.png"
                     alt="Dhaka Tex Trade International Logo"
-                    class="h-full w-full object-contain p-1"
+                    class="h-full w-full object-contain p-1.5"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <span class="hidden h-full w-full items-center justify-center">DT</span>
@@ -419,13 +441,13 @@
         <!-- Venture 2 -->
         <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
           <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan-400/35 bg-cyan-400/10 text-base font-extrabold text-cyan-300">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="logo-3d relative flex h-20 w-20 shrink-0 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-xl border border-cyan-400/35 bg-cyan-400/10 text-base font-extrabold text-cyan-300">
                   <img
                     src="./ys.png"
                     alt="Yathiq Shop Logo"
-                    class="h-full w-full object-contain p-1"
+                    class="h-full w-full object-contain p-1.5"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <span class="hidden h-full w-full items-center justify-center">YS</span>
@@ -461,13 +483,13 @@
         <!-- Venture 3 -->
         <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
           <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/35 bg-emerald-400/10 text-base font-extrabold text-emerald-300">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="logo-3d relative flex h-20 w-20 shrink-0 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/35 bg-emerald-400/10 text-base font-extrabold text-emerald-300">
                   <img
                     src="./lilipa.png"
                     alt="LILIPA Interior & Maintenance Logo"
-                    class="h-full w-full object-contain p-1"
+                    class="h-full w-full object-contain p-1.5"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <span class="hidden h-full w-full items-center justify-center">LI</span>
@@ -503,13 +525,13 @@
         <!-- Venture 4 -->
         <article class="glass-card flex flex-col justify-between rounded-2xl p-6">
           <div class="space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-400/35 bg-amber-400/10 font-bn text-base font-extrabold text-amber-300">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="logo-3d relative flex h-20 w-20 shrink-0 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-xl border border-amber-400/35 bg-amber-400/10 font-bn text-base font-extrabold text-amber-300">
                   <img
                     src="./mhp.png"
                     alt="মানুষ হও প্রথমে Logo"
-                    class="h-full w-full object-contain p-1"
+                    class="h-full w-full object-contain p-1.5"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <span class="hidden h-full w-full items-center justify-center">ম</span>
@@ -664,7 +686,7 @@
 
             <p class="pt-1 text-xs leading-relaxed text-slate-400">
               <span class="font-semibold text-slate-300">Privacy Note:</span>
-              Personal phone numbers and residential addresses are intentionally omitted from this public website for security.
+              Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.
             </p>
           </form>
         </div>
@@ -743,21 +765,9 @@
         </aside>
       </div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="mt-16 border-t border-slate-800/90 bg-[#070c17]/90">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 sm:px-6 lg:px-8">
-      <p class="text-left">© Yathiq Shop 2026. All rights reserved</p>
-      <p class="text-right">
-        Designed and Developed by
-        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:underline">Md. LITON Shikder</a>
-      </p>
-    </div>
-  </footer>
-
-    <!-- Bottom Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
-    <section aria-label="Banner" class="mx-auto mb-6 max-w-6xl overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
+    <!-- Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
+    <section aria-label="Banner" class="mt-16 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
       <img
         src="./Banner%20photo.jpg"
         width="1280" height="482"
@@ -771,6 +781,19 @@
         <p class="mt-3 text-xs font-semibold text-sky-300 sm:text-sm">Dhaka Tex Trade International • Yathiq Shop • LILIPA • <span class="font-bn">মানুষ হও প্রথমে</span></p>
       </div>
     </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-6 border-t border-slate-800/90 bg-[#070c17]/90">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 sm:px-6 lg:px-8">
+      <p class="text-left">© Yathiq Shop 2026. All rights reserved</p>
+      <p class="text-right">
+        Designed and Developed by
+        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:underline">Md. LITON Shikder</a>
+      </p>
+    </div>
+  </footer>
+
 
   <script>
     // 1. Role rotation data (4-second cycle)
