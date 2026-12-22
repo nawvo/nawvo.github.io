@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Liton Shikder — Portfolio Preview (nawvo.github.io)</title>
+  <title>Md. Liton Shikder — Portfolio</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -192,6 +192,22 @@
   </header>
 
   <main id="top" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <!-- 0. Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
+    <section aria-label="Banner" class="mb-10 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50 sm:mb-14">
+      <img
+        src="./Banner%20photo.jpg"
+        width="1280" height="482"
+        alt="Md. Liton Shikder (Nawvo) — Certified QMS Auditor, Entrepreneur, Inspirational Speaker, Singer"
+        class="protected-media block h-auto w-full"
+        data-protect="true"
+        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+      />
+      <div class="hidden bg-gradient-to-br from-slate-900 via-[#0f172a] to-sky-900/60 px-6 py-10 text-center sm:py-16">
+        <p class="font-bn text-2xl font-bold text-white sm:text-4xl">নেতৃত্ব, শৃঙ্খলা ও মানবিকতা</p>
+        <p class="mt-3 text-xs font-semibold text-sky-300 sm:text-sm">Dhaka Tex Trade International • Yathiq Shop • LILIPA • <span class="font-bn">মানুষ হও প্রথমে</span></p>
+      </div>
+    </section>
+
     <!-- 1. Hero Section -->
     <section id="roles" class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Positioning, Role Switcher & 7 Social Icons -->
@@ -275,7 +291,7 @@
                 LS
               </div>
               <p id="roleFallbackTitle" class="mt-4 text-lg font-bold text-white">Entrepreneur</p>
-              <p class="mt-1 text-xs text-slate-400">Preview fallback • GitHub asset loads on publish</p>
+              <p class="mt-1 text-xs text-slate-400">Photo coming soon</p>
             </div>
 
             <!-- Subtle Gradient & Watermark -->
@@ -306,9 +322,6 @@
               </div>
             </div>
           </div>
-          <p class="text-center text-xs text-slate-400">
-            Rotates every 4s • Safe <code class="text-slate-300">object-top</code> framing • Right-click &amp; drag guarded
-          </p>
         </div>
       </div>
     </section>
@@ -559,9 +572,6 @@
                 Routed by venture without exposing personal phone numbers or home addresses.
               </p>
             </div>
-            <span class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300">
-              Formspree Ready
-            </span>
           </div>
 
           <form id="safeInquiryForm" class="space-y-4" novalidate>
@@ -734,10 +744,6 @@
             </div>
           </div>
 
-          <div class="rounded-xl border border-amber-400/25 bg-amber-400/5 p-3.5 text-xs leading-relaxed text-slate-300">
-            <span class="font-bold text-amber-300">Deployment Security:</span>
-            Replace the placeholder Formspree endpoint and business email addresses before publishing. Never commit API keys, OTPs, or personal contact details to GitHub Pages.
-          </div>
         </aside>
       </div>
     </section>
@@ -1008,7 +1014,10 @@
       return `Venture/Topic: ${topic}\nFrom: ${name} (${email})\nBrief: ${message}`;
     }
 
-    inquiryForm.addEventListener('submit', (e) => {
+    // Formspree form URL ekhane boshan, e.g. 'https://formspree.io/f/xxxxxxx'
+    const FORMSPREE_ENDPOINT = '';
+
+    inquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const honeypot = document.getElementById('honeypotField').value.trim();
       if (honeypot) {
@@ -1024,10 +1033,23 @@
         return;
       }
 
-      showFeedback(
-        'success',
-        `Inquiry prepared for "${topicSelect.value}". Connect your Formspree endpoint in code to transmit live submissions automatically.`
-      );
+      if (!FORMSPREE_ENDPOINT) {
+        showFeedback('error', 'Online submission is not active yet. Please use "Copy Brief" and send it to us through our Facebook page.');
+        return;
+      }
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(inquiryForm),
+        });
+        if (!res.ok) throw new Error('send failed');
+        inquiryForm.reset();
+        showFeedback('success', 'Thank you. Your inquiry has been sent.');
+      } catch (err) {
+        showFeedback('error', 'Could not send your inquiry. Please try again or use "Copy Brief".');
+      }
     });
 
     copyBriefBtn.addEventListener('click', () => {
