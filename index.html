@@ -283,6 +283,12 @@
     }
     .pro-card::before { box-shadow: 0 0 16px var(--accent); }
     @media (prefers-reduced-motion: reduce) { .glass-card:hover { transform: none; } }
+    /* Boro 3D section box */
+    .section-box {
+      background: linear-gradient(160deg, rgba(30, 41, 70, 0.55), rgba(10, 17, 32, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 5px 0 #1b2b4a, 0 9px 0 #0c1426, 0 28px 44px -14px rgba(0, 0, 0, 0.8);
+    }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -457,7 +463,7 @@
       </div>
     </section>
 
-    <section id="about" class="mt-16 space-y-8">
+    <section id="about" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
         <h2 data-i18n="aboutTitle" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About Me</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
@@ -500,7 +506,7 @@
       </p>
     </section>
 
-    <section id="experience" class="mt-16 space-y-8">
+    <section id="experience" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
         <h2 data-i18n="expTitle" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Experience</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
@@ -545,7 +551,7 @@
     
 
     <!-- 3. Ventures Bento Grid -->
-    <section id="ventures" class="mt-16 space-y-8">
+    <section id="ventures" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
         <p data-i18n="venturesEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Ventures &amp; Initiatives</p>
         <h2 data-i18n="venturesTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Four Pillars of Work</h2>
@@ -656,7 +662,7 @@
     </section>
 
     <!-- 4. Featured Safe Contact & Inquiry Section -->
-    <section id="contact" class="mt-16 space-y-8">
+    <section id="contact" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
         <p data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Contact</p>
         <h2 data-i18n="contactTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Get in Touch</h2>
