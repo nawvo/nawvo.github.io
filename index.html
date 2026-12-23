@@ -324,6 +324,23 @@
     html body > main#top { padding-top: 40px; padding-bottom: 64px; }
     html body > footer.border-t { margin-top: 0; }
     @media (min-width: 640px) { html body > main#top { padding-top: 64px; } }
+    /* Scroll korle menu box-er upor/pashe lekha jeno na dekha jay */
+    html body > header.sticky { padding: 10px 0 12px; }
+    /* page ar header-er background hubohu ek, tai kono alada dag dekha jabe na */
+    body.ambient-grid, html body > header.sticky {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.10), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100vw 100vh, 100vw 100vh, 48px 48px, 48px 48px;
+      background-attachment: fixed;
+    }
+    html body > main#top { padding-top: 28px; }
+    @media (min-width: 640px) { html body > main#top { padding-top: 52px; } }
+    /* Profile chobi-r jolchhap: chosma-r niche, gola-r dike */
+    .portrait-frame-inner > .wm { top: auto; bottom: 70px; z-index: 5; transform: none; font-size: clamp(14px, 3.6vw, 20px); }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
