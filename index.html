@@ -162,24 +162,8 @@
     .social-btn[aria-label="LinkedIn"] { background: #0A66C2; border-color: #0A66C2; }
     .social-btn[aria-label="YouTube"] { background: #FF0000; border-color: #FF0000; }
     .social-btn[aria-label="WhatsApp"] { background: #25D366; border-color: #25D366; }
-    .social-btn[aria-label="X"] { background: #000; border-color: #64748b; }
-    .social-btn[aria-label="Instagram"] { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: transparent; }
-    .social-btn[aria-label="Hikmah"] { background: #fff; color: #0f172a; }
-    .social-btn[aria-label="Hikmah"] img { width: 1.6rem; height: 1.6rem; }
 
     .pro-card:hover { border-color: var(--accent); }
-
-    /* Copy / save guard (screenshot bondho kora web-e somvob noy) */
-    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    input, textarea, select { -webkit-user-select: text; user-select: text; }
-    img { -webkit-user-drag: none; pointer-events: none; }
-    @media print { body { display: none !important; } }
-    .wm {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      pointer-events: none; transform: rotate(-30deg); white-space: nowrap;
-      font-size: clamp(14px, 4vw, 26px); font-weight: 800; color: rgba(255,255,255,0.28);
-      text-shadow: 0 0 3px rgba(0,0,0,0.35);
-    }
 
     /* Glassmorphic Bento cards */
     .pro-card { position: relative; overflow: hidden; }
@@ -259,6 +243,32 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* 3D professional boxes */
+    .glass-card {
+      background: linear-gradient(155deg, #1a2742 0%, #101a30 45%, #0a1120 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-top-color: rgba(226, 232, 240, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 -10px 22px -14px rgba(0, 0, 0, 0.85),
+        0 4px 0 #1b2b4a,
+        0 7px 0 #0c1426,
+        0 22px 34px -10px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-7px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -10px 22px -14px rgba(0, 0, 0, 0.85),
+        0 5px 0 color-mix(in srgb, var(--accent, #38bdf8) 55%, #0c1426),
+        0 9px 0 #0c1426,
+        0 34px 46px -12px rgba(0, 0, 0, 0.85),
+        0 0 30px -8px color-mix(in srgb, var(--accent, #38bdf8) 55%, transparent);
+    }
+    .pro-card::before { box-shadow: 0 0 16px var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .glass-card:hover { transform: none; } }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -297,12 +307,6 @@
           <button type="button" id="langBnBtn" class="font-bn rounded-[9px] px-2.5 py-1.5 text-slate-300 transition hover:text-white">বাংলা</button>
         </div>
 
-        <details id="navSocial" class="relative">
-          <summary class="cursor-pointer list-none rounded-xl border border-sky-400/50 bg-slate-900 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-slate-800 sm:text-sm">
-            <span data-i18n="socialBtn">Social</span><span data-i18n="socialBtnSuffix" class="hidden sm:inline"> Channels</span> ▾
-          </summary>
-          <div id="navSocialBar" class="absolute right-0 top-full z-50 mt-3 grid w-52 grid-cols-4 gap-2 rounded-2xl border border-slate-700 bg-[#0f172a] p-3 shadow-2xl shadow-black/60" aria-label="Social channels"></div>
-        </details>
         <a
           href="#contact"
           data-i18n="inquiryBtn"
@@ -404,7 +408,6 @@
               </div>
 
               <!-- Subtle Gradient & Watermark -->
-              <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-slate-950/25"></div>
               <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-sky-300/25 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-sky-100/90 backdrop-blur-sm">
                 Md. Liton Shikder (Nawvo)
@@ -422,12 +425,6 @@
                     </p>
                   </div>
                   <div class="flex shrink-0 gap-1.5">
-                    <button
-                      type="button"
-                      id="toggleSoundBtn"
-                      class="pointer-events-auto rounded-lg border border-slate-600/80 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-sky-400/60"
-                      aria-label="Turn photo change sound on or off"
-                    >🔊</button>
                     <button
                       type="button"
                       id="toggleAutoplayBtn"
@@ -454,7 +451,7 @@
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7 md:col-span-2" style="--accent: #38bdf8;">
           <h3 data-i18n="aboutWhoTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Who I Am</h3>
-          <p data-i18n="aboutWhoText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior &amp; Maintenance.</p>
+          <p data-i18n="aboutWhoText" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior &amp; Maintenance.</p>
         </article>
         <article class="glass-card pro-card rounded-2xl p-6 sm:p-7" style="--accent: #a78bfa;">
           <h3 data-i18n="aboutEduTitle" class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Education</h3>
@@ -494,43 +491,8 @@
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
       </div>
       <div class="space-y-4">
-        <h3 data-i18n="expCurrent" class="text-sm font-bold uppercase tracking-widest text-slate-400">Current</h3>
+        <h3 data-i18n="expIntl" class="text-sm font-bold uppercase tracking-widest text-sky-300">International Experience</h3>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #38bdf8;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">May 2024 – Present</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">DADACC</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Finance Director</p>
-          </article>
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #22d3ee;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jun 2024 – Present</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">Yathiq Shop</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
-          </article>
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #34d399;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jan 2018 – Present</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">Dhaka Tex Trade International</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
-          </article>
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #fbbf24;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Feb 2016 – Present</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">মানুষ হও প্রথমে</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Inspirational Speaker</p>
-          </article>
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #f472b6;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Present</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">Lilipa Interior &amp; Maintenance</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
-          </article>
-        </div>
-      </div>
-      <div class="space-y-4">
-        <h3 data-i18n="expPast" class="text-sm font-bold uppercase tracking-widest text-slate-400">Previous</h3>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #38bdf8;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Feb 2018 – Sep 2023</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">SST Elegant Headwears</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Manager</p>
-          </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #22d3ee;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Feb 2016 – Oct 2017</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">STS Group, Oman</h4>
@@ -543,8 +505,23 @@
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #fbbf24;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jul 2011 – Sep 2011</p>
-            <h4 class="mt-2 font-bn text-lg font-bold text-white">Right Track Advertising</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Western Union Bangladeshi Promoter</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">Western Union, Bahrain</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Bangladeshi Promoter</p><p class="mt-0.5 text-xs text-slate-400">Through Right Track Advertising</p>
+          </article>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h3 data-i18n="expBd" class="text-sm font-bold uppercase tracking-widest text-sky-300">Bangladesh Experience</h3>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #38bdf8;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">May 2024 – Present</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">DADACC</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Finance Director</p>
+          </article>
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #f472b6;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jan 2010 – Jul 2010</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">Standard Chartered Bank, Bangladesh</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Senior Executive</p>
           </article>
         </div>
       </div>
@@ -666,7 +643,7 @@
     <!-- 4. Featured Safe Contact & Inquiry Section -->
     <section id="contact" class="mt-16 space-y-8">
       <div class="text-center">
-        <p data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Safe Contact Hub</p>
+        <p data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-widest text-sky-300">Contact</p>
         <h2 data-i18n="contactTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Get in Touch</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
         <p data-i18n="contactSub" class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Send a business inquiry or reach the official business desk.</p>
@@ -778,14 +755,10 @@
               </button>
             </div>
 
-            <p class="pt-1 text-xs leading-relaxed text-slate-400">
-              <span data-i18n="privacyLabel" class="font-semibold text-slate-300">Privacy Note:</span>
-              <span data-i18n="privacyText">Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.</span>
-            </p>
           </form>
         </div>
 
-        <!-- Right Column Card: Official Business Desk + 7 Social Icons + Security Note -->
+        <!-- Right Column Card: Official Business Desk + Social Icons -->
         <aside class="glass-card pro-card flex flex-col gap-6 rounded-2xl p-6 sm:p-7 lg:col-span-5" style="--accent: #34d399;">
           <div class="space-y-5">
             <h3 data-i18n="deskHeading" class="text-lg font-bold text-white">Official Business Desk</h3>
@@ -847,7 +820,7 @@
 
             <div class="border-t border-slate-800 pt-5">
               <p data-i18n="verifiedSocial" class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Verified Social Channels
+                Social Channels
               </p>
               <div id="deskSocialBar" class="flex flex-wrap items-center gap-2" aria-label="Business desk social links"></div>
             </div>
@@ -859,7 +832,6 @@
 
     <!-- Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
     <section aria-label="Banner" class="relative mt-16 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
-      <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
       <img
         src="./Banner%20photo.jpg"
         width="1280" height="482"
@@ -897,8 +869,9 @@
         navAbout: 'About',
         navCountries: 'Global Reach',
         expTitle: 'Experience',
-        expCurrent: 'Current',
-        expPast: 'Previous',
+        expIntl: 'International Experience',
+        expBd: 'Bangladesh Experience',
+        expOwn: 'Entrepreneurship & Initiatives',
         intlLabel: 'International exposure:',
         intlList: 'Bahrain • Oman • UAE • Saudi Arabia • India',
         navVentures: 'Ventures',
@@ -911,13 +884,13 @@
         heroDesc: 'Bridging commercial leadership, quality management auditing, stage storytelling, and community initiatives across South Asia and the GCC.',
         ctaInquiry: 'Send Business Inquiry',
         ctaVentures: 'Explore 4 Ventures →',
-        verifiedSocial: 'Verified Social Channels',
+        verifiedSocial: 'Social Channels',
         photoSoon: 'Photo coming soon',
         pauseBtn: 'Pause',
         resumeBtn: 'Resume',
         aboutTitle: 'About Me',
         aboutWhoTitle: 'Who I Am',
-        aboutWhoText: 'I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. I have my own home in Konapara, Jatrabari. I am a very simple person. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior & Maintenance.',
+        aboutWhoText: 'I am Md. Liton Shikder (Nawvo), having over 16 years of working experience in senior roles in Bangladesh and abroad. I live in Dhaka, Bangladesh. Presently, I am working as Finance Director of DADACC in Dhaka and simultaneously engaged with my business organizations, namely Dhaka Tex Trade International, Yathiq Shop and Lilipa Interior & Maintenance.',
         aboutEduTitle: 'Education',
         aboutEduDegree: 'MSS, University of Dhaka',
         aboutCertTitle: 'Certification',
@@ -974,7 +947,7 @@
         inquireBtn: 'Inquire →',
         estimateBtn: 'Request Estimate →',
         inviteBtn: 'Invite Speaker →',
-        contactEyebrow: 'Safe Contact Hub',
+        contactEyebrow: 'Contact',
         contactTitle: 'Get in Touch',
         contactSub: 'Send a business inquiry or reach the official business desk.',
         formHeading: 'Send a Business Inquiry',
@@ -989,8 +962,6 @@
         phMsg: 'Share project scope, event date, or audit timeline...',
         submitBtn: 'Submit Business Inquiry',
         copyBtn: 'Copy Brief',
-        privacyLabel: 'Privacy Note:',
-        privacyText: 'Personal phone numbers and full residential addresses are intentionally omitted from this public website for security.',
         deskHeading: 'Official Business Desk',
         deskOfficeLabel: 'Commercial Office',
         deskOfficeVal: '10/4, Arambagh, Motijheel, Dhaka-1000',
@@ -1008,8 +979,9 @@
         navAbout: 'পরিচিতি',
         navCountries: 'ভ্রমণ ও অভিজ্ঞতা',
         expTitle: 'কর্ম অভিজ্ঞতা',
-        expCurrent: 'বর্তমান',
-        expPast: 'পূর্ববর্তী',
+        expIntl: 'আন্তর্জাতিক অভিজ্ঞতা',
+        expBd: 'বাংলাদেশে অভিজ্ঞতা',
+        expOwn: 'উদ্যোক্তা ও সামাজিক উদ্যোগ',
         intlLabel: 'আন্তর্জাতিক অভিজ্ঞতা:',
         intlList: 'বাহরাইন • ওমান • সংযুক্ত আরব আমিরাত • সৌদি আরব • ভারত',
         navVentures: 'প্রতিষ্ঠানসমূহ',
@@ -1022,13 +994,13 @@
         heroDesc: 'দক্ষিণ এশিয়া ও জিসিসি জুড়ে বাণিজ্যিক নেতৃত্ব, মান ব্যবস্থাপনা অডিট, অনুপ্রেরণামূলক বক্তব্য এবং সামাজিক উদ্যোগে যুক্ত।',
         ctaInquiry: 'ব্যবসায়িক বার্তা পাঠান',
         ctaVentures: '৪টি প্রতিষ্ঠান দেখুন →',
-        verifiedSocial: 'যাচাইকৃত সোশ্যাল চ্যানেল',
+        verifiedSocial: 'সোশ্যাল চ্যানেল',
         photoSoon: 'ছবি শীঘ্রই আসছে',
         pauseBtn: 'বিরতি',
         resumeBtn: 'চালু করুন',
         aboutTitle: 'আমার সম্পর্কে',
         aboutWhoTitle: 'আমি কে',
-        aboutWhoText: 'আমি মো. লিটন শিকদার (নাওভো)। দেশে ও বিদেশে সিনিয়র পদে ১৬ বছরের বেশি কাজের অভিজ্ঞতা রয়েছে। আমি ঢাকায় থাকি; যাত্রাবাড়ীর কোনাপাড়ায় আমার নিজস্ব বাড়ি আছে। আমি খুবই সাধারণ একজন মানুষ। বর্তমানে ঢাকায় DADACC-এর ফাইন্যান্স ডিরেক্টর হিসেবে দায়িত্ব পালনের পাশাপাশি ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল, ইয়াতিক শপ এবং লিলিপা ইন্টেরিয়র অ্যান্ড মেইনটেন্যান্স-এর সাথে যুক্ত আছি।',
+        aboutWhoText: 'আমি মো. লিটন শিকদার (নাওভো)। দেশে ও বিদেশে সিনিয়র পদে ১৬ বছরের বেশি কাজের অভিজ্ঞতা রয়েছে। আমি ঢাকায় থাকি। বর্তমানে ঢাকায় DADACC-এর ফাইন্যান্স ডিরেক্টর হিসেবে দায়িত্ব পালনের পাশাপাশি ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল, ইয়াতিক শপ এবং লিলিপা ইন্টেরিয়র অ্যান্ড মেইনটেন্যান্স-এর সাথে যুক্ত আছি।',
         aboutEduTitle: 'শিক্ষাগত যোগ্যতা',
         aboutEduDegree: 'এমএসএস, ঢাকা বিশ্ববিদ্যালয়',
         aboutCertTitle: 'সার্টিফিকেশন',
@@ -1085,7 +1057,7 @@
         inquireBtn: 'জিজ্ঞাসা করুন →',
         estimateBtn: 'এস্টিমেট চান →',
         inviteBtn: 'বক্তা হিসেবে আমন্ত্রণ →',
-        contactEyebrow: 'নিরাপদ যোগাযোগ কেন্দ্র',
+        contactEyebrow: 'যোগাযোগ',
         contactTitle: 'যোগাযোগ করুন',
         contactSub: 'ব্যবসায়িক জিজ্ঞাসা পাঠান বা অফিশিয়াল ডেস্কে যোগাযোগ করুন।',
         formHeading: 'ব্যবসায়িক বার্তা পাঠান',
@@ -1100,8 +1072,6 @@
         phMsg: 'প্রকল্পের পরিধি, অনুষ্ঠানের তারিখ বা অডিটের সময়সূচি লিখুন...',
         submitBtn: 'বার্তা পাঠান',
         copyBtn: 'ব্রিফ কপি করুন',
-        privacyLabel: 'গোপনীয়তা নোট:',
-        privacyText: 'নিরাপত্তার স্বার্থে ব্যক্তিগত ফোন নম্বর ও পূর্ণ আবাসিক ঠিকানা এই ওয়েবসাইটে প্রকাশ করা হয়নি।',
         deskHeading: 'অফিশিয়াল বিজনেস ডেস্ক',
         deskOfficeLabel: 'বাণিজ্যিক কার্যালয়',
         deskOfficeVal: '১০/৪, আরামবাগ, মতিঝিল, ঢাকা-১০০০',
@@ -1150,43 +1120,13 @@
       },
     ];
 
-    // 2. 7-Icon Social Channels (Facebook, X, LinkedIn, Hikmah, Instagram, YouTube)
+    // 2. Social channels
     const SOCIAL_LINKS = [
       {
         name: 'Facebook',
         href: 'https://www.facebook.com/nawvo',
         color: '#1877F2',
         svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>',
-      },
-      {
-        name: 'X',
-        href: 'https://x.com/',
-        color: '#E2E8F0',
-        svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
-      },
-      {
-        name: 'LinkedIn',
-        href: 'https://www.linkedin.com/',
-        color: '#0A66C2',
-        svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M6.94 8.5H3.56V19h3.38V8.5zM5.25 3.5a1.97 1.97 0 100 3.94 1.97 1.97 0 000-3.94zM20.44 13.02c0-2.76-1.47-4.04-3.44-4.04-1.58 0-2.29.87-2.69 1.48V8.5h-3.38c.04.96 0 10.5 0 10.5h3.38v-5.86c0-.31.02-.63.12-.85.25-.63.83-1.28 1.8-1.28 1.27 0 1.78.97 1.78 2.39V19h3.38v-5.98z"/></svg>',
-      },
-      {
-        name: 'Hikmah',
-        href: '#contact',
-        color: '#38BDF8',
-        svg: '<img src="./hikmah_logo.png" alt="Hikmah" class="h-4 w-4 rounded object-contain" onerror="this.replaceWith(\'H\')" />',
-      },
-      {
-        name: 'Instagram',
-        href: 'https://www.instagram.com/',
-        color: '#E1306C',
-        svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
-      },
-      {
-        name: 'YouTube',
-        href: 'https://www.youtube.com/',
-        color: '#FF0000',
-        svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 002.42 7.19 28.8 28.8 0 002 12a28.8 28.8 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 001.94-1.95A28.8 28.8 0 0022 12a28.8 28.8 0 00-.42-4.81zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg>',
       },
       {
         name: 'WhatsApp',
@@ -1196,7 +1136,7 @@
       },
     ];
 
-    // Render 7-icon social bars
+    // Render social social bars
     function renderSocialBar(containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -1219,11 +1159,6 @@
     }
 
     renderSocialBar('deskSocialBar');
-    renderSocialBar('navSocialBar');
-    const navSocialEl = document.getElementById('navSocial');
-    document.addEventListener('click', (e) => {
-      if (!navSocialEl.contains(e.target) || e.target.closest('a')) navSocialEl.open = false;
-    });
 
     // Role rotator logic
     let activeRoleIndex = 0;
@@ -1333,81 +1268,6 @@
       });
     }
 
-    // Photo change sound (browser-er niyom: visitor ekbar tap/click korar por baje)
-    let soundOn = true;
-    let audioCtx = null;
-    function unlockAudio() {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-    ['pointerdown', 'touchend', 'keydown'].forEach((evt) => document.addEventListener(evt, unlockAudio));
-
-    function playChime() {
-      if (!soundOn || !portraitVisible || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
-      const start = audioCtx.currentTime;
-      [880, 1320].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const t = start + i * 0.09;
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.4);
-      });
-    }
-
-    // Chobi screen-e dekha gelei shudhu chime bajbe
-    let portraitVisible = true;
-    const portraitBox = document.getElementById('rolePortrait').parentElement;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        portraitVisible = entries[entries.length - 1].intersectionRatio >= 0.3;
-      }, { threshold: [0, 0.3] }).observe(portraitBox);
-    }
-
-    // Welcome sound: site khulle ekbar (browser block korle prothom tap/click-e)
-    let welcomed = false;
-    function playWelcome() {
-      if (welcomed || !soundOn || !audioCtx || audioCtx.state !== 'running') return;
-      welcomed = true;
-      const start = audioCtx.currentTime + 0.05;
-      // C major arpeggio, naram bell-er moto
-      [[523.25, 0], [659.25, 0.16], [783.99, 0.32], [1046.5, 0.5]].forEach(([freq, delay]) => {
-        [[1, 0.09], [2, 0.018]].forEach(([mult, vol]) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const t = start + delay;
-          osc.type = 'sine';
-          osc.frequency.value = freq * mult;
-          gain.gain.setValueAtTime(0.0001, t);
-          gain.gain.exponentialRampToValueAtTime(vol, t + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + 1.7);
-        });
-      });
-    }
-    function startWelcome(e) {
-      if (e && e.target.closest && e.target.closest('#toggleSoundBtn')) return;
-      unlockAudio();
-      if (audioCtx) audioCtx.resume().then(playWelcome).catch(() => {});
-    }
-    ['pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => document.addEventListener(evt, startWelcome));
-    startWelcome();
-
-    document.getElementById('toggleSoundBtn').addEventListener('click', (e) => {
-      soundOn = !soundOn;
-      e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
-      unlockAudio();
-    });
-
     function setRole(index, resetTimer = false) {
       activeRoleIndex = (index + ROLES.length) % ROLES.length;
       const current = ROLES[activeRoleIndex];
@@ -1432,7 +1292,6 @@
       rolePortraitEl.classList.remove('hidden');
       rolePortraitEl.alt = `Md. Liton Shikder (Nawvo) — ${current.title}`;
       rolePortraitEl.src = current.img;
-      playChime();
 
       renderRolePills();
       restartProgressBar();
@@ -1561,13 +1420,6 @@
     document.querySelectorAll('[data-protect="true"], .protected-media').forEach((el) => {
       el.addEventListener('contextmenu', (e) => e.preventDefault());
       el.addEventListener('dragstart', (e) => e.preventDefault());
-    });
-
-    // Right-click, copy, drag guard
-    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach((evt) => {
-      document.addEventListener(evt, (e) => {
-        if (!e.target.closest || !e.target.closest('input, textarea')) e.preventDefault();
-      });
     });
 
     // Initialize
