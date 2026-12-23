@@ -342,6 +342,14 @@
     @media (min-width: 640px) { html body > main#top { padding-top: 52px; } }
     /* Profile chobi-r jolchhap: chosma-r niche, gola-r dike */
     .portrait-frame-inner > .wm { top: auto; bottom: 70px; z-index: 5; transform: none; font-size: clamp(14px, 3.6vw, 20px); }
+    /* Nicher banner-o 3D box */
+    html body section[aria-label="Banner"] {
+      padding: 10px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 1.5rem;
+      background: linear-gradient(160deg, rgba(30, 41, 70, 0.9), rgba(10, 17, 32, 0.96));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 5px 0 #1b2b4a, 0 9px 0 #0c1426, 0 28px 44px -14px rgba(0, 0, 0, 0.8);
+    }
+    section[aria-label="Banner"] > img { border-radius: 1rem; }
+    @media (min-width: 640px) { html body section[aria-label="Banner"] { padding: 20px; } }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
