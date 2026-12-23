@@ -161,6 +161,7 @@
     .social-btn[aria-label="Facebook"] { background: #1877F2; border-color: #1877F2; }
     .social-btn[aria-label="LinkedIn"] { background: #0A66C2; border-color: #0A66C2; }
     .social-btn[aria-label="YouTube"] { background: #FF0000; border-color: #FF0000; }
+    .social-btn[aria-label="WhatsApp"] { background: #25D366; border-color: #25D366; }
     .social-btn[aria-label="X"] { background: #000; border-color: #64748b; }
     .social-btn[aria-label="Instagram"] { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: transparent; }
     .social-btn[aria-label="Hikmah"] { background: #fff; color: #0f172a; }
@@ -1115,7 +1116,7 @@
       },
     ];
 
-    // 2. 6-Icon Social Channels (Facebook, X, LinkedIn, Hikmah, Instagram, YouTube)
+    // 2. 7-Icon Social Channels (Facebook, X, LinkedIn, Hikmah, Instagram, YouTube)
     const SOCIAL_LINKS = [
       {
         name: 'Facebook',
@@ -1153,9 +1154,15 @@
         color: '#FF0000',
         svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 002.42 7.19 28.8 28.8 0 002 12a28.8 28.8 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 001.94-1.95A28.8 28.8 0 0022 12a28.8 28.8 0 00-.42-4.81zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg>',
       },
+      {
+        name: 'WhatsApp',
+        href: '#contact',
+        color: '#25D366',
+        svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 00-8.46 15.08L2.25 22l5.06-1.32A9.93 9.93 0 1012.04 2zm5.76 14.05c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>',
+      },
     ];
 
-    // Render 6-icon social bars
+    // Render 7-icon social bars
     function renderSocialBar(containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
