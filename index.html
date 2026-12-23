@@ -376,6 +376,15 @@
     html body .social-btn[aria-label="YouTube"] { background: #FF0000; border-color: #FF0000; }
     html body .social-btn[aria-label="Hikmah"] { background: #0f766e; color: #fff; border-color: #14b8a6; }
     html body .social-btn[aria-label="Hikmah"] img { width: 1.6rem; height: 1.6rem; }
+    /* Chobi-r upore message: dan theke bam dike chole */
+    .quote-ticker {
+      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 16; overflow: hidden; white-space: nowrap;
+      container-type: inline-size; padding: 7px 0; border-radius: 0.6rem;
+      border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(2, 6, 23, 0.72);
+      color: #e0f2fe; font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .quote-ticker > span { display: inline-block; padding-left: 100cqw; animation: quoteScroll 14s linear infinite; }
+    @keyframes quoteScroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -515,8 +524,8 @@
               <!-- Subtle Gradient & Watermark -->
             <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-slate-950/25"></div>
-              <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-sky-300/25 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-sky-100/90 backdrop-blur-sm">
-                Md. Liton Shikder (Nawvo)
+              <div class="quote-ticker pointer-events-none" aria-label="The correct use of tongue and ideas can change the World.">
+                <span aria-hidden="true">“The correct use of tongue and ideas can change the World.”</span>
               </div>
 
               <!-- Bottom Portrait Caption -->
