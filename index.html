@@ -504,12 +504,12 @@
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #22d3ee;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jun 2024 – Present</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">Yathiq Shop</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Proprietor</p>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #34d399;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jan 2018 – Present</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">Dhaka Tex Trade International</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Proprietor</p>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #fbbf24;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Feb 2016 – Present</p>
@@ -519,7 +519,7 @@
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #f472b6;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Present</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">Lilipa Interior &amp; Maintenance</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Chief Executive</p>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
           </article>
         </div>
       </div>
@@ -1345,7 +1345,7 @@
     ['pointerdown', 'touchend', 'keydown'].forEach((evt) => document.addEventListener(evt, unlockAudio));
 
     function playChime() {
-      if (!soundOn || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
+      if (!soundOn || !portraitVisible || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
       const start = audioCtx.currentTime;
       [880, 1320].forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
@@ -1361,6 +1361,46 @@
         osc.stop(t + 0.4);
       });
     }
+
+    // Chobi screen-e dekha gelei shudhu chime bajbe
+    let portraitVisible = true;
+    const portraitBox = document.getElementById('rolePortrait').parentElement;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        portraitVisible = entries[entries.length - 1].intersectionRatio >= 0.3;
+      }, { threshold: [0, 0.3] }).observe(portraitBox);
+    }
+
+    // Welcome sound: site khulle ekbar (browser block korle prothom tap/click-e)
+    let welcomed = false;
+    function playWelcome() {
+      if (welcomed || !soundOn || !audioCtx || audioCtx.state !== 'running') return;
+      welcomed = true;
+      const start = audioCtx.currentTime + 0.05;
+      // C major arpeggio, naram bell-er moto
+      [[523.25, 0], [659.25, 0.16], [783.99, 0.32], [1046.5, 0.5]].forEach(([freq, delay]) => {
+        [[1, 0.09], [2, 0.018]].forEach(([mult, vol]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const t = start + delay;
+          osc.type = 'sine';
+          osc.frequency.value = freq * mult;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 1.7);
+        });
+      });
+    }
+    function startWelcome(e) {
+      if (e && e.target.closest && e.target.closest('#toggleSoundBtn')) return;
+      unlockAudio();
+      if (audioCtx) audioCtx.resume().then(playWelcome).catch(() => {});
+    }
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => document.addEventListener(evt, startWelcome));
+    startWelcome();
 
     document.getElementById('toggleSoundBtn').addEventListener('click', (e) => {
       soundOn = !soundOn;
