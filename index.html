@@ -2,6 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Md. Liton Shikder (Nawvo) — Entrepreneur, Speaker &amp; QMS Auditor</title>
   <meta name="description" content="Md. Liton Shikder (Nawvo): Finance Director of DADACC, entrepreneur, inspirational speaker, singer and certified QMS auditor based in Dhaka, Bangladesh." />
@@ -164,6 +166,18 @@
     .social-btn[aria-label="WhatsApp"] { background: #25D366; border-color: #25D366; }
 
     .pro-card:hover { border-color: var(--accent); }
+
+    /* Copy / save guard (screenshot bondho kora web-e somvob noy) */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
+    img { -webkit-user-drag: none; pointer-events: none; }
+    @media print { body { display: none !important; } }
+    .wm {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; transform: rotate(-30deg); white-space: nowrap;
+      font-size: clamp(14px, 4vw, 26px); font-weight: 800; color: rgba(255,255,255,0.28);
+      text-shadow: 0 0 3px rgba(0,0,0,0.35);
+    }
 
     /* Glassmorphic Bento cards */
     .pro-card { position: relative; overflow: hidden; }
@@ -408,6 +422,7 @@
               </div>
 
               <!-- Subtle Gradient & Watermark -->
+            <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-slate-950/25"></div>
               <div class="pointer-events-none absolute right-3 top-3 rounded-lg border border-sky-300/25 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-sky-100/90 backdrop-blur-sm">
                 Md. Liton Shikder (Nawvo)
@@ -832,6 +847,7 @@
 
     <!-- Banner: repo root-er "Banner photo.jpg" (1280 x 482) -->
     <section aria-label="Banner" class="relative mt-16 overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0f172a] shadow-2xl shadow-black/50">
+      <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
       <img
         src="./Banner%20photo.jpg"
         width="1280" height="482"
@@ -1420,6 +1436,13 @@
     document.querySelectorAll('[data-protect="true"], .protected-media').forEach((el) => {
       el.addEventListener('contextmenu', (e) => e.preventDefault());
       el.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+
+    // Right-click, copy, drag guard
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!e.target.closest || !e.target.closest('input, textarea')) e.preventDefault();
+      });
     });
 
     // Initialize
