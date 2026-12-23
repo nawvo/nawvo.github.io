@@ -289,6 +289,17 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 5px 0 #1b2b4a, 0 9px 0 #0c1426, 0 28px 44px -14px rgba(0, 0, 0, 0.8);
     }
+    /* Hero: duita box-er upor-nich ar dan-bam alignment */
+    @media (min-width: 1024px) {
+      #roles { align-items: stretch; }
+      #roles > div:first-child { display: flex; flex-direction: column; justify-content: center; }
+      #roles > div:first-child > div:first-child { align-self: flex-start; }
+      #roles > div:last-child > div { max-width: none; display: flex; flex-direction: column; }
+      #roles .portrait-frame-wrap { flex: 1; display: flex; flex-direction: column; }
+      #roles .portrait-frame-inner { flex: 1 0 auto; }
+      #rolePortrait { position: absolute; inset: 0; }
+      #roles .portrait-frame-wrap { box-shadow: 0 5px 0 #1b2b4a, 0 9px 0 #0c1426, 0 28px 44px -14px rgba(0, 0, 0, 0.8); }
+    }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
