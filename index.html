@@ -680,7 +680,7 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="inqName" class="block text-xs font-semibold text-slate-300">
-                  <span data-i18n="labelName">Name / Organization</span> <span class="text-sky-400">*</span>
+                  <span data-i18n="labelName">Your Name / Organization</span> <span class="text-sky-400">*</span>
                 </label>
                 <input
                   id="inqName"
@@ -694,7 +694,7 @@
 
               <div>
                 <label for="inqEmail" class="block text-xs font-semibold text-slate-300">
-                  <span data-i18n="labelEmail">Work Email</span> <span class="text-sky-400">*</span>
+                  <span data-i18n="labelEmail">Your Work Email</span> <span class="text-sky-400">*</span>
                 </label>
                 <input
                   id="inqEmail"
@@ -705,6 +705,20 @@
                   class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
+            </div>
+
+            <div>
+              <label for="inqPhone" data-i18n="phoneLabel" class="block text-xs font-semibold text-slate-300">Your Mobile Number</label>
+              <input
+                id="inqPhone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                maxlength="20"
+                placeholder="+880 1XXXXXXXXX"
+                class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+              />
             </div>
 
             <div>
@@ -727,7 +741,7 @@
 
             <div>
               <label for="inqMessage" class="block text-xs font-semibold text-slate-300">
-                <span data-i18n="labelMsg">Brief Message</span> <span class="text-sky-400">*</span>
+                <span data-i18n="labelMsg">Your Brief Message</span> <span class="text-sky-400">*</span>
               </label>
               <textarea
                 id="inqMessage"
@@ -889,6 +903,7 @@
         expBd: 'Bangladesh Experience',
         expOwn: 'Entrepreneurship & Initiatives',
         intlLabel: 'International exposure:',
+        phoneLabel: 'Your Mobile Number',
         intlList: 'Bahrain • Oman • UAE • Saudi Arabia • India',
         navVentures: 'Ventures',
         navContact: 'Contact',
@@ -968,13 +983,13 @@
         contactSub: 'Send a business inquiry or reach the official business desk.',
         formHeading: 'Send a Business Inquiry',
         formSub: 'Choose a venture and tell us how we can help.',
-        labelName: 'Name / Organization',
+        labelName: 'Your Name / Organization',
         phName: 'e.g., Rahman Traders',
-        labelEmail: 'Work Email',
+        labelEmail: 'Your Work Email',
         phEmail: 'you@company.com',
         labelTopic: 'Venture / Purpose',
         optQms: 'QMS Audit / Advisory',
-        labelMsg: 'Brief Message',
+        labelMsg: 'Your Brief Message',
         phMsg: 'Share project scope, event date, or audit timeline...',
         submitBtn: 'Submit Business Inquiry',
         copyBtn: 'Copy Brief',
@@ -999,6 +1014,7 @@
         expBd: 'বাংলাদেশে অভিজ্ঞতা',
         expOwn: 'উদ্যোক্তা ও সামাজিক উদ্যোগ',
         intlLabel: 'আন্তর্জাতিক অভিজ্ঞতা:',
+        phoneLabel: 'আপনার মোবাইল নম্বর',
         intlList: 'বাহরাইন • ওমান • সংযুক্ত আরব আমিরাত • সৌদি আরব • ভারত',
         navVentures: 'প্রতিষ্ঠানসমূহ',
         navContact: 'যোগাযোগ',
@@ -1078,13 +1094,13 @@
         contactSub: 'ব্যবসায়িক জিজ্ঞাসা পাঠান বা অফিশিয়াল ডেস্কে যোগাযোগ করুন।',
         formHeading: 'ব্যবসায়িক বার্তা পাঠান',
         formSub: 'প্রতিষ্ঠান নির্বাচন করে আপনার প্রয়োজন জানান।',
-        labelName: 'নাম / প্রতিষ্ঠান',
+        labelName: 'আপনার নাম / প্রতিষ্ঠান',
         phName: 'যেমন: রহমান ট্রেডার্স',
-        labelEmail: 'অফিশিয়াল ইমেইল',
+        labelEmail: 'আপনার অফিশিয়াল ইমেইল',
         phEmail: 'you@company.com',
         labelTopic: 'প্রতিষ্ঠান / বিষয়',
         optQms: 'কিউএমএস অডিট / পরামর্শ',
-        labelMsg: 'সংক্ষিপ্ত বার্তা',
+        labelMsg: 'আপনার সংক্ষিপ্ত বার্তা',
         phMsg: 'প্রকল্পের পরিধি, অনুষ্ঠানের তারিখ বা অডিটের সময়সূচি লিখুন...',
         submitBtn: 'বার্তা পাঠান',
         copyBtn: 'ব্রিফ কপি করুন',
@@ -1373,7 +1389,8 @@
       const email = document.getElementById('inqEmail').value.trim() || '[Work Email]';
       const topic = document.getElementById('inqTopic').value;
       const message = document.getElementById('inqMessage').value.trim() || '[Brief Message]';
-      return `Venture/Topic: ${topic}\nFrom: ${name} (${email})\nBrief: ${message}`;
+      const phone = document.getElementById('inqPhone').value.trim() || '-';
+      return `Venture/Topic: ${topic}\nFrom: ${name} (${email})\nMobile: ${phone}\nBrief: ${message}`;
     }
 
     // Formspree form URL ekhane boshan, e.g. 'https://formspree.io/f/xxxxxxx'
