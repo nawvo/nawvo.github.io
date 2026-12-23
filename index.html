@@ -393,6 +393,56 @@
     }
     html body > header.sticky > div.mx-auto > a:first-child:hover { border-color: #38bdf8; }
     @media (max-width: 639px) { html body > header.sticky > div.mx-auto > a:first-child { padding: 3px 10px 3px 4px; } }
+    /* Profile box: Education box-er moto design */
+    html body > header.sticky > div.mx-auto > a:first-child {
+      position: relative; overflow: hidden; border-radius: 0.9rem; padding: 8px 20px 6px 8px;
+      background: linear-gradient(155deg, #1a2742 0%, #101a30 45%, #0a1120 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-top-color: rgba(226, 232, 240, 0.34);
+    }
+    html body > header.sticky > div.mx-auto > a:first-child::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: #a78bfa; box-shadow: 0 0 16px #a78bfa;
+    }
+    html body > header.sticky > div.mx-auto > a:first-child:hover { border-color: #a78bfa; }
+    @media (max-width: 639px) { html body > header.sticky > div.mx-auto > a:first-child { padding: 7px 10px 4px 5px; } }
+    /* Button gulo: Education box-er moto */
+    html body > header.sticky [href="#contact"].rounded-xl,
+    html body a[data-i18n="ctaInquiry"],
+    html body a[data-i18n="ctaVentures"],
+    html body #safeInquiryForm button[type="submit"],
+    html body #copyBriefBtn {
+      border-radius: 0.9rem; color: #f8fafc;
+      background: linear-gradient(155deg, #1a2742 0%, #101a30 45%, #0a1120 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 4px 0 #a78bfa, inset 0 10px 14px -10px #a78bfa, 0 3px 0 #1b2b4a, 0 6px 0 #0c1426, 0 12px 18px -8px rgba(0, 0, 0, 0.8);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    html body > header.sticky [href="#contact"].rounded-xl:hover,
+    html body a[data-i18n="ctaInquiry"]:hover,
+    html body a[data-i18n="ctaVentures"]:hover,
+    html body #safeInquiryForm button[type="submit"]:hover,
+    html body #copyBriefBtn:hover { transform: translateY(-3px); border-color: #a78bfa; }
+    /* EN/Bangla-o Education box-er moto */
+    html body > header.sticky div.rounded-xl:has(> button) {
+      border-radius: 0.9rem; padding: 6px 4px 3px;
+      background: linear-gradient(155deg, #1a2742 0%, #101a30 45%, #0a1120 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 4px 0 #a78bfa, inset 0 10px 14px -10px #a78bfa, 0 3px 0 #1b2b4a, 0 6px 0 #0c1426, 0 12px 18px -8px rgba(0, 0, 0, 0.8);
+    }
+    /* Char-ta role button: alada rong-er 3D box */
+    #rolePills > button:nth-child(1) { --c: #38bdf8; }
+    #rolePills > button:nth-child(2) { --c: #fbbf24; }
+    #rolePills > button:nth-child(3) { --c: #f472b6; }
+    #rolePills > button:nth-child(4) { --c: #34d399; }
+    html body #rolePills { gap: 12px; padding-bottom: 6px; }
+    html body #rolePills > button {
+      border-radius: 0.9rem; padding: 11px 14px 8px; color: #f8fafc;
+      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+      background: linear-gradient(155deg, color-mix(in srgb, var(--c) 16%, #101a30), #0a1120);
+      box-shadow: inset 0 4px 0 var(--c), 0 3px 0 color-mix(in srgb, var(--c) 45%, #0c1426), 0 6px 0 #0c1426, 0 12px 18px -8px rgba(0, 0, 0, 0.8);
+      transition: transform 0.2s ease;
+    }
+    html body #rolePills > button:hover { transform: translateY(-3px); }
+    html body #rolePills > button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #0b1120; transform: translateY(-3px); }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
