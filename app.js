@@ -294,7 +294,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'YouTube',
-    href: 'https://www.youtube.com/',
+    href: 'https://www.youtube.com/channel/UCkkicukT6wJgkq80xetFp5A',
     color: '#FF0000',
     svg: '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 002.42 7.19 28.8 28.8 0 002 12a28.8 28.8 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 001.94-1.95A28.8 28.8 0 0022 12a28.8 28.8 0 00-.42-4.81zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg>',
   },
