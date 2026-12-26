@@ -392,6 +392,7 @@
     html body > header.sticky [href="#contact"].rounded-xl,
     html body a[data-i18n="ctaInquiry"],
     html body a[data-i18n="ctaVentures"],
+    html body a[data-i18n="cvBtn"],
     html body #safeInquiryForm button[type="submit"],
     html body #copyBriefBtn {
       border-radius: 0.9rem; color: #f8fafc;
@@ -403,6 +404,7 @@
     html body > header.sticky [href="#contact"].rounded-xl:hover,
     html body a[data-i18n="ctaInquiry"]:hover,
     html body a[data-i18n="ctaVentures"]:hover,
+    html body a[data-i18n="cvBtn"]:hover,
     html body #safeInquiryForm button[type="submit"]:hover,
     html body #copyBriefBtn:hover { transform: translateY(-3px); border-color: #a78bfa; }
     /* EN/Bangla-o Education box-er moto */
@@ -461,6 +463,7 @@
         <a href="#roles" data-i18n="navRoles" class="transition-colors hover:text-sky-300">Roles</a>
         <a href="#about" data-i18n="navAbout" class="transition-colors hover:text-sky-300">About</a>
         <a href="#countries" data-i18n="navCountries" class="transition-colors hover:text-sky-300">Global Reach</a>
+        <a href="#experience" data-i18n="navExp" class="hidden transition-colors hover:text-sky-300 xl:inline">Experience</a>
         <a href="#ventures" data-i18n="navVentures" class="transition-colors hover:text-sky-300">Ventures</a>
         <a href="#contact" data-i18n="navContact" class="transition-colors hover:text-sky-300">Contact</a>
       </nav>
@@ -537,6 +540,7 @@
           >
             Explore 4 Ventures →
           </a>
+          <a href="mailto:nawvo@yathiqshop.com?subject=Job%20Application%20-%20CV&amp;body=Name%3A%0AMobile%3A%0APosition%3A%0A%0A(Please%20attach%20your%20CV)" data-i18n="cvBtn" class="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200">Send Your CV (Job)</a>
         </div>
 
 
@@ -653,21 +657,21 @@
 
     <section id="experience" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
-        <h2 data-i18n="expTitle" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Experience</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Experience</h2>
         <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-cyan-200"></div>
       </div>
       <div class="space-y-4">
-        <h3 data-i18n="expIntl" class="text-sm font-bold uppercase tracking-widest text-sky-300">International Experience</h3>
+        <h3 class="text-sm font-bold uppercase tracking-widest text-sky-300">International Experience</h3>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #22d3ee;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Feb 2016 – Oct 2017</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Mar 2017 – Oct 2017</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">STS Group, Oman</h4>
             <p class="mt-2 text-sm font-semibold text-slate-200">Senior Material Coordinator cum Inspector</p>
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #34d399;">
-            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Sep 2011 – Mar 2016</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Sep 2011 – Feb 2017</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">STS Group, Bahrain</h4>
-            <p class="mt-2 text-sm font-semibold text-slate-200">Internal Auditor</p><p class="mt-0.5 text-xs text-slate-400">Sep 2014 – Mar 2016</p><p class="mt-2 text-sm font-semibold text-slate-200">Plant and Equipment Officer</p><p class="mt-0.5 text-xs text-slate-400">Sep 2011 – Sep 2014</p>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Internal Auditor</p><p class="mt-0.5 text-xs text-slate-400">Sep 2014 – Feb 2017</p><p class="mt-2 text-sm font-semibold text-slate-200">Plant and Equipment Officer</p><p class="mt-0.5 text-xs text-slate-400">Sep 2011 – Sep 2014</p>
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #fbbf24;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jul 2011 – Sep 2011</p>
@@ -677,12 +681,32 @@
         </div>
       </div>
       <div class="space-y-4">
-        <h3 data-i18n="expBd" class="text-sm font-bold uppercase tracking-widest text-sky-300">Bangladesh Experience</h3>
+        <h3 class="text-sm font-bold uppercase tracking-widest text-sky-300">Bangladesh Experience</h3>
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #38bdf8;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">May 2024 – Present</p>
             <h4 class="mt-2 font-bn text-lg font-bold text-white">DADACC</h4>
             <p class="mt-2 text-sm font-semibold text-slate-200">Finance Director</p>
+          </article>
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #22d3ee;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">2017 – Present</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">Dhaka Tex Trade International</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
+          </article>
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #34d399;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">2017 – Present</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">Yathiq Shop</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
+          </article>
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #fbbf24;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">2017 – Present</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">LILIPA Interior &amp; Maintenance</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Proprietor</p>
+          </article>
+          <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #a78bfa;">
+            <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">2016 – Present</p>
+            <h4 class="mt-2 font-bn text-lg font-bold text-white">Manus Hou Prothome</h4>
+            <p class="mt-2 text-sm font-semibold text-slate-200">Founder &amp; Inspirational Speaker</p>
           </article>
           <article class="glass-card pro-card rounded-2xl p-6" style="--accent: #f472b6;">
             <p class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Jan 2010 – Jul 2010</p>
@@ -712,7 +736,7 @@
               <span class="hidden h-full w-full items-center justify-center font-bn">DT</span>
             </div>
             <div class="flex h-20 min-w-0 flex-1 items-center justify-end sm:h-24">
-              <img src="./cover-dtti.png" alt="Dhaka Tex Trade International cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
+              <img src="./cover-dtti.jpg" alt="Dhaka Tex Trade International cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
             </div>
           </div>
           <div class="mt-6 flex items-center justify-between gap-3">
@@ -741,7 +765,7 @@
               <span class="hidden h-full w-full items-center justify-center font-bn">YS</span>
             </div>
             <div class="flex h-20 min-w-0 flex-1 items-center justify-end sm:h-24">
-              <img src="./cover-yathiq.png" alt="Yathiq Shop cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
+              <img src="./cover-yathiq.jpg" alt="Yathiq Shop cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
             </div>
           </div>
           <div class="mt-6 flex items-center justify-between gap-3">
@@ -771,7 +795,7 @@
               <span class="hidden h-full w-full items-center justify-center font-bn">LI</span>
             </div>
             <div class="flex h-20 min-w-0 flex-1 items-center justify-end sm:h-24">
-              <img src="./cover-lilipa.png" alt="LILIPA Interior and Maintenance cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
+              <img src="./cover-lilipa.jpg" alt="LILIPA Interior and Maintenance cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
             </div>
           </div>
           <div class="mt-6 flex items-center justify-between gap-3">
@@ -801,7 +825,7 @@
               <span class="hidden h-full w-full items-center justify-center font-bn">ম</span>
             </div>
             <div class="flex h-20 min-w-0 flex-1 items-center justify-end sm:h-24">
-              <img src="./cover-mhp.png" alt="মানুষ হও প্রথমে cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
+              <img src="./cover-mhp.jpg" alt="মানুষ হও প্রথমে cover" width="1200" height="456" class="block h-auto max-h-full w-auto max-w-full rounded-lg" />
             </div>
           </div>
           <div class="mt-6 flex items-center justify-between gap-3">
@@ -823,6 +847,20 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-box mt-16 hidden space-y-8 rounded-3xl p-5 sm:p-8">
+      <h2 class="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Gallery</h2>
+      <div id="galleryGrid" class="grid grid-cols-2 gap-4 md:grid-cols-3"></div>
+    </section>
+
+    <section id="testimonials" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
+      <h2 class="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">What People Say</h2>
+      <div id="testimonialGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+      <div class="text-center">
+        <p class="font-bn mx-auto max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">আমাদের কাজ বা session নিয়ে আপনার অভিজ্ঞতা ২-৩ লাইনে লিখে দেবেন? অনুমতি থাকলে আপনার নাম ও পদবিসহ আমার website-এ দিতে চাই।</p>
+        <button type="button" data-topic="Feedback" class="select-venture-btn font-bn mt-4 rounded-xl border border-sky-400/50 px-5 py-3 text-sm font-semibold text-sky-200 transition hover:bg-slate-800">মতামত লিখুন →</button>
       </div>
     </section>
 
@@ -909,6 +947,7 @@
                 <option value="LILIPA Interior & Maintenance">LILIPA Interior &amp; Maintenance</option>
                 <option value="মানুষ হও প্রথমে">মানুষ হও প্রথমে</option>
                 <option value="QMS Audit / Advisory" data-i18n="optQms">QMS Audit / Advisory</option>
+                <option value="Feedback">Feedback / মতামত</option>
               </select>
             </div>
 
