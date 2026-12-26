@@ -5,6 +5,8 @@ const I18N = {
     brandName: 'Md. Liton Shikder (Nawvo)',
     navRoles: 'Roles',
     navAbout: 'About',
+    navExp: 'Experience',
+    cvBtn: 'Download CV',
     navCountries: 'Global Reach',
     expTitle: 'Experience',
     expIntl: 'International Experience',
@@ -116,6 +118,8 @@ const I18N = {
     brandName: 'মোঃ লিটন সিকদার (নভো)',
     navRoles: 'ভূমিকা',
     navAbout: 'পরিচিতি',
+    navExp: 'Experience',
+    cvBtn: 'CV ডাউনলোড',
     navCountries: 'ভ্রমণ ও অভিজ্ঞতা',
     expTitle: 'কর্ম অভিজ্ঞতা',
     expIntl: 'আন্তর্জাতিক অভিজ্ঞতা',
@@ -618,3 +622,34 @@ document.querySelectorAll('[data-protect="true"], .protected-media').forEach((el
 // Initialize
 applyLanguage(currentLang, true);
 startRotationTimer();
+
+// Gallery: repo-te gallery-1.jpg theke gallery-12.jpg upload korlei dekhabe
+const galleryGrid = document.getElementById('galleryGrid');
+for (let i = 1; i <= 12; i++) {
+  const img = new Image();
+  img.alt = `Session, audit and event photo ${i}`;
+  img.className = 'aspect-[4/3] w-full rounded-xl object-cover';
+  img.style.order = i;
+  img.onload = () => {
+    galleryGrid.appendChild(img);
+    document.getElementById('gallery').classList.remove('hidden');
+  };
+  img.src = `./gallery-${i}.jpg`;
+}
+
+// Motamot: shudhu asol motamot, onumoti niye. Udahoron:
+// { text: 'tar nijer kotha', name: 'Naam', role: 'Podobi, Protishthan' },
+const TESTIMONIALS = [];
+TESTIMONIALS.forEach((t) => {
+  const card = document.createElement('figure');
+  card.className = 'glass-card rounded-2xl p-6';
+  const quote = document.createElement('blockquote');
+  quote.className = 'text-sm leading-relaxed text-slate-300';
+  quote.textContent = t.text;
+  const who = document.createElement('figcaption');
+  who.className = 'mt-4 text-sm font-bold text-white';
+  who.textContent = `${t.name}, ${t.role}`;
+  card.append(quote, who);
+  document.getElementById('testimonialGrid').appendChild(card);
+  document.getElementById('testimonials').classList.remove('hidden');
+});
