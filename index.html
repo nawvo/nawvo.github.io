@@ -451,6 +451,18 @@
     .brand-row .banner-box { padding: 5px; background: linear-gradient(155deg, #1a2742, #0a1120); }
     /* Ekta mul rong: shudhu 4 ta business card alada rong-e thakbe */
     #about .pro-card, #experience .pro-card, #contact .pro-card { --accent: #38bdf8 !important; }
+  /* Submit CV button: 3D box */
+    html body > header.sticky nav a[data-i18n="navCv"], html body a[data-cv] {
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 45%, #0ea5e9 100%);
+      color: #0b1120; font-weight: 800; border: 1px solid #bae6fd; border-radius: 0.75rem;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.55), inset 0 -3px 6px rgba(3,105,161,0.45),
+        0 4px 0 #0369a1, 0 7px 0 #0c1426, 0 14px 18px -8px rgba(0,0,0,0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    html body > header.sticky nav a[data-i18n="navCv"]:hover, html body a[data-cv]:hover { color: #0b1120; transform: translateY(-2px); }
+    html body > header.sticky nav a[data-i18n="navCv"]:active, html body a[data-cv]:active {
+      transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 1px 0 #0369a1;
+    }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -478,7 +490,7 @@
         <a href="#experience" data-i18n="navExp" class="hidden transition-colors hover:text-sky-300 xl:inline">Experience</a>
         <a href="#ventures" data-i18n="navVentures" class="transition-colors hover:text-sky-300">Ventures</a>
         <a href="#contact" data-i18n="navContact" class="transition-colors hover:text-sky-300">Contact</a>
-        <a href="#career" data-i18n="navCv" class="transition-colors hover:text-sky-300">Submit CV</a>
+        <a href="#career" data-i18n="navCv" class="transition-colors hover:text-sky-300">Submit Your CV</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
