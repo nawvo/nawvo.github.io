@@ -362,6 +362,22 @@ const langBnBtn = document.getElementById('langBnBtn');
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
  [
+  "Established: 01 July 2018",
+  "প্রতিষ্ঠাকাল: ০১ জুলাই ২০১৮"
+ ],
+ [
+  "Established: 10 June 2024",
+  "প্রতিষ্ঠাকাল: ১০ জুন ২০২৪"
+ ],
+ [
+  "Established: 01 December 2026",
+  "প্রতিষ্ঠাকাল: ০১ ডিসেম্বর ২০২৬"
+ ],
+ [
+  "Established: 01 February 2016",
+  "প্রতিষ্ঠাকাল: ০১ ফেব্রুয়ারি ২০১৬"
+ ],
+ [
   "Mar 2016 – Mar 2018",
   "মার্চ ২০১৬ – মার্চ ২০১৮"
  ],
