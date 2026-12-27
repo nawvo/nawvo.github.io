@@ -469,13 +469,21 @@
     @media (prefers-reduced-motion: reduce) { html body .glass-card:hover { transform: none; } }
   /* Button click korle section header-er niche chapa porbe na */
     main section[id] { scroll-margin-top: 130px; }
-  /* Phone o tablet-e menu: nicher sarite, pashe swipe kora jay */
+  /* Mobile menu: Submit CV o bhasha baire, baki sob 3 dot-e. Desktop-e kono poriborton nei */
+    html body > header.sticky .m-only { display: none; }
     @media (max-width: 1023px) {
-      html body > header.sticky > div.mx-auto { flex-wrap: wrap; row-gap: 10px; }
-      html body > header.sticky nav { display: flex; order: 3; width: 100%; min-width: 0; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; font-size: 12px; }
-      html body > header.sticky nav a { display: block; flex: 0 0 auto; }
-      html body > header.sticky nav a[data-i18n="navCv"] { order: -1; }
-      main section[id] { scroll-margin-top: 180px; }
+      html body > header.sticky > div.mx-auto { flex-wrap: wrap; gap: 6px; padding: 10px; }
+      html body > header.sticky > div.mx-auto > a:first-child { padding: 7px 5px 4px; }
+      html body > header.sticky > div.mx-auto > a:first-child > div { display: none; }
+      html body > header.sticky [data-i18n="inquiryBtn"]:not(.m-only) { display: none; }
+      html body > header.sticky a[data-cv].m-only { display: block; padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+      html body > header.sticky #menuBtn { display: block; width: 36px; height: 38px; font-size: 22px; font-weight: 800; border-radius: 0.75rem; border: 1px solid rgba(56,189,248,0.45); background: #101a30; color: #fff; box-shadow: 0 3px 0 #1b2b4a; }
+      html body > header.sticky nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 8px; max-height: 65vh; overflow-y: auto; padding: 4px 0 8px; }
+      html body > header.sticky.menu-open nav { display: flex; }
+      html body > header.sticky nav a { display: block; text-align: center; padding: 10px 12px; }
+      html body > header.sticky nav a[data-i18n="navCv"] { display: none; }
+      html body > header.sticky nav a.m-only, html body > header.sticky nav a[href="#contact"] { display: block; font-size: 14px; padding: 10px 12px; flex-shrink: 0; }
+      main section[id] { scroll-margin-top: 130px; }
     }
   </style>
 </head>
@@ -505,9 +513,11 @@
         <a href="#ventures" data-i18n="navVentures" class="transition-colors hover:text-sky-300">Ventures</a>
         <a href="#contact" data-i18n="navContact" class="transition-colors hover:text-sky-300">Contact</a>
         <a href="#career" data-i18n="navCv" class="transition-colors hover:text-sky-300">Submit Your CV</a>
+        <a href="#contact" data-i18n="inquiryBtn" class="m-only">Business Inquiry</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
+        <a href="#career" data-i18n="navCv" data-cv class="m-only">Submit Your CV</a>
         <a
           href="#contact"
           data-i18n="inquiryBtn"
@@ -521,6 +531,7 @@
           <button type="button" id="langEnBtn" class="rounded-[9px] bg-sky-400 px-2.5 py-1.5 text-slate-950 transition">EN</button>
           <button type="button" id="langBnBtn" class="font-bn rounded-[9px] px-2.5 py-1.5 text-slate-300 transition hover:text-white">বাংলা</button>
         </div>
+        <button type="button" id="menuBtn" class="m-only" aria-label="Menu" aria-expanded="false">⋮</button>
       </div>
     </div>
   </header>
