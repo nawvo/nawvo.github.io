@@ -37,7 +37,7 @@ const I18N = {
     aboutCertText: 'Certified QMS Auditor, ISO 9001 : 2015',
     aboutCertOrg: 'Bureau Veritas Tubli Bahrain',
     aboutCommTitle: 'Community',
-    aboutCommText: 'I am the founder, as well as an inspirational speaker, of Manus Hou Prothome (মানুষ হও প্রথমে).',
+    aboutCommText: 'I am the founder, as well as an inspirational speaker, of Manus Hou Prothome.',
     aboutGoalTitle: 'My Goal',
     aboutGoalText: 'My goal is to bring development in individuals, as well as in the country, using the experience that I have acquired in my working life.',
     aboutLeadTitle: 'Commitment & Leadership',
@@ -77,9 +77,9 @@ const I18N = {
     v3B2: 'Interiors',
     v3B3: 'Maintenance',
     v4Tag: 'Community',
-    v4Title: 'মানুষ হও প্রথমে',
+    v4Title: 'Manus Hou Prothome',
     v4Role: 'Founder & Inspirational Speaker',
-    v4Desc: 'নৈতিকতা, সহমর্মিতা ও নেতৃত্ব নিয়ে সেশন, কর্মশালা এবং ইতিবাচক সামাজিক উদ্যোগ।',
+    v4Desc: 'Sessions, workshops and positive social initiatives on ethics, empathy and leadership.',
     v4B1: 'Keynotes',
     v4B2: 'Workshops',
     v4B3: 'Outreach',
@@ -234,6 +234,7 @@ const ROLES = [
     subtitle: 'Building trade, retail, and interior enterprises with disciplined execution and long-term partnerships.',
     subtitleBn: 'শৃঙ্খলা ও দীর্ঘমেয়াদী অংশীদারিত্বে ট্রেড, রিটেইল ও ইন্টেরিয়র প্রতিষ্ঠান গড়ে তোলা।',
     img: './Entrepreneur.png',
+    tagline: 'Leadership, discipline and humanity',
     tagline: 'নেতৃত্ব, শৃঙ্খলা ও মানবিকতা',
   },
   {
@@ -242,6 +243,7 @@ const ROLES = [
     subtitle: 'Delivering grounded talks on ethics, resilience, leadership, and human-first community growth.',
     subtitleBn: 'নৈতিকতা, সহনশীলতা, নেতৃত্ব ও মানবিক সমাজ গঠনে বক্তব্য ও কর্মশালা।',
     img: './Inspirational%20Speaker.png',
+    tagline: 'Manus Hou Prothome • A stage for inspiration',
     tagline: 'মানুষ হও প্রথমে • অনুপ্রেরণার মঞ্চ',
   },
   {
@@ -250,6 +252,7 @@ const ROLES = [
     subtitle: 'Expressing emotion, heritage, and reflection through soulful vocal performances.',
     subtitleBn: 'আবেগ, ঐতিহ্য ও চিন্তার প্রকাশে কণ্ঠশিল্পের পরিবেশনা।',
     img: './Singer.png',
+    tagline: 'A humane message through melody and feeling',
     tagline: 'সুরে ও অনুভবে মানবিক বার্তা',
   },
   {
@@ -258,6 +261,7 @@ const ROLES = [
     subtitle: 'Advancing process integrity, documentation discipline, and ISO-aligned operational standards.',
     subtitleBn: 'প্রক্রিয়ার শুদ্ধতা, নথিপত্রের শৃঙ্খলা ও আইএসও মানদণ্ডে অডিট।',
     img: './QMS%20Auditor.png',
+    tagline: 'Quality control and transparency',
     tagline: 'মাননিয়ন্ত্রণ ও স্বচ্ছতা',
   },
 ];
@@ -353,6 +357,210 @@ const toggleAutoplayBtn = document.getElementById('toggleAutoplayBtn');
 const langEnBtn = document.getElementById('langEnBtn');
 const langBnBtn = document.getElementById('langBnBtn');
 
+// Hardcoded lekha gulor [English, Bangla] jora
+const PAIRS = [
+ [
+  "Portfolio",
+  "পোর্টফোলিও"
+ ],
+ [
+  "Experience",
+  "কর্ম অভিজ্ঞতা"
+ ],
+ [
+  "International Experience",
+  "আন্তর্জাতিক অভিজ্ঞতা"
+ ],
+ [
+  "Bangladesh Experience",
+  "বাংলাদেশে অভিজ্ঞতা"
+ ],
+ [
+  "Mar 2017 – Oct 2017",
+  "মার্চ ২০১৭ – অক্টোবর ২০১৭"
+ ],
+ [
+  "Sep 2011 – Feb 2017",
+  "সেপ্টেম্বর ২০১১ – ফেব্রুয়ারি ২০১৭"
+ ],
+ [
+  "Sep 2014 – Feb 2017",
+  "সেপ্টেম্বর ২০১৪ – ফেব্রুয়ারি ২০১৭"
+ ],
+ [
+  "Sep 2011 – Sep 2014",
+  "সেপ্টেম্বর ২০১১ – সেপ্টেম্বর ২০১৪"
+ ],
+ [
+  "Jul 2011 – Sep 2011",
+  "জুলাই ২০১১ – সেপ্টেম্বর ২০১১"
+ ],
+ [
+  "May 2024 – Present",
+  "মে ২০২৪ – বর্তমান"
+ ],
+ [
+  "2017 – Present",
+  "২০১৭ – বর্তমান"
+ ],
+ [
+  "2016 – Present",
+  "২০১৬ – বর্তমান"
+ ],
+ [
+  "Jan 2010 – Jul 2010",
+  "জানুয়ারি ২০১০ – জুলাই ২০১০"
+ ],
+ [
+  "STS Group, Oman",
+  "এসটিএস গ্রুপ, ওমান"
+ ],
+ [
+  "STS Group, Bahrain",
+  "এসটিএস গ্রুপ, বাহরাইন"
+ ],
+ [
+  "Western Union, Bahrain",
+  "ওয়েস্টার্ন ইউনিয়ন, বাহরাইন"
+ ],
+ [
+  "Standard Chartered Bank, Bangladesh",
+  "স্ট্যান্ডার্ড চার্টার্ড ব্যাংক, বাংলাদেশ"
+ ],
+ [
+  "DADACC",
+  "ডিএডিএসিসি"
+ ],
+ [
+  "Dhaka Tex Trade International",
+  "ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল"
+ ],
+ [
+  "Yathiq Shop",
+  "ইয়াতিক শপ"
+ ],
+ [
+  "LILIPA Interior & Maintenance",
+  "লিলিপা ইন্টেরিয়র অ্যান্ড মেইনটেন্যান্স"
+ ],
+ [
+  "Manus Hou Prothome",
+  "মানুষ হও প্রথমে"
+ ],
+ [
+  "Senior Material Coordinator cum Inspector",
+  "সিনিয়র ম্যাটেরিয়াল কো-অর্ডিনেটর ও ইন্সপেক্টর"
+ ],
+ [
+  "Internal Auditor",
+  "ইন্টারনাল অডিটর"
+ ],
+ [
+  "Plant and Equipment Officer",
+  "প্ল্যান্ট অ্যান্ড ইকুইপমেন্ট অফিসার"
+ ],
+ [
+  "Bangladeshi Promoter",
+  "বাংলাদেশি প্রোমোটার"
+ ],
+ [
+  "Through Right Track Advertising",
+  "রাইট ট্র্যাক অ্যাডভার্টাইজিং-এর মাধ্যমে"
+ ],
+ [
+  "Finance Director",
+  "ফাইন্যান্স ডিরেক্টর"
+ ],
+ [
+  "Founder & Proprietor",
+  "প্রতিষ্ঠাতা ও স্বত্বাধিকারী"
+ ],
+ [
+  "Founder & Inspirational Speaker",
+  "প্রতিষ্ঠাতা ও অনুপ্রেরণামূলক বক্তা"
+ ],
+ [
+  "Senior Executive",
+  "সিনিয়র এক্সিকিউটিভ"
+ ],
+ [
+  "Gallery",
+  "গ্যালারি"
+ ],
+ [
+  "What People Say",
+  "মানুষ যা বলেন"
+ ],
+ [
+  "Would you share your experience of our work or sessions in 2–3 lines? With your permission, I would like to publish it on my website with your name and designation.",
+  "আমাদের কাজ বা সেশন নিয়ে আপনার অভিজ্ঞতা ২-৩ লাইনে লিখে দেবেন? অনুমতি থাকলে আপনার নাম ও পদবিসহ আমার ওয়েবসাইটে দিতে চাই।"
+ ],
+ [
+  "Share Feedback →",
+  "মতামত লিখুন →"
+ ],
+ [
+  "Feedback",
+  "মতামত"
+ ],
+ [
+  "Join Our Team",
+  "আমাদের সাথে কাজ করুন"
+ ],
+ [
+  "We welcome honest, dedicated people who are eager to learn. If you would like to build your career with us, please send us your CV. We will contact you when a suitable opportunity arises.",
+  "আমরা সৎ, নিষ্ঠাবান ও শিখতে আগ্রহী মানুষদের স্বাগত জানাই। আমাদের প্রতিষ্ঠানে ক্যারিয়ার গড়তে চাইলে আপনার সিভি পাঠান। উপযুক্ত সুযোগ তৈরি হলে আমরা আপনার সাথে যোগাযোগ করব।"
+ ],
+ [
+  "Send Your CV",
+  "আপনার সিভি পাঠান"
+ ],
+ [
+  "Md. Liton Shikder (Nawvo)",
+  "মোঃ লিটন সিকদার (নভো)"
+ ],
+ [
+  "“The correct use of tongue and ideas can change the World.”",
+  "“ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"
+ ],
+ [
+  "Leadership, discipline and humanity",
+  "নেতৃত্ব, শৃঙ্খলা ও মানবিকতা"
+ ],
+ [
+  "Manus Hou Prothome • A stage for inspiration",
+  "মানুষ হও প্রথমে • অনুপ্রেরণার মঞ্চ"
+ ],
+ [
+  "A humane message through melody and feeling",
+  "সুরে ও অনুভবে মানবিক বার্তা"
+ ],
+ [
+  "Quality control and transparency",
+  "মাননিয়ন্ত্রণ ও স্বচ্ছতা"
+ ],
+ [
+  "Dhaka Tex Trade International • Yathiq Shop • LILIPA •",
+  "ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল • ইয়াতিক শপ • লিলিপা •"
+ ],
+ [
+  "© Md. Liton Shikder 2026. All rights reserved",
+  "© মোঃ লিটন সিকদার ২০২৬। সর্বস্বত্ব সংরক্ষিত"
+ ]
+];
+
+function translateStatic() {
+  const to = currentLang === 'bn' ? 1 : 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement.closest('script, style, blockquote, figcaption')) continue;
+    const text = node.textContent.trim();
+    const pair = PAIRS.find((p) => p[0] === text || p[1] === text);
+    if (pair) node.textContent = node.textContent.replace(text, () => pair[to]);
+  }
+}
+
 function getRoleLabel(role) {
   return currentLang === 'bn' ? role.titleBn : role.title;
 }
@@ -398,7 +606,9 @@ function applyLanguage(lang, syncRole = true) {
     portraitRoleLabelEl.textContent = getRoleLabel(cur);
     roleFallbackTitleEl.textContent = getRoleLabel(cur);
     renderRolePills();
+    portraitTaglineEl.textContent = cur.tagline;
   }
+  translateStatic();
 }
 
 langEnBtn.addEventListener('click', () => applyLanguage('en', true));
