@@ -362,6 +362,34 @@ const langBnBtn = document.getElementById('langBnBtn');
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
  [
+  "Mar 2016 – Mar 2018",
+  "মার্চ ২০১৬ – মার্চ ২০১৮"
+ ],
+ [
+  "Sep 2011 – Feb 2016",
+  "সেপ্টেম্বর ২০১১ – ফেব্রুয়ারি ২০১৬"
+ ],
+ [
+  "Sep 2012 – Feb 2016",
+  "সেপ্টেম্বর ২০১২ – ফেব্রুয়ারি ২০১৬"
+ ],
+ [
+  "Jul 2018 – Present",
+  "জুলাই ২০১৮ – বর্তমান"
+ ],
+ [
+  "Jun 2024 – Present",
+  "জুন ২০২৪ – বর্তমান"
+ ],
+ [
+  "Dec 2026 – Present",
+  "ডিসেম্বর ২০২৬ – বর্তমান"
+ ],
+ [
+  "Feb 2016 – Present",
+  "ফেব্রুয়ারি ২০১৬ – বর্তমান"
+ ],
+ [
   "Portfolio",
   "পোর্টফোলিও"
  ],
