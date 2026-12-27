@@ -469,6 +469,14 @@
     @media (prefers-reduced-motion: reduce) { html body .glass-card:hover { transform: none; } }
   /* Button click korle section header-er niche chapa porbe na */
     main section[id] { scroll-margin-top: 130px; }
+  /* Phone o tablet-e menu: nicher sarite, pashe swipe kora jay */
+    @media (max-width: 1023px) {
+      html body > header.sticky > div.mx-auto { flex-wrap: wrap; row-gap: 10px; }
+      html body > header.sticky nav { display: flex; order: 3; width: 100%; min-width: 0; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; font-size: 12px; }
+      html body > header.sticky nav a { display: block; flex: 0 0 auto; }
+      html body > header.sticky nav a[data-i18n="navCv"] { order: -1; }
+      main section[id] { scroll-margin-top: 180px; }
+    }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -591,7 +599,7 @@
 
               <img
                 id="rolePortrait"
-                src="./Entrepreneur.png"
+                src="./Entrepreneur.jpg"
                 alt="Md. Liton Shikder (Nawvo) — Entrepreneur"
                 class="role-animate protected-media h-full w-full object-cover object-center"
               />
