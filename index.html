@@ -498,6 +498,7 @@
   /* Chai rong-er lekha ektu ujjol */
     html body .text-slate-400 { color: #bcc8da; }
     html body input::placeholder, html body textarea::placeholder { color: #8494ab; }
+    #testimonialGrid:empty { display: none; }
   </style>
   <!-- Tailwind styles (static file; notun Tailwind class jog korle abar build korte hobe) -->
   <link rel="stylesheet" href="./tailwind.css" />
@@ -524,7 +525,7 @@
       <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex" aria-label="Primary">
         <a href="#roles" data-i18n="navRoles" class="transition-colors hover:text-sky-300">Roles</a>
         <a href="#about" data-i18n="navAbout" class="transition-colors hover:text-sky-300">About</a>
-        <a href="#experience" data-i18n="navExp" class="hidden transition-colors hover:text-sky-300 xl:inline">Experience</a>
+        <a href="#experience" data-i18n="navExp" class="transition-colors hover:text-sky-300">Experience</a>
         <a href="#ventures" data-i18n="navVentures" class="transition-colors hover:text-sky-300">Ventures</a>
         <a href="#contact" data-i18n="navContact" class="transition-colors hover:text-sky-300">Contact</a>
         <a href="#career" data-i18n="navCv" class="transition-colors hover:text-sky-300">Submit Your CV (PDF)</a>
@@ -719,8 +720,8 @@
       </p>
 
       <figure class="glass-card pro-card rounded-2xl px-6 py-8 text-center sm:px-10" style="--accent: #a78bfa;">
-        <blockquote class="text-xl font-extrabold leading-snug text-white sm:text-2xl">“The correct use of tongue and ideas can change the World.”</blockquote>
-        <figcaption class="mt-4 text-sm font-semibold text-sky-300">— Md. Liton Shikder (Nawvo)</figcaption>
+        <p class="text-xl font-extrabold leading-snug text-white sm:text-2xl">“The correct use of tongue and ideas can change the World.”</p>
+        <div class="mt-4 text-sm font-semibold text-sky-300">— <span>Md. Liton Shikder (Nawvo)</span></div>
       </figure>
     </section>
 
