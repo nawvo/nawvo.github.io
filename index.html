@@ -27,11 +27,11 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-  <!-- Fonts: Plus Jakarta Sans + Hind Siliguri -->
+  <!-- Fonts: Plus Jakarta Sans + Noto Sans Bengali -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -513,6 +513,10 @@
       font-size: 24px; font-weight: 700; letter-spacing: 0.1em; color: #7dd3fc; background: #050a16; border: 1px solid rgba(56,189,248,0.3);
       border-radius: 0.6rem; padding: 4px 16px; text-shadow: 0 0 10px rgba(56,189,248,0.6); }
     @media (prefers-reduced-motion: reduce) { .date-track { animation: none; white-space: normal; } .date-ticker { white-space: normal; text-align: center; } }
+  /* Bangla lekha o songkha porishkar font-e */
+    html body, html body input, html body textarea, html body select, html body button { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif; }
+    html body .font-bn { font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif; }
+    html body .date-ticker { font-size: 16px; }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
