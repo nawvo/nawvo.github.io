@@ -517,11 +517,6 @@
     html body, html body input, html body textarea, html body select, html body button { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif; }
     html body .font-bn { font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif; }
     html body .date-ticker { font-size: 16px; }
-  /* Tarikh sthir */
-    html body .date-ticker { white-space: normal; text-align: center; }
-    html body .date-track { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; row-gap: 2px; animation: none; }
-    html body .date-track b { display: none; }
-    html body .date-track span { white-space: nowrap; }
   </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -671,12 +666,9 @@
               <!-- Subtle Gradient & Watermark -->
             <div class="wm" aria-hidden="true">Md. Liton Shikder (Nawvo)</div>
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
-              <div class="quote-ticker pointer-events-none" aria-label="The correct use of tongue and ideas can change the World.">
-                <span aria-hidden="true">“The correct use of tongue and ideas can change the World.”</span>
-              </div>
 
               <!-- Bottom Portrait Caption -->
-              <div class="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/10 bg-slate-950/55 p-4 backdrop-blur-md">
+              <div class="portrait-caption pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/10 bg-slate-950/55 p-4 backdrop-blur-md">
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <p id="portraitRoleLabel" class="text-xs font-bold uppercase tracking-wider text-sky-300">
