@@ -517,7 +517,10 @@
     html body, html body input, html body textarea, html body select, html body button { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif; }
     html body .font-bn { font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif; }
     html body .date-ticker { font-size: 16px; }
-  </style>
+      /* Naam ek line-e, box-er width onujayi size */
+    .hero-name-box { container-type: inline-size; }
+    html body h1.hero-name { white-space: nowrap; font-size: min(6.8cqi, 44px); line-height: 1.3; }
+</style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
   <!-- Sticky Top Navigation -->
@@ -585,9 +588,9 @@
         </div>
 
         <div class="space-y-3">
-          <h1 data-i18n="heroName" class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+          <div class="hero-name-box"><h1 data-i18n="heroName" class="hero-name text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
             Md. Liton Shikder (Nawvo)
-          </h1>
+          </h1></div>
 
           <!-- Active Role Headline -->
           <div id="roleHeadlineWrap" class="role-animate min-h-[3.5rem] sm:min-h-[4rem]">
