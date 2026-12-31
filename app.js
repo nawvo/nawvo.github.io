@@ -936,6 +936,13 @@ function banglaDate(y, m, d) {
   return `${bnNum(day + 1)} ${names[month]} ${bnNum(startYear - 593)} বঙ্গাব্দ`;
 }
 
+function hijriDate(date, zone) {
+  const names = ['মহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+  const parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { timeZone: zone, day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(date);
+  const get = (type) => parseInt(parts.find((p) => p.type === type).value, 10);
+  return `${bnNum(get('day'))} ${names[get('month') - 1]} ${bnNum(get('year'))} হিজরি`;
+}
+
 function updateDateTime() {
   const zone = 'Asia/Dhaka';
   const now = new Date();
@@ -948,7 +955,7 @@ function updateDateTime() {
   set('dateBn', banglaDate(y, m, d));
   set('dateEn', new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(now));
   // Bangladesh-e chand dekha sadharonoto Saudi-r ek din pore
-  set('dateAr', new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { timeZone: zone, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(now.getTime() - DAY_MS)));
+  set('dateAr', hijriDate(new Date(now.getTime() - DAY_MS), zone));
   set('liveClock', new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now));
 }
 updateDateTime();
