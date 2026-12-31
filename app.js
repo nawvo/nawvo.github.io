@@ -971,11 +971,20 @@ function speakRole() {
   const synth = window.speechSynthesis;
   if (!soundOn || !synth || !portraitVisible || document.hidden) return;
   const role = ROLES[activeRoleIndex];
-  const bnVoice = currentLang === 'bn' && synth.getVoices().find((v) => v.lang.toLowerCase().startsWith('bn'));
+  const voices = synth.getVoices();
+  // Chele-kontho age khoja hoy (voice-er nam dekhe)
+  const male = /\bmale\b|david|guy|mark|daniel|george|ryan|james|pradeep|bashkar/i;
+  const pick = (lang) => {
+    const list = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
+    return list.find((v) => male.test(v.name)) || list[0];
+  };
+  const bnVoice = currentLang === 'bn' && pick('bn');
+  const voice = bnVoice || pick('en');
   const u = new SpeechSynthesisUtterance(bnVoice ? role.titleBn : role.title);
-  if (bnVoice) u.voice = bnVoice;
-  u.lang = bnVoice ? bnVoice.lang : 'en-US';
-  u.rate = 0.95;
+  if (voice) u.voice = voice;
+  u.lang = voice ? voice.lang : 'en-US';
+  u.pitch = voice && male.test(voice.name) ? 0.95 : 0.75;
+  u.rate = 0.9;
   synth.cancel();
   synth.speak(u);
 }
