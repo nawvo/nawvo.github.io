@@ -5,7 +5,7 @@ const I18N = {
     brandName: 'Md. Liton Shikder (Nawvo)',
     navRoles: 'Roles',
     navAbout: 'About',
-    navCv: 'Submit Your CV (PDF)',
+    navCv: 'Submit Your CV',
     navExp: 'Experience',
     navCountries: 'Global Reach',
     expTitle: 'Experience',
@@ -118,7 +118,7 @@ const I18N = {
     brandName: 'মোঃ লিটন সিকদার (নভো)',
     navRoles: 'ভূমিকা',
     navAbout: 'পরিচিতি',
-    navCv: 'আপনার সিভি (PDF) জমা দিন',
+    navCv: 'আপনার সিভি জমা দিন',
     navExp: 'Experience',
     navCountries: 'ভ্রমণ ও অভিজ্ঞতা',
     expTitle: 'কর্ম অভিজ্ঞতা',
@@ -290,7 +290,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Hikmah',
-    href: '#contact',
+    href: 'https://hikmah.net?referrer=nawvozzt003',
     color: '#38BDF8',
     svg: '<img src="./hikmah_logo.png" alt="Hikmah" class="h-4 w-4 rounded object-contain" data-fallback="letter" />',
   },
@@ -558,8 +558,8 @@ const PAIRS = [
   "আমরা সৎ, নিষ্ঠাবান ও শিখতে আগ্রহী মানুষদের স্বাগত জানাই। আমাদের প্রতিষ্ঠানে ক্যারিয়ার গড়তে চাইলে আপনার সিভি পাঠান। উপযুক্ত সুযোগ তৈরি হলে আমরা আপনার সাথে যোগাযোগ করব।"
  ],
  [
-  "Send Your CV (PDF)",
-  "আপনার সিভি (PDF) পাঠান"
+  "Send Your CV",
+  "আপনার সিভি পাঠান"
  ],
  [
   "Md. Liton Shikder (Nawvo)",
@@ -918,3 +918,38 @@ function setMenu(open) {
 menuBtn.addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
 siteHeader.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('click', (e) => { if (!siteHeader.contains(e.target)) setMenu(false); });
+
+// Tarikh o digital ghori (Dhaka somoy)
+const DAY_MS = 86400000;
+const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
+// Bangladesh-er Bangla ponjika: 1 Boishakh = 14 April
+function banglaDate(y, m, d) {
+  const today = Date.UTC(y, m - 1, d);
+  const startYear = today >= Date.UTC(y, 3, 14) ? y : y - 1;
+  const leap = new Date(Date.UTC(startYear + 1, 1, 29)).getUTCMonth() === 1;
+  const lengths = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, leap ? 30 : 29, 30];
+  const names = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+  let day = Math.round((today - Date.UTC(startYear, 3, 14)) / DAY_MS);
+  let month = 0;
+  while (day >= lengths[month]) day -= lengths[month++];
+  return `${bnNum(day + 1)} ${names[month]} ${bnNum(startYear - 593)} বঙ্গাব্দ`;
+}
+
+function updateDateTime() {
+  const zone = 'Asia/Dhaka';
+  const now = new Date();
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(now).split('-').map(Number);
+  const set = (id, text) => {
+    const el = document.getElementById(id);
+    if (el.textContent !== text) el.textContent = text;
+  };
+  set('dateBn', banglaDate(y, m, d));
+  set('dateEn', new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(now));
+  // Bangladesh-e chand dekha sadharonoto Saudi-r ek din pore
+  set('dateAr', new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { timeZone: zone, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(now.getTime() - DAY_MS)));
+  set('liveClock', new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now));
+}
+updateDateTime();
+setInterval(updateDateTime, 1000);
