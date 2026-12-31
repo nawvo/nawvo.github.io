@@ -1,3 +1,7 @@
+// Footer-er shal nije theke bodlabe (Bangladesh somoy)
+const YEAR = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', year: 'numeric' }).format(new Date());
+const YEAR_BN = YEAR.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
 // 0. EN / বাংলা Translations
 const I18N = {
   en: {
@@ -110,7 +114,7 @@ const I18N = {
     deskSpeakLabel: 'Speaking & Events',
     deskHoursLabel: 'Hours',
     deskHoursVal: 'Sat–Thu, 09:00 AM – 08:00 PM (BST)',
-    footerCopy: '© Md. Liton Shikder 2026. All rights reserved',
+    footerCopy: `© Md. Liton Shikder ${YEAR}. All rights reserved`,
     footerCredit: 'Designed and Developed by',
   },
   bn: {
@@ -223,7 +227,7 @@ const I18N = {
     deskSpeakLabel: 'বক্তব্য ও ইভেন্ট',
     deskHoursLabel: 'সময়সূচি',
     deskHoursVal: 'শনি–বৃহস্পতি, সকাল ৯:০০ – রাত ৮:০০ (বিএসটি)',
-    footerCopy: '© Md. Liton Shikder 2026. All rights reserved',
+    footerCopy: `© Md. Liton Shikder ${YEAR}. All rights reserved`,
     footerCredit: 'ডিজাইন ও ডেভেলপমেন্ট:',
   },
 };
@@ -590,8 +594,8 @@ const PAIRS = [
   "ঢাকা টেক্স ট্রেড ইন্টারন্যাশনাল • ইয়াতিক শপ • লিলিপা •"
  ],
  [
-  "© Md. Liton Shikder 2026. All rights reserved",
-  "© মোঃ লিটন সিকদার ২০২৬। সর্বস্বত্ব সংরক্ষিত"
+  `© Md. Liton Shikder ${YEAR}. All rights reserved`,
+  `© মোঃ লিটন সিকদার ${YEAR_BN}। সর্বস্বত্ব সংরক্ষিত`
  ]
 ];
 
