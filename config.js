@@ -3,8 +3,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
-            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'sans-serif'],
+            bn: ['"Noto Sans Bengali"', '"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             navyDeep: '#0b1120',
