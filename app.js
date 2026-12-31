@@ -705,6 +705,7 @@ function setRole(index, resetTimer = false) {
   roleSubtitleEl.textContent = getRoleSubtitle(current);
   portraitRoleLabelEl.textContent = getRoleLabel(current);
   portraitTaglineEl.textContent = currentLang === 'bn' ? current.taglineBn : current.tagline;
+  speakRole();
   roleFallbackTitleEl.textContent = getRoleLabel(current);
 
   // Trigger smooth enter animation
@@ -960,3 +961,61 @@ function updateDateTime() {
 }
 updateDateTime();
 setInterval(updateDateTime, 1000);
+
+// Chobi bodlale porichoy mukhe bola (browser-er nijossho kontho)
+let soundOn = true;
+let portraitVisible = true;
+const soundBtn = document.getElementById('soundBtn');
+
+function speakRole() {
+  const synth = window.speechSynthesis;
+  if (!soundOn || !synth || !portraitVisible || document.hidden) return;
+  const role = ROLES[activeRoleIndex];
+  const bnVoice = currentLang === 'bn' && synth.getVoices().find((v) => v.lang.toLowerCase().startsWith('bn'));
+  const u = new SpeechSynthesisUtterance(bnVoice ? role.titleBn : role.title);
+  if (bnVoice) u.voice = bnVoice;
+  u.lang = bnVoice ? bnVoice.lang : 'en-US';
+  u.rate = 0.95;
+  synth.cancel();
+  synth.speak(u);
+}
+
+if (soundBtn) {
+  if (!window.speechSynthesis) soundBtn.hidden = true;
+  else {
+    window.speechSynthesis.getVoices();
+    const showState = () => {
+      soundBtn.textContent = soundOn ? '🔊 Sound' : '🔇 Sound';
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+    };
+    showState();
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      showState();
+      if (soundOn) speakRole();
+      else window.speechSynthesis.cancel();
+    });
+    // Browser prothom click/touch-er age shobdo bajate dey na
+    const unlock = (e) => {
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('keydown', unlock);
+      if (e.target !== soundBtn) speakRole();
+    };
+    document.addEventListener('click', unlock);
+    document.addEventListener('keydown', unlock);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.speechSynthesis.cancel();
+    });
+    window.addEventListener('pagehide', () => window.speechSynthesis.cancel());
+    // Chobi screen-er baire gele sathe sathe thambe, fire ele abar bolbe
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        const visible = entries[entries.length - 1].intersectionRatio >= 0.4;
+        if (visible === portraitVisible) return;
+        portraitVisible = visible;
+        if (visible) speakRole();
+        else window.speechSynthesis.cancel();
+      }, { threshold: [0, 0.4] }).observe(document.getElementById('rolePortrait'));
+    }
+  }
+}
