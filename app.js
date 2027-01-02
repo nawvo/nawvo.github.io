@@ -365,6 +365,11 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
+ ["My Mentor", "আমার মেন্টর"],
+ ["Abhijeet Chakraborty (Respected Sir)", "অভিজিৎ চক্রবর্তী (শ্রদ্ধেয় স্যার)"],
+ ["General Manager, Fleet Operations, STS Group", "জেনারেল ম্যানেজার, ফ্লিট অপারেশনস, এসটিএস গ্রুপ"],
+ ["He is a mechanical engineer and a multi-talented person.", "তিনি একজন মেকানিক্যাল ইঞ্জিনিয়ার এবং বহুগুণে গুণান্বিত মানুষ।"],
+ ["I learned a lot from working with him. Empathy was one of the key skills I picked up.", "তাঁর সাথে কাজ করে আমি অনেক কিছু শিখেছি। সহমর্মিতা ছিল আমার অর্জিত অন্যতম প্রধান গুণ।"],
  ["Manus Hou Prothome Session • Brahmanbaria", "মানুষ হও প্রথমে-এর সেশন • ব্রাহ্মণবাড়িয়া"],
  ["With a well-wisher • Agargaon, Dhaka", "একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা"],
  ["Moments from our sessions and meetings with people.", "আমাদের সেশন আর মানুষের সাথে কাটানো কিছু মুহূর্ত।"],
