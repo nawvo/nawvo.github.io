@@ -896,6 +896,7 @@ const galleryGrid = document.getElementById('galleryGrid');
 const GALLERY_CAPTIONS = {
   1: ['Manus Hou Prothome Session • Brahmanbaria', 'মানুষ হও প্রথমে-এর সেশন • ব্রাহ্মণবাড়িয়া'],
   2: ['With a well-wisher • Agargaon, Dhaka', 'একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা'],
+  3: ['A fan of Manus Hou Prothome\nMd. Abu Tayeb (Rashed Bhai), former Dhaka University student\nMarketing Director, Istanbul Resort', 'মানুষ হও প্রথমে-এর একজন ভক্ত\nমোঃ আবু তৈয়ব (রাশেদ ভাই), ঢাকা বিশ্ববিদ্যালয়ের সাবেক শিক্ষার্থী\nমার্কেটিং ডিরেক্টর, ইস্তাম্বুল রিসোর্ট'],
 };
 for (let i = 1; i <= 12; i++) {
   const img = new Image();
@@ -908,7 +909,7 @@ for (let i = 1; i <= 12; i++) {
     figure.appendChild(img);
     if (caption) {
       const text = document.createElement('figcaption');
-      text.className = 'mt-2 text-center text-sm font-semibold text-slate-200';
+      text.className = 'mt-2 whitespace-pre-line text-center text-sm font-semibold text-slate-200';
       text.textContent = caption[currentLang === 'bn' ? 1 : 0];
       text.dataset.cap = i;
       figure.appendChild(text);
