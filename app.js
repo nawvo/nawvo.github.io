@@ -9,7 +9,7 @@ const I18N = {
     brandName: 'Md. Liton Shikder (Nawvo)',
     navRoles: 'Roles',
     navAbout: 'About',
-    navCv: 'Submit Your CV',
+    navCv: 'Join Our Team',
     navExp: 'Experience',
     navCountries: 'Global Reach',
     expTitle: 'Experience',
@@ -122,7 +122,7 @@ const I18N = {
     brandName: 'মোঃ লিটন সিকদার (নভো)',
     navRoles: 'ভূমিকা',
     navAbout: 'পরিচিতি',
-    navCv: 'আপনার সিভি জমা দিন',
+    navCv: 'আমাদের দলে যোগ দিন',
     navExp: 'Experience',
     navCountries: 'ভ্রমণ ও অভিজ্ঞতা',
     expTitle: 'কর্ম অভিজ্ঞতা',
@@ -571,8 +571,8 @@ const PAIRS = [
   "আমরা সৎ, নিষ্ঠাবান ও শিখতে আগ্রহী মানুষদের স্বাগত জানাই। আমাদের প্রতিষ্ঠানে ক্যারিয়ার গড়তে চাইলে আপনার সিভি পাঠান। উপযুক্ত সুযোগ তৈরি হলে আমরা আপনার সাথে যোগাযোগ করব।"
  ],
  [
-  "Send Your CV",
-  "আপনার সিভি পাঠান"
+  "Send Your CV (PDF)",
+  "আপনার সিভি পাঠান (PDF)"
  ],
  [
   "Md. Liton Shikder (Nawvo)",
