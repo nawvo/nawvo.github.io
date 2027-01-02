@@ -365,6 +365,8 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
+ ["“Correct use of tongue and ideas can change the world.”", "“ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"],
+ ["— Md. Liton Shikder (Nawvo)", "— মোঃ লিটন সিকদার (নভো)"],
  ["Al Khuwair, Oman", "আল খুওয়াইর, ওমান"],
  ["My Mentor", "আমার মেন্টর"],
  ["Abhijeet Chakraborty (Respected Sir)", "অভিজিৎ চক্রবর্তী (শ্রদ্ধেয় স্যার)"],
@@ -613,7 +615,7 @@ function translateStatic() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement.closest('script, style, blockquote, figcaption')) continue;
+    if (node.parentElement.closest('script, style, blockquote:not(.my-quote), figcaption')) continue;
     const text = node.textContent.trim();
     const pair = PAIRS.find((p) => p[0] === text || p[1] === text);
     if (pair) node.textContent = node.textContent.replace(text, () => pair[to]);
