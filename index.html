@@ -530,6 +530,24 @@
       border: 1px solid rgba(56, 189, 248, 0.45); background: linear-gradient(160deg, #22314f 0%, #121c33 55%, #0b1224 100%);
       box-shadow: inset 0 3px 0 #38bdf8, 0 5px 0 #1b2b4a, 0 8px 0 #0c1426, 0 16px 24px -12px rgba(0, 0, 0, 0.8);
     }
+    /* Gallery card */
+    .g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .g-card { margin: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: linear-gradient(160deg, #1a2742, #0a1120);
+      box-shadow: inset 0 3px 0 #38bdf8, 0 5px 0 #1b2b4a, 0 8px 0 #0c1426, 0 18px 28px -14px rgba(0, 0, 0, 0.8); }
+    .g-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #070c17; padding: 10px; box-sizing: border-box; }
+    .g-caption { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 20px 22px; text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.18); }
+    .g-tag { font-size: 12px; font-weight: 700; color: #38bdf8; padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08); }
+    .g-title { font-size: 18px; font-weight: 800; color: #f8fafc; line-height: 1.4; }
+    .g-line { font-size: 14px; color: #cbd5e1; line-height: 1.55; }
+    .g-wide { grid-column: 1 / -1; width: 100%; max-width: 56rem; margin-inline: auto; }
+    .g-wide .g-photo { aspect-ratio: 1024 / 570; }
+    .g-people { list-style: none; counter-reset: p; margin: 10px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+    .g-people li { counter-increment: p; position: relative; padding: 12px 14px 12px 50px; border-radius: 0.8rem; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.18); }
+    .g-people li::before { content: counter(p); position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; border-radius: 999px; background: #38bdf8; color: #0b1120; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .g-people b { display: block; font-size: 15px; color: #f8fafc; line-height: 1.45; }
+    .g-people span { display: block; margin-top: 3px; font-size: 13px; color: #94a3b8; line-height: 1.55; }
+    @media (max-width: 767px) { .g-grid, .g-people { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -969,7 +987,7 @@
     <section id="gallery" class="section-box mt-16 hidden space-y-8 rounded-3xl p-5 sm:p-8">
       <h2 class="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Gallery</h2>
       <p class="mx-auto max-w-xl text-center text-sm text-slate-300 sm:text-base">Moments from our sessions and meetings with people.</p>
-      <div id="galleryGrid" class="grid grid-cols-2 gap-4 md:grid-cols-3"></div>
+      <div id="galleryGrid" class="g-grid"></div>
     </section>
 
     <section id="testimonials" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
