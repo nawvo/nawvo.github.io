@@ -282,7 +282,7 @@
     @media (min-width: 1024px) {
       #roles { align-items: stretch; }
       #roles > div:first-child { display: flex; flex-direction: column; justify-content: center; }
-      #roles > div:first-child > div:nth-child(2) { align-self: flex-start; }
+      #roles > div:first-child > div:nth-of-type(2) { align-self: flex-start; }
       #roles > div:last-child > div { max-width: none; display: flex; flex-direction: column; }
       #roles .portrait-frame-wrap { flex: 1; display: flex; flex-direction: column; }
       #roles .portrait-frame-inner { flex: 1 0 auto; }
@@ -434,7 +434,7 @@
     html body #rolePills > button:hover { transform: translateY(-3px); }
     html body #rolePills > button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #0b1120; transform: translateY(-3px); }
     /* Multi-Venture Executive badge: 3D box */
-    html body #roles > div:first-child > div:nth-child(2) {
+    html body #roles > div:first-child > div:nth-of-type(2) {
       display: inline-flex; border-radius: 0.9rem; padding: 11px 16px 8px; color: #f8fafc;
       border: 1px solid rgba(56, 189, 248, 0.45);
       background: linear-gradient(155deg, #14304d, #0a1120);
@@ -548,6 +548,14 @@
     .g-people b { display: block; font-size: 15px; color: #f8fafc; line-height: 1.45; }
     .g-people span { display: block; margin-top: 3px; font-size: 13px; color: #94a3b8; line-height: 1.55; }
     @media (max-width: 767px) { .g-grid, .g-people { grid-template-columns: minmax(0, 1fr); } }
+    /* Amar quote: rong bodlay */
+    .my-quote { margin: 0; text-align: center; padding: 16px 18px; border-radius: 1rem; border: 1px solid; background: rgba(10, 17, 32, 0.75); animation: quoteBorder 12s linear infinite; }
+    .my-quote p { margin: 0; font-size: clamp(1.05rem, 3.5vw, 1.35rem); font-weight: 800; line-height: 1.55; animation: quoteColor 12s linear infinite; }
+    .my-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: #cbd5e1; }
+    .my-quote-wide { margin-top: 2.5rem; padding: 24px 20px; }
+    @keyframes quoteColor { 0%, 100% { color: #38bdf8; } 20% { color: #34d399; } 40% { color: #facc15; } 60% { color: #fb923c; } 80% { color: #f472b6; } }
+    @keyframes quoteBorder { 0%, 100% { border-color: #38bdf8; } 20% { border-color: #34d399; } 40% { border-color: #facc15; } 60% { border-color: #fb923c; } 80% { border-color: #f472b6; } }
+    @media (prefers-reduced-motion: reduce) { .my-quote, .my-quote p { animation: none; color: #38bdf8; border-color: #38bdf8; } }
 </style>
 </head>
 <body class="ambient-grid min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
@@ -604,6 +612,10 @@
     <section id="roles" class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Positioning, Role Switcher & 7 Social Icons -->
       <div class="section-box space-y-6 rounded-3xl p-5 sm:p-8 lg:col-span-7">
+        <blockquote class="my-quote">
+          <p>“Correct use of tongue and ideas can change the world.”</p>
+          <cite>— Md. Liton Shikder (Nawvo)</cite>
+        </blockquote>
         <div class="date-box">
           <div class="date-ticker" aria-label="Today's date">
             <div class="date-track"><span id="dateBn" lang="bn" class="font-bn"></span><b>◆</b><span id="dateEn" lang="en"></span><b>◆</b><span id="dateAr" lang="bn" class="font-bn"></span></div>
@@ -770,6 +782,11 @@
         <span data-i18n="intlLabel" class="font-bold text-sky-300">International exposure:</span> <span data-i18n="intlList">Bahrain • Oman • UAE • Saudi Arabia • India</span>
       </p>
     </section>
+
+    <blockquote class="my-quote my-quote-wide">
+          <p>“Correct use of tongue and ideas can change the world.”</p>
+          <cite>— Md. Liton Shikder (Nawvo)</cite>
+        </blockquote>
 
     <section id="experience" class="section-box mt-16 space-y-8 rounded-3xl p-5 sm:p-8">
       <div class="text-center">
