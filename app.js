@@ -1076,7 +1076,8 @@ function speakRole() {
   const voices = synth.getVoices();
   const pick = (lang) => {
     const list = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
-    return list.find((v) => female.test(v.name)) || list[0];
+    // Apple device-e Samantha (Siri-r kachakachi) age
+    return list.find((v) => /samantha/i.test(v.name)) || list.find((v) => female.test(v.name)) || list[0];
   };
   const bnVoice = currentLang === 'bn' && pick('bn');
   const voice = bnVoice || pick('en');
