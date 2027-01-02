@@ -365,6 +365,7 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
+ ["Al Khuwair, Oman", "আল খুওয়াইর, ওমান"],
  ["My Mentor", "আমার মেন্টর"],
  ["Abhijeet Chakraborty (Respected Sir)", "অভিজিৎ চক্রবর্তী (শ্রদ্ধেয় স্যার)"],
  ["General Manager, Fleet Operations, STS Group", "জেনারেল ম্যানেজার, ফ্লিট অপারেশনস, এসটিএস গ্রুপ"],
