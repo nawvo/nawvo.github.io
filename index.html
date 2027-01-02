@@ -556,10 +556,10 @@
     @keyframes quoteColor { 0%, 100% { color: #38bdf8; } 20% { color: #34d399; } 40% { color: #facc15; } 60% { color: #fb923c; } 80% { color: #f472b6; } }
     @keyframes quoteBorder { 0%, 100% { border-color: #38bdf8; } 20% { border-color: #34d399; } 40% { border-color: #facc15; } 60% { border-color: #fb923c; } 80% { border-color: #f472b6; } }
     @media (prefers-reduced-motion: reduce) { .my-quote, .my-quote p { animation: none; color: #38bdf8; border-color: #38bdf8; } }
-    /* Upor-er quote ar date box chhoto */
-    html body .my-quote:not(.my-quote-wide) { padding: 7px 12px; border-radius: 0.75rem; }
-    html body .my-quote:not(.my-quote-wide) p { font-size: clamp(0.8rem, 2.8vw, 0.95rem); line-height: 1.45; }
-    html body .my-quote:not(.my-quote-wide) cite { margin-top: 1px; font-size: 11px; }
+    /* Header-er niche boro quote */
+    html body .my-quote-top { margin: 0 0 24px; padding: 18px 20px; }
+    html body .my-quote-top p { font-size: clamp(1.2rem, 3.2vw, 2rem); line-height: 1.45; }
+    html body .my-quote-top cite { font-size: 14px; }
     html body .date-box { gap: 5px; padding: 7px 10px; border-radius: 0.75rem; }
     html body .date-ticker { font-size: 13px; line-height: 1.6; }
     html body .live-clock { font-size: 17px; padding: 1px 12px; }
@@ -616,13 +616,14 @@
 
   <main id="top" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <!-- 1. Hero Section -->
+    <blockquote class="my-quote my-quote-top">
+      <p>“Correct use of tongue and ideas can change the world.”</p>
+      <cite>— Md. Liton Shikder (Nawvo)</cite>
+    </blockquote>
+
     <section id="roles" class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Positioning, Role Switcher & 7 Social Icons -->
       <div class="section-box space-y-6 rounded-3xl p-5 sm:p-8 lg:col-span-7">
-        <blockquote class="my-quote">
-          <p>“Correct use of tongue and ideas can change the world.”</p>
-          <cite>— Md. Liton Shikder (Nawvo)</cite>
-        </blockquote>
         <div class="date-box">
           <div class="date-ticker" aria-label="Today's date">
             <div class="date-track"><span id="dateBn" lang="bn" class="font-bn"></span><b>◆</b><span id="dateEn" lang="en"></span><b>◆</b><span id="dateAr" lang="bn" class="font-bn"></span></div>
