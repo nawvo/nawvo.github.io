@@ -887,7 +887,7 @@ const galleryGrid = document.getElementById('galleryGrid');
 for (let i = 1; i <= 12; i++) {
   const img = new Image();
   img.alt = `Session, audit and event photo ${i}`;
-  img.className = 'aspect-[4/3] w-full rounded-xl object-cover';
+  img.className = 'aspect-[4/3] w-full rounded-xl border border-sky-400/30 bg-slate-900/70 object-contain p-1';
   img.style.order = i;
   img.onload = () => {
     galleryGrid.appendChild(img);
