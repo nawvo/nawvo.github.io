@@ -161,7 +161,7 @@ const I18N = {
     aboutLeadTitle: 'অঙ্গীকার ও নেতৃত্ব',
     aboutLeadText: 'আমি দায়িত্বের প্রতি অঙ্গীকারবদ্ধ এবং একটি দলের সদস্য হিসেবে নিষ্ঠার সাথে কাজ করার পক্ষে। প্রচলিত পদের চেয়ে প্রাতিষ্ঠানিক নেতৃত্ব আমার কাছে বেশি পছন্দের; অভিজ্ঞতা, ধারাবাহিক প্রচেষ্টা ও সম্ভাবনা কাজে লাগালে প্রকৃত সাফল্য সহজেই আসে।',
     aboutPrinTitle: 'আমার নীতি',
-    aboutPrinText: 'আমি বিশ্বাস করি "ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে"। আর বিশ্বাস করার আগে যাচাই করতেই আমি পছন্দ করি।',
+    aboutPrinText: 'আমি বিশ্বাস করি "জিহ্বা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে"। আর বিশ্বাস করার আগে যাচাই করতেই আমি পছন্দ করি।',
     countriesEyebrow: 'আন্তর্জাতিক অভিজ্ঞতা',
     countriesTitle: 'ভ্রমণকৃত দেশ ও আঞ্চলিক সংযোগ',
     countriesSub: 'বাণিজ্য • অডিট • কমিউনিটি সম্পৃক্ততা',
@@ -365,7 +365,7 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
- ["“Correct use of tongue and ideas can change the world.”", "“ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"],
+ ["“Correct use of tongue and ideas can change the world.”", "“জিহ্বা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"],
  ["— Md. Liton Shikder (Nawvo)", "— মোঃ লিটন সিকদার (নভো)"],
  ["Al Khuwair, Oman", "আল খুওয়াইর, ওমান"],
  ["My Mentor", "আমার মেন্টর"],
@@ -582,7 +582,7 @@ const PAIRS = [
  ],
  [
   "“The correct use of tongue and ideas can change the World.”",
-  "“ভাষা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"
+  "“জিহ্বা ও ধারণার সঠিক ব্যবহার পৃথিবী বদলে দিতে পারে।”"
  ],
  [
   "Leadership, discipline and humanity",
