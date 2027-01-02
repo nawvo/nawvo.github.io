@@ -365,7 +365,7 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
- ["Session • Brahmanbaria", "সেশন • ব্রাহ্মণবাড়িয়া"],
+ ["Manus Hou Prothome Session • Brahmanbaria", "মানুষ হও প্রথমে-এর সেশন • ব্রাহ্মণবাড়িয়া"],
  ["With a well-wisher • Agargaon, Dhaka", "একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা"],
  ["Moments from our sessions and meetings with people.", "আমাদের সেশন আর মানুষের সাথে কাটানো কিছু মুহূর্ত।"],
  [
@@ -889,7 +889,7 @@ startRotationTimer();
 const galleryGrid = document.getElementById('galleryGrid');
 // Chobir porichoy: notun chobi dile ekhane ek line jog korun
 const GALLERY_CAPTIONS = {
-  1: ['Session • Brahmanbaria', 'সেশন • ব্রাহ্মণবাড়িয়া'],
+  1: ['Manus Hou Prothome Session • Brahmanbaria', 'মানুষ হও প্রথমে-এর সেশন • ব্রাহ্মণবাড়িয়া'],
   2: ['With a well-wisher • Agargaon, Dhaka', 'একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা'],
 };
 for (let i = 1; i <= 12; i++) {
