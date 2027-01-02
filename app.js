@@ -365,6 +365,9 @@ const langBnBtn = document.getElementById('langBnBtn');
 
 // Hardcoded lekha gulor [English, Bangla] jora
 const PAIRS = [
+ ["Session • Brahmanbaria", "সেশন • ব্রাহ্মণবাড়িয়া"],
+ ["With a well-wisher • Agargaon, Dhaka", "একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা"],
+ ["Moments from our sessions and meetings with people.", "আমাদের সেশন আর মানুষের সাথে কাটানো কিছু মুহূর্ত।"],
  [
   "Established: 01 July 2018",
   "প্রতিষ্ঠাকাল: ০১ জুলাই ২০১৮"
@@ -884,17 +887,40 @@ startRotationTimer();
 
 // Gallery: repo-te gallery-1.jpg theke gallery-12.jpg upload korlei dekhabe
 const galleryGrid = document.getElementById('galleryGrid');
+// Chobir porichoy: notun chobi dile ekhane ek line jog korun
+const GALLERY_CAPTIONS = {
+  1: ['Session • Brahmanbaria', 'সেশন • ব্রাহ্মণবাড়িয়া'],
+  2: ['With a well-wisher • Agargaon, Dhaka', 'একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা'],
+};
 for (let i = 1; i <= 12; i++) {
   const img = new Image();
-  img.alt = `Session, audit and event photo ${i}`;
+  const caption = GALLERY_CAPTIONS[i];
+  img.alt = caption ? caption[0] : `Session, audit and event photo ${i}`;
   img.className = 'aspect-[4/3] w-full rounded-xl border border-sky-400/30 bg-slate-900/70 object-contain p-1';
-  img.style.order = i;
   img.onload = () => {
-    galleryGrid.appendChild(img);
+    const figure = document.createElement('figure');
+    figure.style.order = i;
+    figure.appendChild(img);
+    if (caption) {
+      const text = document.createElement('figcaption');
+      text.className = 'mt-2 text-center text-sm font-semibold text-slate-200';
+      text.textContent = caption[currentLang === 'bn' ? 1 : 0];
+      text.dataset.cap = i;
+      figure.appendChild(text);
+    }
+    galleryGrid.appendChild(figure);
     document.getElementById('gallery').classList.remove('hidden');
   };
   img.src = `./gallery-${i}.jpg`;
 }
+
+// Bhasha bodlale chobir porichoy-o bodlabe
+new MutationObserver(() => {
+  const bn = document.documentElement.lang === 'bn';
+  galleryGrid.querySelectorAll('figcaption').forEach((el) => {
+    el.textContent = GALLERY_CAPTIONS[el.dataset.cap][bn ? 1 : 0];
+  });
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
 // Motamot: shudhu asol motamot, onumoti niye. Udahoron:
 // { text: 'tar nijer kotha', name: 'Naam', role: 'Podobi, Protishthan' },
