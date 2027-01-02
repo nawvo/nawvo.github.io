@@ -893,30 +893,90 @@ startRotationTimer();
 
 // Gallery: repo-te gallery-1.jpg theke gallery-12.jpg upload korlei dekhabe
 const galleryGrid = document.getElementById('galleryGrid');
-// Chobir porichoy: notun chobi dile ekhane ek line jog korun
+// Chobir porichoy: notun chobi dile ekhane ekta entry jog korun. Protiti lekha [English, Bangla]
+const FAN = ['A fan of Manus Hou Prothome', 'মানুষ হও প্রথমে-এর একজন ভক্ত'];
 const GALLERY_CAPTIONS = {
-  1: ['Manus Hou Prothome Session • Brahmanbaria', 'মানুষ হও প্রথমে-এর সেশন • ব্রাহ্মণবাড়িয়া'],
-  2: ['With a well-wisher • Agargaon, Dhaka', 'একজন শুভানুধ্যায়ীর সাথে • আগারগাঁও, ঢাকা'],
-  3: ['A fan of Manus Hou Prothome\nMd. Abu Tayeb (Rashed Bhai), former Dhaka University student\nMarketing Director, Istanbul Resort\nCitizen of Egypt', 'মানুষ হও প্রথমে-এর একজন ভক্ত\nমোঃ আবু তৈয়ব (রাশেদ ভাই), ঢাকা বিশ্ববিদ্যালয়ের সাবেক শিক্ষার্থী\nমার্কেটিং ডিরেক্টর, ইস্তাম্বুল রিসোর্ট\nমিশরের নাগরিক'],
-  4: ['A fan of Manus Hou Prothome\nBibhuti Nath (Dada), my Standard Chartered Bank colleague\nDistrict: Chittagong', 'মানুষ হও প্রথমে-এর একজন ভক্ত\nবিভূতি নাথ (দাদা), স্ট্যান্ডার্ড চার্টার্ড ব্যাংকে আমার সহকর্মী\nজেলা: চট্টগ্রাম'],
-  5: ['With some well-wishers\nFrom right:\n1. Engineer Mohammed Jahangir Tarafder, Project Manager, MTA (Metropolitan Transportation Authority) C&D, New York, USA\n2. Mohammad Giasuddin, Head of ADC, National Bank of Kuwait, International Turnkey Systems (ITS)\n3. Md. Liton Shikder (Nawvo)\n4. Fuad Tahir Shunthono, Journalist, The Gulf Daily News, Al Hilal Group, Bahrain\n5. Mama, loved by all of us', 'কয়েকজন শুভানুধ্যায়ীর সাথে\nডান থেকে:\n১. ইঞ্জিনিয়ার মোহাম্মদ জাহাঙ্গীর তরফদার, প্রজেক্ট ম্যানেজার, এমটিএ (মেট্রোপলিটন ট্রান্সপোর্টেশন অথরিটি) সিঅ্যান্ডডি, নিউ ইয়র্ক, যুক্তরাষ্ট্র\n২. মোহাম্মদ গিয়াসউদ্দিন, হেড অব এডিসি, ন্যাশনাল ব্যাংক অব কুয়েত, ইন্টারন্যাশনাল টার্নকি সিস্টেমস (আইটিএস)\n৩. মোঃ লিটন সিকদার (নভো)\n৪. ফুয়াদ তাহির শান্তনু, সাংবাদিক, দ্য গালফ ডেইলি নিউজ, আল হিলাল গ্রুপ, বাহরাইন\n৫. আমাদের সবার আদরের মামা'],
+  1: {
+    tag: ['Session', 'সেশন'],
+    title: ['Manus Hou Prothome Session', 'মানুষ হও প্রথমে-এর সেশন'],
+    lines: [['Brahmanbaria', 'ব্রাহ্মণবাড়িয়া']],
+  },
+  2: {
+    tag: ['Well-wisher', 'শুভানুধ্যায়ী'],
+    title: ['With a Well-wisher', 'একজন শুভানুধ্যায়ীর সাথে'],
+    lines: [['Agargaon, Dhaka', 'আগারগাঁও, ঢাকা']],
+  },
+  3: {
+    tag: FAN,
+    title: ['Md. Abu Tayeb (Rashed Bhai)', 'মোঃ আবু তৈয়ব (রাশেদ ভাই)'],
+    lines: [
+      ['Marketing Director, Istanbul Resort', 'মার্কেটিং ডিরেক্টর, ইস্তাম্বুল রিসোর্ট'],
+      ['Former student, Dhaka University', 'সাবেক শিক্ষার্থী, ঢাকা বিশ্ববিদ্যালয়'],
+      ['Citizen of Egypt', 'মিশরের নাগরিক'],
+    ],
+  },
+  4: {
+    tag: FAN,
+    title: ['Bibhuti Nath (Dada)', 'বিভূতি নাথ (দাদা)'],
+    lines: [
+      ['My colleague at Standard Chartered Bank', 'স্ট্যান্ডার্ড চার্টার্ড ব্যাংকে আমার সহকর্মী'],
+      ['District: Chittagong', 'জেলা: চট্টগ্রাম'],
+    ],
+  },
+  5: {
+    tag: ['Well-wishers', 'শুভানুধ্যায়ী'],
+    title: ['With Some Well-wishers', 'কয়েকজন শুভানুধ্যায়ীর সাথে'],
+    lines: [['From right', 'ডান থেকে']],
+    people: [
+      [['Engineer Mohammed Jahangir Tarafder', 'ইঞ্জিনিয়ার মোহাম্মদ জাহাঙ্গীর তরফদার'],
+        ['Project Manager, MTA (Metropolitan Transportation Authority) C&D, New York, USA', 'প্রজেক্ট ম্যানেজার, এমটিএ (মেট্রোপলিটন ট্রান্সপোর্টেশন অথরিটি) সিঅ্যান্ডডি, নিউ ইয়র্ক, যুক্তরাষ্ট্র']],
+      [['Mohammad Giasuddin', 'মোহাম্মদ গিয়াসউদ্দিন'],
+        ['Head of ADC, National Bank of Kuwait, International Turnkey Systems (ITS)', 'হেড অব এডিসি, ন্যাশনাল ব্যাংক অব কুয়েত, ইন্টারন্যাশনাল টার্নকি সিস্টেমস (আইটিএস)']],
+      [['Md. Liton Shikder (Nawvo)', 'মোঃ লিটন সিকদার (নভো)']],
+      [['Fuad Tahir Shunthono', 'ফুয়াদ তাহির শান্তনু'],
+        ['Journalist, The Gulf Daily News, Al Hilal Group, Bahrain', 'সাংবাদিক, দ্য গালফ ডেইলি নিউজ, আল হিলাল গ্রুপ, বাহরাইন']],
+      [['Mama', 'মামা'], ['Loved by all of us', 'আমাদের সবার আদরের']],
+    ],
+  },
 };
+
+function addText(parent, tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+function fillCaption(box, data) {
+  const n = document.documentElement.lang === 'bn' ? 1 : 0;
+  box.textContent = '';
+  addText(box, 'span', 'g-tag', data.tag[n]);
+  addText(box, 'strong', 'g-title', data.title[n]);
+  data.lines.forEach((line) => addText(box, 'span', 'g-line', line[n]));
+  if (!data.people) return;
+  const list = addText(box, 'ol', 'g-people', '');
+  data.people.forEach(([name, role]) => {
+    const item = addText(list, 'li', '', '');
+    addText(item, 'b', '', name[n]);
+    if (role) addText(item, 'span', '', role[n]);
+  });
+}
+
 for (let i = 1; i <= 12; i++) {
   const img = new Image();
-  const caption = GALLERY_CAPTIONS[i];
-  img.alt = caption ? caption[0] : `Session, audit and event photo ${i}`;
-  img.className = 'aspect-[4/3] w-full rounded-xl border border-sky-400/30 bg-slate-900/70 object-contain p-1';
+  const data = GALLERY_CAPTIONS[i];
+  img.alt = data ? data.title[0] : `Session, audit and event photo ${i}`;
+  img.className = 'g-photo';
   img.onload = () => {
     const figure = document.createElement('figure');
+    figure.className = data && data.people ? 'g-card g-wide' : 'g-card';
     figure.style.order = i;
-    if (i === 5) figure.className = 'col-span-2 mx-auto w-full max-w-3xl md:col-span-3';
     figure.appendChild(img);
-    if (caption) {
-      const text = document.createElement('figcaption');
-      text.className = 'mt-2 whitespace-pre-line text-center text-sm font-semibold text-slate-200';
-      text.textContent = caption[currentLang === 'bn' ? 1 : 0];
-      text.dataset.cap = i;
-      figure.appendChild(text);
+    if (data) {
+      const box = addText(figure, 'figcaption', 'g-caption', '');
+      box.dataset.cap = i;
+      fillCaption(box, data);
     }
     galleryGrid.appendChild(figure);
     document.getElementById('gallery').classList.remove('hidden');
@@ -926,10 +986,7 @@ for (let i = 1; i <= 12; i++) {
 
 // Bhasha bodlale chobir porichoy-o bodlabe
 new MutationObserver(() => {
-  const bn = document.documentElement.lang === 'bn';
-  galleryGrid.querySelectorAll('figcaption').forEach((el) => {
-    el.textContent = GALLERY_CAPTIONS[el.dataset.cap][bn ? 1 : 0];
-  });
+  galleryGrid.querySelectorAll('figcaption').forEach((el) => fillCaption(el, GALLERY_CAPTIONS[el.dataset.cap]));
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
 // Motamot: shudhu asol motamot, onumoti niye. Udahoron:
