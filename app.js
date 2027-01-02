@@ -1006,21 +1006,33 @@ let soundOn = true;
 let portraitVisible = true;
 const soundBtn = document.getElementById('soundBtn');
 
-// Protiti porichoyer record kora kontho (ROLES-er serial onujayi)
-const VOICE_FILES = ['./voice-entrepreneur.mp3', './voice-speaker.mp3', './voice-singer.mp3', './voice-auditor.mp3'];
-const voicePlayer = new Audio();
-
+// Browser-er meyeli assistant kontho
 function stopVoice() {
-  voicePlayer.pause();
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
 
 function speakRole() {
-  if (!soundOn || !portraitVisible || document.hidden) return;
-  stopVoice();
-  voicePlayer.src = VOICE_FILES[activeRoleIndex];
-  const started = voicePlayer.play();
-  if (started) started.catch(() => {});
+  const synth = window.speechSynthesis;
+  if (!synth || !soundOn || !portraitVisible || document.hidden) return;
+  const female = /female|samantha|zira|aria|jenny|karen|susan|victoria|tessa|moira|google us english/i;
+  const voices = synth.getVoices();
+  const pick = (lang) => {
+    const list = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
+    return list.find((v) => female.test(v.name)) || list[0];
+  };
+  const bnVoice = currentLang === 'bn' && pick('bn');
+  const voice = bnVoice || pick('en');
+  const role = ROLES[activeRoleIndex];
+  const u = new SpeechSynthesisUtterance(bnVoice ? role.titleBn : role.title);
+  if (voice) u.voice = voice;
+  u.lang = voice ? voice.lang : 'en-US';
+  u.pitch = 1.1;
+  u.rate = 0.95;
+  synth.cancel();
+  synth.speak(u);
 }
+
+if (window.speechSynthesis) window.speechSynthesis.getVoices();
 
 if (soundBtn) {
   {
